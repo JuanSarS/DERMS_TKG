@@ -146,6 +146,42 @@ class Store:
             )
         return run_id
 
+    def begin_reliability_search(self, request_id: str, request: dict) -> bool:
+        """Insert once. Existing identifiers never cause automatic command replay."""
+        now = utc_now()
+        with self.connect() as db:
+            cursor = db.execute(
+                "INSERT OR IGNORE INTO reliability_searches(request_id,created_at,updated_at,status,request_sha256) VALUES(?,?,?,?,?)",
+                (request_id, now, now, "RUNNING", digest(request)),
+            )
+            return cursor.rowcount == 1
+
+    def checkpoint_reliability_search(self, request_id: str, stage: str, data: dict) -> None:
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT events_json FROM reliability_searches WHERE request_id=?", (request_id,)).fetchone()
+            if row is None:
+                raise ValueError("Búsqueda no encontrada")
+            events = json.loads(row[0])
+            events.append({"stage": stage, "recorded_at": utc_now(), "data": data})
+            db.execute("UPDATE reliability_searches SET updated_at=?,events_json=? WHERE request_id=?",
+                       (utc_now(), json.dumps(events), request_id))
+
+    def finish_reliability_search(self, request_id: str, result: dict) -> None:
+        with self.connect() as db:
+            db.execute("UPDATE reliability_searches SET updated_at=?,status=?,result_json=? WHERE request_id=?",
+                       (utc_now(), result["status"], json.dumps(result), request_id))
+
+    def get_reliability_search(self, request_id: str) -> dict | None:
+        with self.connect() as db:
+            row = db.execute("SELECT * FROM reliability_searches WHERE request_id=?", (request_id,)).fetchone()
+        if row is None:
+            return None
+        result = dict(row)
+        result["events"] = json.loads(result.pop("events_json"))
+        result["result"] = json.loads(result.pop("result_json")) if result["result_json"] else None
+        return result
+
     def save_dispatch(self, run_id: str, dispatch: dict) -> None:
         with self.connect() as db:
             db.execute(

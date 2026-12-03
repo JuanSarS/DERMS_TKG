@@ -64,6 +64,15 @@ async def test_real_motor_fixture_cycle(tmp_path, monkeypatch):
         assert result["scenarios"]["baseline"]["status"] == "ZONE_ONLY"
         assert all(command["status"] == "APPLIED" for command in result["commands"])
         assert result["status"] == "PARTIAL"
+        from backend.app.services.reliability_search import search_reliability
+        spec["calibration_window_description"] = "ASSUMED one-hour synthetic exposure; no extrapolation"
+        refs = dict(saidi=1, saifi=1, cost=1, throughput=1)
+        weights = dict(saidi=1, saifi=1, cost=1, throughput=1)
+        search = await search_reliability(remote, spec, refs, weights,
+                                           [{"battery": 0.05}, {"battery": 0.2}])
+        assert len(search["candidates"]) == 2
+        assert all(c["assessment"]["status"] == "REJECTED" for c in search["candidates"])
+        assert search["best_candidate_id"] is None  # Fixture has intentional overload.
     finally:
         await service.close(created.session_id)
         await client.aclose()

@@ -30,3 +30,13 @@ CREATE TABLE IF NOT EXISTS events (
  data_json TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS events_run ON events(run_id, recorded_at);
+
+CREATE TABLE IF NOT EXISTS reliability_searches (
+ request_id TEXT PRIMARY KEY,
+ created_at TEXT NOT NULL,
+ updated_at TEXT NOT NULL,
+ status TEXT NOT NULL,
+ request_sha256 TEXT NOT NULL,
+ events_json TEXT NOT NULL DEFAULT '[]',
+ result_json TEXT
+);

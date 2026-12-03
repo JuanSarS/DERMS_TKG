@@ -7,6 +7,7 @@ import { closeLive } from "./live.js";
 import { dermsPage } from "./pages/derms.js";
 import { experimentsPage } from "./pages/experiments.js";
 import { graphPage } from "./pages/graph.js";
+import { reliabilityPage } from "./pages/reliability.js";
 import { update } from "./state.js";
 
 const app = document.getElementById("app");
@@ -14,6 +15,7 @@ app.innerHTML = `<header class="shell-header"><div class="brand"><div class="bra
    <div><b>DERMS <span>TKG</span> POWER LAB</b><small>Tesis II · Plataforma experimental</small></div></div>
    <nav aria-label="Navegación principal"><button data-page="derms">DERMS y QSTS</button>
      <button data-page="graph">Explorador TKG</button>
+     <button data-page="reliability">Confiabilidad</button>
      <button data-page="experiments">Experimentos</button></nav><div class="header-note">IEEE13 · RDF/CIM</div></header>
    <div id="statusBar" class="status-shell"></div><div class="page" id="page"></div>
    <footer>OpenDSS remoto mediante REST/WSS · datos reales, simulados y derivados identificados · sin control físico</footer>`;
@@ -28,6 +30,7 @@ async function navigate(page) {
   try {
     if (page === "derms") await dermsPage(root);
     else if (page === "graph") await graphPage(root);
+    else if (page === "reliability") await reliabilityPage(root);
     else await experimentsPage(root);
   } catch (error) {
     root.innerHTML = `<section class="card warning"></section>`;
