@@ -18,11 +18,11 @@ class ReliabilityRequest(BaseModel):
     scenario: dict[str, Any]
     objective: dict[str, Any]
     engine_load_multipliers: list[float] = Field(min_length=1, max_length=48)
-    reliability_inputs: dict[str, Any]
-    stress_asset: str = Field(min_length=1, max_length=200)
-    lambda_unit: str
-    increment_per_overload_hour: float = Field(ge=0)
-    calibration_source: str = Field(min_length=1, max_length=500)
+    reliability_inputs: dict[str, Any] | None = None
+    stress_asset: str = Field(default="", max_length=200)
+    lambda_unit: str = "failures/mile/year"
+    increment_per_overload_hour: float | None = Field(default=None, ge=0)
+    calibration_source: str | None = Field(default=None, max_length=500)
     storage_element: str = Field(min_length=1, max_length=200)
     storage_bus: str = Field(min_length=1, max_length=200)
     readback_tolerance_kw: float = Field(default=0.1, ge=0, le=10)
@@ -39,7 +39,7 @@ async def reliability_run(payload: ReliabilityRequest, s=Depends(services)):
 
 class ReliabilitySearchRequest(ReliabilityRequest):
     request_id: str
-    calibration_window_description: str = Field(min_length=1, max_length=1000)
+    calibration_window_description: str = Field(default="NOT_EVALUATED", max_length=1000)
     references: dict[str, float]
     weights: dict[str, float]
     variants: list[dict[str, float]] = Field(min_length=2, max_length=5)
@@ -59,12 +59,34 @@ async def reliability_search(payload: ReliabilitySearchRequest, s=Depends(servic
     except ValueError as exc:
         raise HTTPException(422, "request_id debe ser UUID") from exc
     request = payload.model_dump()
-    allowed = {"energy", "peak", "battery", "curtail"}
+    allowed = {"energy", "peak", "battery", "curtail", "dispatch_scale"}
     if any(not variant or not set(variant).issubset(allowed) or any(value < 0 for value in variant.values())
            for variant in payload.variants):
         raise HTTPException(422, "Variantes MILP inválidas")
+    from backend.app.services.reliability_objective import OPERATIONAL_UNITS, reliability_objective
+    try:
+        reliability_objective(dict.fromkeys(OPERATIONAL_UNITS, 0), payload.references, payload.weights)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     if not s.store.begin_reliability_search(request_id, request):
         raise HTTPException(409, "La búsqueda ya existe; consulte su estado antes de cualquier nueva orden.")
+    from rdflib import Dataset, URIRef
+
+    from backend.app.services.operational_tkg import operational_asof, resolve_constraints
+    try:
+        _, operational = resolve_constraints(payload.profile,
+            {**payload.scenario, "storage_element": payload.storage_element}, payload.operational_events)
+        graph_id = "https://example.org/derms/graph/availability/" + request_id
+        knowledge = Dataset()
+        for triple in operational:
+            knowledge.graph(URIRef(graph_id)).add(triple)
+        s.store.migrate_historical_datasets()
+        s.store.merge_dataset(knowledge)
+        persisted = s.store.dataset().graph(URIRef(graph_id))
+        request["resolved_tkg_context"] = [operational_asof(persisted, row["timestamp"]) for row in payload.profile["records"]]
+    except (OSError, ValueError, KeyError) as exc:
+        s.store.finish_reliability_search(request_id, {"status": "INCOMPLETE", "reason": str(exc)})
+        raise HTTPException(422, str(exc)) from exc
     try:
         result = await search_reliability(s.remote, request, payload.references, payload.weights, payload.variants,
             checkpoint=lambda stage, data: s.store.checkpoint_reliability_search(request_id, stage, data))
@@ -73,14 +95,14 @@ async def reliability_search(payload: ReliabilitySearchRequest, s=Depends(servic
         s.store.finish_reliability_search(request_id, {"status": "RECONCILIATION_REQUIRED"})
         raise
     from backend.app.services.cim_import import load_cim
-    from backend.app.services.operational_tkg import resolve_constraints
     from backend.app.services.reliability_dataset import build_dataset
 
     try:
-        _, operational = resolve_constraints(payload.profile, payload.scenario, payload.operational_events)
         graphs = {"https://example.org/derms/graph/network/reference": load_cim(),
                   "https://example.org/derms/graph/availability/" + request_id: operational}
         dataset = build_dataset(request_id, result, historical=graphs, cim_mapping=payload.cim_mapping)
+        s.store.migrate_historical_datasets()
+        s.store.merge_dataset(dataset)
         result["evidence_nquads"] = dataset.serialize(format="nquads")
     except (OSError, ValueError, KeyError) as exc:
         result["rdf_status"] = "INCOMPLETE"
@@ -145,3 +167,20 @@ async def explain_reliability_search(request_id: str, s=Depends(services)):
                 "rdf_available": bool(result.get("evidence_nquads")), "selection_scope": "BEST_EVALUATED_NOT_GLOBAL"}
     answer = await Ollama().explain(evidence, "Explique las decisiones e índices con evidencia y limitaciones.")
     return {"evidence": evidence, "explanation": answer}
+
+
+@router.get("/reliability-assets/evidence")
+def persistent_asset_evidence(asset_id: str, start: str, end: str, s=Depends(services)):
+    """Query one asset across preserved runs in the persistent logical dataset."""
+    from datetime import datetime
+
+    from fastapi import HTTPException
+
+    from backend.app.services.reliability_dataset import query_asset_interval
+    try:
+        a, b = (datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (start, end))
+        if a.utcoffset() is None or b.utcoffset() is None or a >= b:
+            raise ValueError("Intervalo con zona horaria inválido")
+        return {"asset_id": asset_id, "observations": query_asset_interval(s.store.dataset(), asset_id, start, end)}
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc

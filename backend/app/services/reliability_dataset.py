@@ -20,6 +20,7 @@ def build_dataset(search_id, search, historical=None, cim_mapping=None):
         network.add((asset, RDF.type, TKG.Asset))
         network.add((asset, REL.dssIdentifier, Literal(dss)))
         network.add((asset, REL.mapsToCIM, URIRef(cim_uri)))
+        network.add((asset, REL.mappingStatus, Literal("USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED")))
     for candidate in search.get("candidates", []):
         cid = candidate["candidate_id"]
         base = f"https://example.org/derms/search/{search_id}/candidate/{cid}"
@@ -49,7 +50,7 @@ def build_dataset(search_id, search, historical=None, cim_mapping=None):
         context = report.get("tkg_context", [])
         for index, step in enumerate(steps):
             instant = step.get("interval_start_utc")
-            for observation in step.get("assets") or []:
+            for observation in (step.get("assets") or []) + step.get("storage", []):
                 asset_name = observation["asset_id"]
                 asset = RESOURCE["DSS/" + quote(asset_name.casefold(), safe="")]
                 state = URIRef(base + f"/state/{index}/" + quote(asset_name.casefold(), safe=""))
@@ -63,6 +64,14 @@ def build_dataset(search_id, search, historical=None, cim_mapping=None):
                     graph.add((state, REL.validTo, Literal(step["interval_end_utc"], datatype=XSD.dateTime)))
                 if observation.get("utilization") is not None:
                     graph.add((state, REL.utilization, Literal(observation["utilization"])))
+                for field, unit in (("soc_before_kwh", "kWh"), ("soc_after_kwh", "kWh"),
+                                    ("soc_before_percent", "%"), ("soc_after_percent", "%"),
+                                    ("observed_kw", "kW"), ("requested_kw", "kW")):
+                    if observation.get(field) is not None:
+                        graph.add((state, REL[field], Literal(observation[field])))
+                        graph.add((REL[field], REL.unit, Literal(unit)))
+                if instant:
+                    graph.add((state, REL.candidate, c))
                 decision = URIRef(base + f"/decision/{index}")
                 graph.add((state, REL.evaluates, decision))
             if index < len(commands):
@@ -84,14 +93,20 @@ def build_dataset(search_id, search, historical=None, cim_mapping=None):
 
 def query_asset_interval(dataset, asset_id, start, end, scenario="derms"):
     query = """PREFIX rel: <https://example.org/derms/reliability#>
-      SELECT ?state ?time ?utilization WHERE { GRAPH ?g {
+      SELECT ?state ?time ?utilization ?soc_kwh ?soc_percent ?observed_kw WHERE { GRAPH ?g {
         ?state a rel:AssetState ; rel:asset ?asset ; rel:scenario ?scenario ; rel:validFrom ?time .
         OPTIONAL { ?state rel:utilization ?utilization }
+        OPTIONAL { ?state rel:soc_after_kwh ?soc_kwh }
+        OPTIONAL { ?state rel:soc_after_percent ?soc_percent }
+        OPTIONAL { ?state rel:observed_kw ?observed_kw }
         FILTER (?time >= ?start && ?time < ?end)
       }} ORDER BY ?time"""
     asset = RESOURCE["DSS/" + quote(asset_id.casefold(), safe="")]
     bindings = {"asset": asset, "scenario": Literal(scenario),
                 "start": Literal(start, datatype=XSD.dateTime), "end": Literal(end, datatype=XSD.dateTime)}
     return [{"state": str(row.state), "time": str(row.time),
-             "utilization": float(row.utilization) if row.utilization is not None else None}
+             "utilization": float(row.utilization) if row.utilization is not None else None,
+             "soc_kwh": float(row.soc_kwh) if row.soc_kwh is not None else None,
+             "soc_percent": float(row.soc_percent) if row.soc_percent is not None else None,
+             "observed_kw": float(row.observed_kw) if row.observed_kw is not None else None}
             for row in dataset.query(query, initBindings=bindings)]

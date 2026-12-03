@@ -1,5 +1,6 @@
 """Escenarios QSTS con IEEE13 integrado, usando SOLO LoadMult.
 
+LEGACY: aislado del flujo /reliability-search, que aplica Storage real.
 No crea Storage/PVSystem y nunca declara verificación física de BESS.
 La inyección neta modelada se representa como cambio equivalente de carga.
 """

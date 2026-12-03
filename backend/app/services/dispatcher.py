@@ -70,12 +70,12 @@ def optimize(
         if context.get("availability") not in ("AVAILABLE", "UNAVAILABLE"):
             raise ValueError("TKG entregó disponibilidad no válida")
         available = context["availability"] == "AVAILABLE"
-        upper[v["charge"]] = b["max_charge_kw"] if available else 0.0
-        upper[v["discharge"]] = b["max_discharge_kw"] if available else 0.0
+        upper[v["charge"]] = min(b["max_charge_kw"], context.get("max_charge_kw", b["max_charge_kw"])) if available else 0.0
+        upper[v["discharge"]] = min(b["max_discharge_kw"], context.get("max_discharge_kw", b["max_discharge_kw"])) if available else 0.0
         upper[v["import"]] = limits["grid_import_kw"]
         upper[v["export"]] = limits["grid_export_kw"]
         upper[v["curtail"]] = float(sample["pv_kw"])
-        lower[v["soc"]] = b["min_soc_kwh"]
+        lower[v["soc"]] = max(b["min_soc_kwh"], context.get("min_soc_kwh", b["min_soc_kwh"]))
         upper[v["soc"]] = b["max_soc_kwh"]
         for key in ("flex", "battery_mode", "grid_mode"):
             upper[v[key]] = 1

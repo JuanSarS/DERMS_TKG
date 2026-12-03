@@ -63,11 +63,11 @@ async def test_real_motor_fixture_cycle(tmp_path, monkeypatch):
         assert result["scenarios"]["baseline_stress"]["overload_hours"] > 0
         assert result["scenarios"]["baseline"]["status"] == "ZONE_ONLY"
         assert all(command["status"] == "APPLIED" for command in result["commands"])
-        assert result["status"] == "PARTIAL"
+        assert result["status"] == "SIMULATED_PENDING_ASSESSMENT"
         from backend.app.services.reliability_search import search_reliability
         spec["calibration_window_description"] = "ASSUMED one-hour synthetic exposure; no extrapolation"
-        refs = dict(saidi=1, saifi=1, cost=1, throughput=1)
-        weights = dict(saidi=1, saifi=1, cost=1, throughput=1)
+        refs = dict.fromkeys(("overload", "utilization", "voltage", "throughput", "losses", "cost"), 1)
+        weights = refs.copy()
         search = await search_reliability(remote, spec, refs, weights,
                                            [{"battery": 0.05}, {"battery": 0.2}])
         assert len(search["candidates"]) == 2

@@ -5,6 +5,7 @@ const instances = new Map();
 
 export function drawSeries(canvas, rows, title, fields, options = {}) {
   if (!canvas) return;
+  const { labelKey = "step", ...chartOptions } = options;
   const old = instances.get(canvas.id);
   if (old) old.destroy();
   const colors = ["#3cb5e6", "#4bd49d", "#edb65d", "#c89ff6", "#ef7d78"];
@@ -19,7 +20,7 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
   }));
   const chart = new Chart(canvas, {
     type: "line",
-    data: { labels: rows.map((r) => r.step), datasets },
+    data: { labels: rows.map((r) => r[labelKey]), datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
@@ -29,7 +30,7 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
         title: { display: true, text: title, color: "#e8f0fb" },
       },
       scales: { x: { ticks: { color: "#8997ae" } }, y: { ticks: { color: "#8997ae" } } },
-      ...options,
+      ...chartOptions,
     },
   });
   instances.set(canvas.id, chart);

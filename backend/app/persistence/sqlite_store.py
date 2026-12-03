@@ -146,6 +146,59 @@ class Store:
             )
         return run_id
 
+    def merge_dataset(self, dataset):
+        """Append idempotently to one transactional, persistent RDF quad store."""
+        with self.connect() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS rdf_quads (s TEXT NOT NULL,p TEXT NOT NULL,o TEXT NOT NULL,g TEXT NOT NULL,PRIMARY KEY(s,p,o,g))")
+            db.executemany("INSERT OR IGNORE INTO rdf_quads VALUES(?,?,?,?)",
+                ((s.n3(), p.n3(), o.n3(), g.n3()) for s, p, o, g in dataset.quads((None, None, None, None))))
+
+    def dataset(self):
+        from rdflib import Dataset
+        from rdflib.util import from_n3
+
+        result = Dataset()
+        with self.connect() as db:
+            exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='rdf_quads'").fetchone()
+            if exists:
+                for row in db.execute("SELECT s,p,o,g FROM rdf_quads"):
+                    s, p, o, g = (from_n3(value) for value in row)
+                    result.graph(g).add((s, p, o))
+        return result
+
+    def migrate_historical_datasets(self):
+        """Add old serialized evidence without deleting or rewriting historical runs."""
+        from rdflib import Dataset
+
+        with self.connect() as db:
+            rows = list(db.execute("SELECT result_json FROM runs WHERE result_json IS NOT NULL"))
+            run_ids = [r[0] for r in db.execute("SELECT run_id FROM runs")]
+            rows += list(db.execute("SELECT result_json FROM reliability_searches WHERE result_json IS NOT NULL"))
+        for row in rows:
+            payload = json.loads(row[0])
+            if payload.get("evidence_nquads"):
+                ds = Dataset()
+                ds.parse(data=payload["evidence_nquads"], format="nquads")
+                self.merge_dataset(ds)
+
+        from uuid import UUID
+
+        from rdflib import Graph, URIRef
+        for raw_id in run_ids:
+            try:
+                run_id = str(UUID(raw_id))
+            except ValueError:
+                continue
+            for name in ("derms_graph.ttl", "qsts_graph.ttl", "snapshot_graph.ttl", "operational_tkg.ttl"):
+                path = ROOT / "results/runs" / run_id / name
+                if path.is_file():
+                    ds = Dataset()
+                    graph = Graph().parse(path, format="turtle")
+                    target = ds.graph(URIRef(f"https://example.org/derms/history/{run_id}/{name}"))
+                    for triple in graph:
+                        target.add(triple)
+                    self.merge_dataset(ds)
+
     def begin_reliability_search(self, request_id: str, request: dict) -> bool:
         """Insert once. Existing identifiers never cause automatic command replay."""
         now = utc_now()

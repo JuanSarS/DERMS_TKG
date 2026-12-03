@@ -12,7 +12,8 @@ def motor_kw(derms_battery_kw: float) -> float:
 
 
 class ReliabilityMotor:
-    def __init__(self, remote):
+    def __init__(self, remote, checkpoint=None):
+        self.checkpoint = checkpoint
         self.remote = remote
         host = urlsplit(remote.base_url).hostname
         if host not in {"localhost", "127.0.0.1", "::1"}:
@@ -20,7 +21,12 @@ class ReliabilityMotor:
 
     async def call(self, method, path, **kwargs):
         try:
-            return await self.remote.checked(method, path, **kwargs)
+            if self.checkpoint:
+                self.checkpoint("COMMAND_PENDING", {"method": method, "path": path, "body": kwargs.get("json")})
+            result = await self.remote.checked(method, path, **kwargs)
+            if self.checkpoint:
+                self.checkpoint("COMMAND_CONFIRMED", {"path": path, "result": result})
+            return result
         except UpstreamError as exc:
             if exc.code == "HTTP_404":
                 raise UpstreamError("NOT_SUPPORTED", "El motor no ofrece este contrato o recurso.") from exc
@@ -35,6 +41,9 @@ class ReliabilityMotor:
 
     async def restart(self, session, run):
         return await self.call("POST", f"/simulations/{session}/qsts/interactive/restart", json={"run_id": run})
+
+    async def stop(self, session, run):
+        return await self.call("POST", f"/simulations/{session}/qsts/interactive/stop", json={"run_id": run})
 
     async def set_storage(self, session, run, expected, element, bus, battery_kw):
         return await self.call("POST", f"/simulations/{session}/controls/storage/{quote(element, safe='')}", json={

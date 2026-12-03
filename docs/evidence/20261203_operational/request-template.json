@@ -1,0 +1,109 @@
+{
+  "session_id": "REPLACE_WITH_LOCAL_SESSION_UUID",
+  "scenario": {
+    "model": "ieee13",
+    "step_minutes": 30,
+    "time_steps": 2,
+    "source": "ausgrid_secondary_customer12",
+    "profile_scale_kw": 1.0,
+    "load_scaling_rule": "mean_normalized",
+    "reference_feeder_bus": "671",
+    "assignment_kind": "MODELED_NOT_PHYSICAL",
+    "battery": {
+      "capacity_kwh": 100,
+      "initial_soc_kwh": 50,
+      "min_soc_kwh": 10,
+      "max_soc_kwh": 100,
+      "max_charge_kw": 50,
+      "max_discharge_kw": 50,
+      "eta_charge": 0.9,
+      "eta_discharge": 0.9,
+      "terminal_min_kwh": 10
+    },
+    "flexible_load": {
+      "power_kw": 1.0,
+      "slots_required": 0,
+      "earliest_slot": 0,
+      "latest_slot": 1
+    },
+    "tariff": {
+      "buy_offpeak_aud_per_kwh": 0.22,
+      "buy_peak_aud_per_kwh": 0.55,
+      "sell_aud_per_kwh": 0.04,
+      "peak_start_slot": 0,
+      "peak_end_slot": 2
+    },
+    "limits": {
+      "grid_import_kw": 200,
+      "grid_export_kw": 100,
+      "voltage_min_pu": 0.95,
+      "voltage_max_pu": 1.05
+    }
+  },
+  "profile": {
+    "records": [
+      {
+        "timestamp": "2026-01-01T00:00:00+00:00",
+        "load_kw": 100,
+        "pv_kw": 0
+      },
+      {
+        "timestamp": "2026-01-01T00:30:00+00:00",
+        "load_kw": 100,
+        "pv_kw": 0
+      }
+    ]
+  },
+  "objective": {
+    "version": "1.0",
+    "terms": {
+      "energy": {
+        "enabled": true,
+        "weight": 1,
+        "scale": 1.0,
+        "unit": "AUD"
+      },
+      "peak": {
+        "enabled": true,
+        "weight": 0.45,
+        "scale": 1.0,
+        "unit": "kW"
+      },
+      "battery": {
+        "enabled": true,
+        "weight": 0,
+        "scale": 1.0,
+        "unit": "kWh throughput"
+      },
+      "curtail": {
+        "enabled": true,
+        "weight": 0.08,
+        "scale": 1.0,
+        "unit": "kWh"
+      }
+    },
+    "description": "Se normaliza cada termino mediante scale antes de sumar. Los pesos son adimensionales."
+  },
+  "engine_load_multipliers": [
+    1,
+    1
+  ],
+  "storage_element": "Storage.bess",
+  "storage_bus": "load",
+  "references": {
+    "overload": 1,
+    "utilization": 1,
+    "voltage": 1,
+    "throughput": 1,
+    "losses": 1,
+    "cost": 1
+  },
+  "weights": {
+    "overload": 0,
+    "utilization": 1,
+    "voltage": 0,
+    "throughput": 0,
+    "losses": 0,
+    "cost": 0
+  }
+}

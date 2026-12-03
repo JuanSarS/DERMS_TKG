@@ -10,6 +10,7 @@ import hashlib
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 from rdflib import RDF, XSD, Graph, Literal, Namespace
 
@@ -34,9 +35,11 @@ def build_operational_graph(profile: dict, scenario: dict, events: list[dict]) -
     graph = Graph()
     graph.bind("tkg", TKG)
     graph.bind("ops", OPS)
-    battery = RESOURCE["Battery/BESS_MODELED_01"]
+    battery = (RESOURCE["DSS/" + quote(scenario["storage_element"].casefold(), safe="")]
+               if scenario.get("storage_element") else RESOURCE["Battery/BESS_MODELED_01"])
     graph.add((battery, RDF.type, TKG.Battery))
     states = ["AVAILABLE"] * count
+    restrictions = [{} for _ in records]
     for event in events:
         start = event.get("start_step")
         end = event.get("end_step")
@@ -47,6 +50,7 @@ def build_operational_graph(profile: dict, scenario: dict, events: list[dict]) -
             raise ValueError("Estado operacional inválido")
         for i in range(start - 1, end):
             states[i] = state
+            restrictions[i].update({k: v for k, v in event.items() if k in {"asset_criticality", "max_charge_kw", "max_discharge_kw", "min_soc_kwh"}})
     recorded = datetime.now(timezone.utc).isoformat()
     for i, (row, state) in enumerate(zip(records, states, strict=True), 1):
         start = _instant(row["timestamp"])
@@ -62,6 +66,14 @@ def build_operational_graph(profile: dict, scenario: dict, events: list[dict]) -
         graph.add((assertion, TKG.recordedAt, Literal(recorded, datatype=XSD.dateTime)))
         graph.add((assertion, TKG.sourceKind, Literal("SIMULATED")))
         graph.add((assertion, TKG.sourceId, Literal("operational_events_v1")))
+        for key, value in restrictions[i - 1].items():
+            if key == "asset_criticality":
+                if not isinstance(value, dict) or any(not isinstance(v, (int, float)) or not 0 < v < float("inf") for v in value.values()):
+                    raise ValueError("Criticidad TKG inválida")
+                value = json.dumps({k.casefold(): v for k, v in value.items()}, sort_keys=True)
+            elif not isinstance(value, (int, float)) or not 0 <= value < float("inf"):
+                raise ValueError("Límite TKG inválido")
+            graph.add((assertion, OPS[key], Literal(value)))
     return graph
 
 
@@ -71,10 +83,14 @@ def operational_asof(graph: Graph, at: str, *, known_at: str | None = None) -> d
     when = _instant(at).isoformat()
     knowledge = _instant(known_at).isoformat() if known_at else now
     query = """PREFIX tkg: <https://example.org/derms/tkg#>
-    SELECT ?assertion ?state WHERE {
+    SELECT ?assertion ?state ?criticality ?charge ?discharge ?reserve WHERE {
       ?assertion a tkg:StateAssertion ; tkg:predicate tkg:hasAvailability ;
         tkg:object ?state ; tkg:validFrom ?start ; tkg:validTo ?end ;
         tkg:recordedAt ?recorded .
+      OPTIONAL { ?assertion <https://example.org/derms/ops#asset_criticality> ?criticality }
+      OPTIONAL { ?assertion <https://example.org/derms/ops#max_charge_kw> ?charge }
+      OPTIONAL { ?assertion <https://example.org/derms/ops#max_discharge_kw> ?discharge }
+      OPTIONAL { ?assertion <https://example.org/derms/ops#min_soc_kwh> ?reserve }
       FILTER (?start <= ?at && ?end > ?at && ?recorded <= ?known)
     }"""
     bindings = {
@@ -87,7 +103,13 @@ def operational_asof(graph: Graph, at: str, *, known_at: str | None = None) -> d
     name = str(matches[0].state).rsplit("/", 1)[-1]
     if name not in {"AVAILABLE", "UNAVAILABLE"}:
         raise ValueError("Estado RDF desconocido")
-    return {"availability": name, "evidence_uri": str(matches[0].assertion)}
+    row = matches[0]
+    result = {"availability": name, "evidence_uri": str(row.assertion),
+              "asset_criticality": json.loads(str(row.criticality)) if row.criticality is not None else {}}
+    for key, value in (("max_charge_kw", row.charge), ("max_discharge_kw", row.discharge), ("min_soc_kwh", row.reserve)):
+        if value is not None:
+            result[key] = float(value)
+    return result
 
 
 def resolve_constraints(

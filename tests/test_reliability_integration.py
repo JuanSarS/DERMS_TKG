@@ -15,12 +15,12 @@ def test_sign_conversion_and_remote_rejection():
 
 
 def test_normalized_score_requires_valid_reference():
-    values = dict(saidi=2, saifi=1, cost=10, throughput=4)
-    refs = dict(saidi=2, saifi=1, cost=10, throughput=4)
-    weights = dict(saidi=1, saifi=1, cost=1, throughput=1)
-    assert reliability_objective(values, refs, weights) == 4
+    values = dict(overload=2, utilization=1, voltage=1, losses=1, cost=10, throughput=4)
+    refs = values.copy()
+    weights = dict.fromkeys(values, 1)
+    assert reliability_objective(values, refs, weights) == 6
     with pytest.raises(ValueError):
-        reliability_objective(values, {**refs, "saidi": 0}, weights)
+        reliability_objective(values, {**refs, "overload": 0}, weights)
 
 
 class FakeMotor:
@@ -43,7 +43,7 @@ class FakeMotor:
                     "saifi_interruptions_per_customer_year": 0.3}}
         if "/controls/storage/" in path:
             return {"status": "MISSING_DEVICE" if self.missing else "APPLIED", "converged": True,
-                    "observed_kw": kwargs["json"]["kw"]}
+                    "observed_kw": kwargs["json"]["kw"], "soc_kwh": 50, "capacity_kwh": 100}
         raise AssertionError(path)
 
 
@@ -61,11 +61,11 @@ async def test_pipeline_uses_contract_and_reports_unpersisted_partial(monkeypatc
     monkeypatch.setattr("backend.app.services.reliability_runner.optimize", lambda *args, **kwargs: {"rows": [{"battery_kw": -5}]})
     remote = FakeMotor()
     result = await run_reliability(remote, spec())
-    assert result["status"] == "PARTIAL"
+    assert result["status"] == "SIMULATED_PENDING_ASSESSMENT"
     assert "RELIABILITY_EVALUATED" in result["stages"]
-    call = next(x for x in remote.calls if "/controls/storage/" in x[1])
+    call = next(x for x in remote.calls if "/controls/storage/" in x[1] and x[2]["json"]["kw"] != 0)
     assert call[2]["json"]["kw"] == 5
-    assert result["optimization_scope"] == "ENERGY_SURROGATE_NOT_RELIABILITY_OPTIMUM"
+    assert result["optimization_scope"] == "OPERATIONAL_FINITE_SEARCH"
 
 
 @pytest.mark.asyncio
@@ -93,3 +93,20 @@ def test_reliability_store_does_not_replace_last_good(tmp_path):
     dataset = Dataset()
     dataset.parse(data=saved["evidence_nquads"], format="nquads")
     assert len(dataset) >= 6
+
+
+@pytest.mark.asyncio
+async def test_uncertain_command_is_journaled_and_never_replayed():
+    from backend.app.integrations.opendss_http import UpstreamError
+    class Lost(FakeMotor):
+        async def checked(self, method, path, **kwargs):
+            if path.endswith("/step"):
+                self.calls.append((method, path, kwargs))
+                raise UpstreamError("HTTP_503", "Acknowledgement lost")
+            return await super().checked(method, path, **kwargs)
+    remote, journal = Lost(), []
+    result = await run_reliability(remote, spec(), checkpoint=lambda stage, data: journal.append((stage, data)))
+    assert result["status"] == "RECONCILIATION_REQUIRED"
+    assert sum(path.endswith("/step") for _, path, _ in remote.calls) == 1
+    assert journal[-1][0] == "COMMAND_PENDING"
+    assert journal[-1][1]["body"]["command_id"]
