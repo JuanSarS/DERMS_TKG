@@ -40,3 +40,7 @@ El flujo QSTS remoto crea sesión y se suscribe primero a `WSS /ws/simulations/{
 Los datos de Ausgrid son mediciones históricas procesadas con procedencia documentada; IEEE13/CIM es una red de referencia sin vinculación física directa. La tarifa, BESS y carga flexible son escenarios modelados. El optimizador usa SciPy MILP con variables binarias de carga/descarga, importación/exportación y carga flexible, límites SOC, eficiencias, pérdidas y función objetivo editable en `config/objective.json`. Los resultados de la batería continúan como `NOT_VALIDATED` eléctricamente hasta ejecutar un modelo OpenDSS que aplique efectivamente tales consignas.
 
 Más detalle: `docs/ARCHITECTURE.md`, `docs/REMOTE_API_CONTRACT.md`, `docs/OPTIMIZATION.md` y `docs/TEST_REPORT.md`.
+
+## Integración experimental de confiabilidad
+
+La rama incorpora una integración local de QSTS interactivo, estrés por línea, confiabilidad zonal y consignas Storage. La orquestación se entrega como `PARTIAL`: el MILP continúa siendo energético y no hay un dataset RDF histórico unificado. Véanse [contrato](docs/reliability/CONTRATO_CONSUMIDO.md), [guía](docs/reliability/GUIA_DEMO.md) y [validación](docs/reliability/VALIDACION.md).

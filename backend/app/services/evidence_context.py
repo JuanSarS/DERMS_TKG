@@ -106,6 +106,19 @@ def build_context(run: dict, step: int | None = None, store=None) -> dict:
             }
             for row in store.list_runs(limit=5)
         ]
+    report = run.get("result") or {}
+    if report.get("optimization_scope") == "ENERGY_SURROGATE_NOT_RELIABILITY_OPTIMUM":
+        packet["reliability_evidence"] = {
+            "status": report.get("status"),
+            "source_kind": "ASSUMED",
+            "rdf_graph_base": "https://example.org/derms/run/" + run["run_id"],
+            "optimization_scope": report.get("optimization_scope"),
+            "scenarios": {name: report.get("scenarios", {}).get(name, {"status": "NO_DATA"})
+                          for name in ("baseline", "degraded", "derms")},
+            "commands": report.get("commands", []),
+            "tkg_context": report.get("tkg_context", []),
+            "limitations": report.get("reason", "NO_DATA"),
+        }
     coupled = run.get("result") or {}
     if run.get("status") == "COUPLED_COMPLETED" and "electrical" in coupled:
         packet["coupled_validation"] = {

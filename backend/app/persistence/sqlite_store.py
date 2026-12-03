@@ -131,6 +131,21 @@ class Store:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('last_good_run',?)", (run_id,))
             db.execute("INSERT OR REPLACE INTO meta VALUES ('active_run',?)", (run_id,))
 
+    def save_reliability_result(self, scenario: dict, objective: dict, result: dict) -> str:
+        """Save a new experimental run without changing active or last-good pointers."""
+        run_id = str(uuid4())
+        now = utc_now()
+        from backend.app.services.reliability_evidence import evidence_dataset
+
+        result = {**result, "evidence_nquads": evidence_dataset(run_id, result).serialize(format="nquads")}
+        with self.connect() as db:
+            db.execute(
+                "INSERT INTO runs(run_id,created_at,updated_at,status,scenario_json,scenario_sha256,objective_json,origin_kind,result_json,remote_verification) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (run_id, now, now, result["status"], json.dumps(scenario), digest(scenario),
+                 json.dumps(objective), "ASSUMED", json.dumps(result), "NOT_VALIDATED"),
+            )
+        return run_id
+
     def save_dispatch(self, run_id: str, dispatch: dict) -> None:
         with self.connect() as db:
             db.execute(
