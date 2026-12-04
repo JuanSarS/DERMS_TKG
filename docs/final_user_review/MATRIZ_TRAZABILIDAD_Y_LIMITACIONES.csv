@@ -1,0 +1,28 @@
+area,status,validation_level,evidence,observed,next_decision
+Motor regression,PASS,unit/integration,../validation/manual_review_motor_tests.xml,111 passed,Review test scope
+DERMS regression,PASS,unit/native integration,derms_tests.xml,66 passed; 0 skipped,Review test scope
+Ollama real SQL/RDF,PASS,LLM real,EVIDENCIAS_MANUALES/ollama_repeated_real.json,20 cases;15 real inferences,Review cited facts; compound questions can omit metrics
+Evidence scope and injection,PASS,LLM real/negative,EVIDENCIAS_MANUALES/ollama_repeated_real.json,foreign run/candidate/time rejected; unknown asset NO_DATA,No causal interpretation beyond evidence
+Transformers and native reliability,PASS,native local,EVIDENCIAS_MANUALES/preflight.json,12 lines;3 transformers;15 experimental customers,"Parameters ASSUMED, not field calibration"
+Storage and independent candidates,PASS,native HTTP,EVIDENCIAS_MANUALES/native_series.json,24h portfolio plus 2-step audit; initial states equivalent,Distinguish PLANNED and observed SOC
+TKG affects decisions,PASS,native HTTP/SPARQL,EVIDENCIAS_MANUALES/window_changed_summary.json,removing availability event changes plans,"Constraint is assumed, not measured"
+RDF persistence/as-of,PASS,SQL/RDF integration,EVIDENCIAS_MANUALES/rdf_asof.json,UNAVAILABLE at 17:30; historical states retained,Not full knownAt bitemporal research dataset
+No feasible candidate,PASS,negative native,EVIDENCIAS_MANUALES/no_feasible_summary.json,demand 1.2 rejects decisions,Retain violations
+Missing model data,PASS,negative native,EVIDENCIAS_MANUALES/missing_model_data.json,"specific fields, element and unit",Supply original ratings/provenance
+Idempotency and HTTP409,PASS,native independent processes,EVIDENCIAS_MANUALES/commands_log.json,same ID/same body same job; altered body409,Reconcile before retry
+Normal frontend and real explanation,PASS,manual UI,EVIDENCIAS_MANUALES/UI_VERIFICATION.json,5173->8088->19101->19100,Personal review next
+CSV browser download,NOT_RUN,browser automation,EVIDENCIAS_MANUALES/UI_VERIFICATION.json,NOT_CONFIRMED: tool timeout,Check browser downloads manually; file/API export passed
+Offline CSV/JSON/PDF/PNG,PASS,local artifact,../../data/runtime/review_checked/export/reproduction_manifest.json,exports and hashes generated,Use new output folder
+Annual canonical verification,PASS,historical native evidence,../../docs/publication/EVIDENCE_FOR_DIGEST/canonical_annual_results.json,26280 converged steps; no new annual execution,Full-year rerun optional if inputs change
+Annual full physical feasibility,FAIL,native annual,C:\Universidad\Monitoria\DT_OpenDSS_cloud\docs\research\evidence\annual_summary.json,overload remains 2293/2285h vs2347,Mitigation only; do not claim full feasibility
+Calibrated SAIDI/SAIFI benefit,BLOCKED,scientific,INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md,missing failure history/hotspot calibration,Obtain original engineering and field data
+Exact TYN_201 reproduction,BLOCKED,scientific,INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md,original feeder/profiles/locations absent,Obtain original sources/licence/revision
+Thermal ageing real,BLOCKED,scientific,INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md,NOT_EVALUATED without hotspot/reference,Obtain documented thermal parameters
+Native terminal energy target,NOT_RUN,deferred extension,INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md,70% initial target enforced only in PLANNED MILP,Add native terminal target if required
+PV/flex actuation,NOT_RUN,not actuated,INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md,PV observed; no optimized PV/flex actuation,Do not claim control
+Ruff changed motor / DERMS,PASS,static,REGRESION_FINAL.json,new code clean,Keep historical debt separate
+Ruff global motor,FAIL,historical static debt,REGRESION_FINAL.json,121 existing findings,Separate cleanup review
+JS/Biome/Vite,PASS,frontend,EVIDENCIAS_MANUALES/vite_build_final.log,2 tests;26 files;29 modules,Bundle warning >500 kB
+AWS and stateful failover,NOT_RUN,external runtime,REGRESION_FINAL.json,"no deployment, no resource mutations",Separate authorization/testing
+Fresh installation/rollback,NOT_RUN,Windows operations,GUIA_PRUEBAS_Y_OPERACION_WINDOWS.md,existing dependencies used; no rollback executed,Review before altering machine
+IASAM digest format,PASS,PDF visual/metadata,../publication/IASAM2027_DIGEST/DIGEST_VALIDATION.md,4 pages; anonymous; editable TEX,Human scientific review; no submission

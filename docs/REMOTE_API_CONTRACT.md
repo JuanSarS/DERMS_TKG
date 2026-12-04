@@ -16,3 +16,20 @@ API aditiva y límites documentados en [FINAL_ACCEPTANCE](release/FINAL_ACCEPTAN
 POST portfolios consume estado y física del motor, persiste resultados RDF/SQL;
 los índices de confiabilidad son posteriores. Modelo y upload conservan validación
 y autorización nativa, sin DSS arbitrario.
+
+
+## Explicaciones verificadas con Ollama real — revisión 2026-12-03
+
+`POST /api/research/v1/portfolios/{run_id}/candidates/{candidate_id}/explain`
+acepta query `question` (máximo 500 caracteres), `asset`, `valid_from` y `valid_to`.
+Los hechos proceden del resultado SQL y los estados RDF persistidos del ámbito solicitado.
+Un activo sin hechos devuelve NO_DATA; no se completan valores ausentes con métricas generales.
+Una evidencia de otra corrida/candidato/activo/ventana se rechaza antes de invocar el modelo.
+CITED_CLAIMS_ONLY contiene `generation` con endpoint/modelo/contadores de inferencia real,
+claim_ids permitidos y evidencia recuperada. Las cifras visibles se formatean desde los hechos
+verificados; el modelo selecciona citas y no ejecuta consignas. Un fallo de servicio conserva
+fallback con estado UNAVAILABLE, que no acredita inferencia real.
+Prueba real: docs/validation/OLLAMA_REAL_20261203.md. El laboratorio de revisión usa
+`--authenticated`, JWT del manager y Bearer del worker, con credenciales locales efímeras
+ignoradas por Git. DERMS_REVIEW_STORE/DERMS_REVIEW_ACCESS_FILE permiten conectar el backend
+habitual a la misma evidencia aislada sin editar secretos ni el histórico predeterminado.

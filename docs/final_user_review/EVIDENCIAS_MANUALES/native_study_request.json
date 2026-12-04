@@ -1,0 +1,23 @@
+{
+  "command_id": "83731988-5455-4548-b82a-f37c8328bd43",
+  "scenario": "manual_review",
+  "config": {
+    "duration_hours": 1,
+    "step_minutes": 30,
+    "telemetry": true,
+    "simulation_start": "2025-01-01T00:00:00-05:00",
+    "profile_source": "constant",
+    "load_multiplier": 0.6
+  },
+  "plans": [
+    {
+      "element": "Storage.area_b",
+      "bus": "634",
+      "kw": [
+        10,
+        -10
+      ]
+    }
+  ],
+  "voltage_max_pu": 1.06
+}

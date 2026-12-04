@@ -34,6 +34,9 @@ export async function studyPage(root) {
     <details><summary>Configuracion JSON avanzada</summary><textarea id="advancedStudy" rows="5" placeholder="Opcional: campos de PortfolioRequest"></textarea></details>
     <label for="studyId">Consultar estudio guardado</label><input id="studyId"><button id="readStudy">Consultar</button>
     <button type="button" id="inspectKnowledge">Consultar TKG: recurso y ventana</button><pre id="knowledgeOutput"></pre>
+    <label for="explainCandidate">Candidato para explicar</label><select id="explainCandidate"></select>
+    <label for="explainQuestion">Pregunta a Ollama (solo hechos citados)</label><input id="explainQuestion" value="Cita J, SAIDI y SAIFI con unidades y sin afirmar optimo global.">
+    <button type="button" id="explainStudy">Explicar evidencia con Ollama</button><pre id="explainOutput"></pre>
     <div id="studyOutput"></div></section>`;
   let inventory = null;
   let network = null;
@@ -105,7 +108,13 @@ export async function studyPage(root) {
         elements: [
           ...[...nodes].map((id) => ({ data: { id } })),
           ...inventory.branches.map((b, i) => ({
-            data: { id: `edge-${i}`, source: b.bus_from, target: b.bus_to, label: b.element },
+            data: {
+              id: `edge-${i}`,
+              source: b.bus_from,
+              target: b.bus_to,
+              label: b.element,
+              element: b.element,
+            },
           })),
         ],
         style: [
@@ -175,6 +184,14 @@ export async function studyPage(root) {
     }
   };
   function render(result) {
+    fill(
+      byId("explainCandidate"),
+      result.candidates ?? [],
+      (c) => c.candidate_id,
+      (c) => c.candidate_id,
+    );
+    byId("explainCandidate").value =
+      result.controls?.B2?.best_candidate_id ?? result.candidates?.[0]?.candidate_id ?? "";
     if (network) {
       const selected =
         result.candidates.find((c) => c.candidate_id === result.controls?.B2?.best_candidate_id) ??
@@ -308,6 +325,22 @@ export async function studyPage(root) {
     };
     output.prepend(pngButton);
   }
+  byId("explainStudy").onclick = async () => {
+    byId("explainOutput").textContent = "Consultando evidencia persistida y modelo local...";
+    try {
+      const params = new URLSearchParams({
+        candidate_id: byId("explainCandidate").value,
+        question: byId("explainQuestion").value,
+      });
+      const answer = await request(
+        `/research/v1/portfolios/${encodeURIComponent(byId("studyId").value)}/explain?${params}`,
+        "POST",
+      );
+      byId("explainOutput").textContent = JSON.stringify(answer.explanation, null, 2);
+    } catch (error) {
+      byId("explainOutput").textContent = error.message;
+    }
+  };
   byId("studyForm").onsubmit = async (event) => {
     event.preventDefault();
     if (inventory?.status !== "READY") {

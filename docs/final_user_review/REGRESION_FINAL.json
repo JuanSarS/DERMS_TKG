@@ -1,0 +1,138 @@
+{
+  "created_at": "2026-12-04T03:16:55.896045+00:00",
+  "source_date_local": "2026-12-03 America/Bogota",
+  "initial_commits": {
+    "motor": "8c9dfc6ae87544f8e9891930aca5a9d1623e3e7f",
+    "derms": "a4a11788257dd06d17a2d7691c173029e46edf4d"
+  },
+  "pytest": {
+    "motor": {
+      "tests": "111",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "14.196"
+    },
+    "derms": {
+      "tests": "66",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "14.621"
+    }
+  },
+  "javascript": {
+    "passed": 2,
+    "failed": 0
+  },
+  "biome": {
+    "status": "PASS",
+    "files": 26
+  },
+  "vite": {
+    "status": "PASS",
+    "modules": 29,
+    "bundle_kb": 709.9,
+    "warning": "chunk >500 kB"
+  },
+  "ruff": {
+    "derms": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "motor_changed_files": "PASS E4,E7,E9,F,I",
+    "motor_global": {
+      "status": "FAIL_HISTORICAL_DEBT",
+      "findings": 121,
+      "by_code": {
+        "SIM115": 2,
+        "UP032": 2,
+        "BLE001": 9,
+        "I001": 57,
+        "RUF022": 2,
+        "UP017": 16,
+        "UP035": 4,
+        "UP037": 3,
+        "SIM905": 1,
+        "F841": 1,
+        "SIM102": 1,
+        "S110": 4,
+        "B008": 2,
+        "SIM117": 2,
+        "F401": 5,
+        "UP041": 1,
+        "C408": 6,
+        "RUF007": 1,
+        "PERF101": 1,
+        "RUF059": 1
+      }
+    }
+  },
+  "real_ollama": {
+    "status": "PASS",
+    "cases": 20,
+    "real_inferences": 15,
+    "model": "llama3.2:latest",
+    "installed_version": "0.40.19"
+  },
+  "manual_checks": {
+    "status": "PASS",
+    "checks": 17
+  },
+  "authenticated_http": {
+    "status": "EXPERIMENTAL",
+    "controls": {
+      "B0": {
+        "best_candidate_id": "B0-all",
+        "status": "BEST_EVALUATED_NOT_GLOBAL"
+      },
+      "B1": {
+        "best_candidate_id": "B1-all",
+        "status": "BEST_EVALUATED_NOT_GLOBAL"
+      },
+      "B2": {
+        "best_candidate_id": "B2-all",
+        "status": "BEST_EVALUATED_NOT_GLOBAL"
+      }
+    },
+    "wall_seconds": 18.517659100005403,
+    "processes": 3,
+    "transport": "REAL_LOOPBACK_HTTP",
+    "authentication_scope": "NATIVE_MANAGER_JWT_AND_WORKER_BEARER_EPHEMERAL",
+    "ollama": "NOT_RUN",
+    "aws": "NOT_RUN",
+    "created_at": "2026-12-04T02:13:58.559174+00:00"
+  },
+  "annual": "Canonical equivalent evidence verified; 9 sensitivity evaluations replayed; three annual QSTS NOT_REEXECUTED",
+  "ui": {
+    "status": "PASS_MANUAL_UI",
+    "browser_url": "http://127.0.0.1:5173",
+    "observed": [
+      "preflight READY, 15 customers, 3 Storage",
+      "new B0/B1/B2 run from form",
+      "Ollama explanation button rendered cited JSON"
+    ],
+    "run_id": "106d9358-ce70-494e-ac7b-4dbe419eccf7",
+    "wall_seconds": 15.6212707,
+    "real_inference": {
+      "model": "llama3.2:latest",
+      "endpoint": "/api/chat",
+      "wall_seconds": 1.1704123,
+      "prompt_eval_count": 1131,
+      "eval_count": 73
+    },
+    "csv_browser_download": "NOT_CONFIRMED; browser tool timed out; file/API exports PASS",
+    "png_browser_download": "NOT_RUN; offline pdftoppm PNG export PASS"
+  },
+  "not_run": [
+    "AWS",
+    "Docker build",
+    "multi-host/stateful failover",
+    "fresh Windows installation",
+    "physical Ctrl+C key",
+    "rollback",
+    "another model download"
+  ],
+  "editable_formats": "MD report/guide and TEX digest; DOCX not delivered because no validated Word/LibreOffice renderer was available",
+  "secrets": "No local access file, credentials, SQLite or full RDF dump included in tracked review package"
+}

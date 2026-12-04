@@ -1,0 +1,4142 @@
+{
+  "status": "EXPERIMENTAL",
+  "request_id": "09b5f26b-b5a2-4676-9011-d069f7d8e726",
+  "request": {
+    "request_id": "09b5f26b-b5a2-4676-9011-d069f7d8e726",
+    "case": "research_ieee13",
+    "session_id": null,
+    "start": "2025-01-01T00:00:00-05:00",
+    "hours": 24,
+    "step_minutes": 30,
+    "load_multiplier": 1.2,
+    "voltage_min_pu": 0.95,
+    "voltage_max_pu": 1.06,
+    "critical_asset": "Transformer.xfm1",
+    "criticality": 10.0,
+    "events": [
+      {
+        "element": "Storage.area_b",
+        "start": "2025-01-01T17:00:00-05:00",
+        "end": "2025-01-01T20:00:00-05:00",
+        "available": false,
+        "max_kw": null,
+        "min_soc_kwh": null
+      }
+    ],
+    "static_unavailable": [
+      "Storage.central"
+    ],
+    "controls": [
+      "B2"
+    ],
+    "include_rejected": true,
+    "timeout_seconds": 180.0,
+    "references": {
+      "utilization": 24.0,
+      "overload": 1.0,
+      "voltage": 1.0,
+      "throughput": 1000.0,
+      "losses": 1000.0,
+      "cost": 1000.0
+    },
+    "weights": {
+      "utilization": 1.0,
+      "overload": 100.0,
+      "voltage": 100.0,
+      "throughput": 0.01,
+      "losses": 0.01,
+      "cost": 0.0
+    }
+  },
+  "controls": {
+    "B2": {
+      "best_candidate_id": null,
+      "status": "NO_FEASIBLE_CANDIDATE"
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "B2-idle",
+      "assessment": {
+        "status": "VIOLATION_REMAINS",
+        "objective": 1993.3572071938434,
+        "values": {
+          "overload": 19.71839942975349,
+          "utilization": 515.3401792717787,
+          "voltage": 0.0,
+          "throughput": 107.99997227881211,
+          "losses": 4367.674911404004,
+          "cost": 10072.10075556022
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.58787334368659
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181303837200945
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486321708
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994839412
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          }
+        ],
+        "reasons": [],
+        "references": {
+          "utilization": 24.0,
+          "overload": 1.0,
+          "voltage": 1.0,
+          "throughput": 1000.0,
+          "losses": 1000.0,
+          "cost": 1000.0
+        },
+        "weights": {
+          "utilization": 1.0,
+          "overload": 100.0,
+          "voltage": 100.0,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0.0
+        }
+      },
+      "plans": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-all",
+      "assessment": {
+        "status": "VIOLATION_REMAINS",
+        "objective": 1902.8127243476588,
+        "values": {
+          "overload": 18.815374752075414,
+          "utilization": 509.42148953103805,
+          "voltage": 0.0,
+          "throughput": 600.894250113214,
+          "losses": 4334.480048965672,
+          "cost": 10024.287560902112
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760168229036935
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508604117602719
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.576033263046032
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956605243705
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760332630461693
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956605246725
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5762083635915787
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1518748950660984
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912477739764
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714975667737
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760332638046177
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956621331607
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912477611475
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714975381075
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760332638046177
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956621331607
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912477611475
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714975381075
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.551462433571267
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561379692
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486157473
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994478166
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5994783219226927
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181901697148596
+          }
+        ],
+        "reasons": [],
+        "references": {
+          "utilization": 24.0,
+          "overload": 1.0,
+          "voltage": 1.0,
+          "throughput": 1000.0,
+          "losses": 1000.0,
+          "cost": 1000.0
+        },
+        "weights": {
+          "utilization": 1.0,
+          "overload": 100.0,
+          "voltage": 100.0,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0.0
+        }
+      },
+      "plans": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "kw": [
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -39.889196675899974
+          ]
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "kw": [
+            40.0,
+            40.0,
+            40.0,
+            39.40000000000004,
+            -0.0,
+            40.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            40.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "kw": [
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-downstream",
+      "assessment": {
+        "status": "VIOLATION_REMAINS",
+        "objective": 1914.6845089094363,
+        "values": {
+          "overload": 18.933735800216347,
+          "utilization": 510.3617238484383,
+          "voltage": 0.0,
+          "throughput": 226.19965177527035,
+          "losses": 4359.506426547825,
+          "cost": 10059.478745561826
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760168229036935
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508604117602719
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.576033263046032
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956605243705
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760332630461693
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956605246725
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5762083635915787
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1518748950660984
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912477739764
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714975667737
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760332638046177
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956621331607
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912477611475
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714975381075
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5760332638046177
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.1508956621331607
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912477611475
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714975381075
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323447
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843318
+          }
+        ],
+        "reasons": [],
+        "references": {
+          "utilization": 24.0,
+          "overload": 1.0,
+          "voltage": 1.0,
+          "throughput": 1000.0,
+          "losses": 1000.0,
+          "cost": 1000.0
+        },
+        "weights": {
+          "utilization": 1.0,
+          "overload": 100.0,
+          "voltage": 100.0,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0.0
+        }
+      },
+      "plans": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "kw": [
+            40.0,
+            40.0,
+            40.0,
+            39.40000000000004,
+            -0.0,
+            40.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            40.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-resource-1",
+      "assessment": {
+        "status": "VIOLATION_REMAINS",
+        "objective": 1981.4854226320938,
+        "values": {
+          "overload": 19.60003838161257,
+          "utilization": 514.3999449550133,
+          "voltage": 0.0,
+          "throughput": 482.6945706167557,
+          "losses": 4342.648533821738,
+          "cost": 10036.909570900505
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.58787334368659
+          },
+          {
+            "time": "2025-01-01T05:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181303837200945
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486321708
+          },
+          {
+            "time": "2025-01-01T05:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994839412
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T06:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T06:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T07:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T07:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T08:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T08:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T09:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T09:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T10:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T10:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T11:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T11:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T12:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T12:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T13:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T13:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T14:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T14:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T15:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T15:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T16:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T16:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T17:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T17:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T18:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T18:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T19:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T19:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T20:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-01T20:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T21:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-01T21:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.551462433571267
+          },
+          {
+            "time": "2025-01-01T22:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561379692
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-01T22:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-01T23:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-01T23:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-02T00:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5514624335567835
+          },
+          {
+            "time": "2025-01-02T00:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181130561032747
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486157473
+          },
+          {
+            "time": "2025-01-02T01:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994478166
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T01:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T02:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T02:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323427
+          },
+          {
+            "time": "2025-01-02T03:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843316
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T03:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843311
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5878912486323467
+          },
+          {
+            "time": "2025-01-02T04:00:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181714994843305
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "reason": "VOLTAGE"
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Line.650632",
+            "reason": "OVERLOAD",
+            "utilization": 1.5994783219226927
+          },
+          {
+            "time": "2025-01-02T04:30:00Z",
+            "asset_id": "Transformer.xfm1",
+            "reason": "OVERLOAD",
+            "utilization": 1.2181901697148596
+          }
+        ],
+        "reasons": [],
+        "references": {
+          "utilization": 24.0,
+          "overload": 1.0,
+          "voltage": 1.0,
+          "throughput": 1000.0,
+          "losses": 1000.0,
+          "cost": 1000.0
+        },
+        "weights": {
+          "utilization": 1.0,
+          "overload": 100.0,
+          "voltage": 100.0,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0.0
+        }
+      },
+      "plans": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "kw": [
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -39.889196675899974
+          ]
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-overrated",
+      "assessment": {
+        "status": "REJECTED",
+        "reasons": [
+          {
+            "status": "NOT_SUPPORTED",
+            "element": "Storage.area_a",
+            "requested_kw": 600.0,
+            "observed_kw": null,
+            "soc_percent": null,
+            "soc_kwh": null,
+            "capacity_kwh": null,
+            "applied_kw": null,
+            "duration_hours": 0,
+            "state": null,
+            "converged": null,
+            "message": "Exceeds kW rating"
+          }
+        ]
+      },
+      "plans": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "kw": [
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0,
+            600.0
+          ]
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "kw": [
+            40.0,
+            40.0,
+            40.0,
+            39.40000000000004,
+            -0.0,
+            40.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            40.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "kw": [
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "full_local_evidence": "C:\\Universidad\\Maestria\\DERMS_TKG_reliability\\data\\runtime\\review_checked\\manual_checks\\no_feasible.json"
+}

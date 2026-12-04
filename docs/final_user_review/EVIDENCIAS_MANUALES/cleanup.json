@@ -1,0 +1,9 @@
+{
+  "method": "Own process tree and shutdown marker",
+  "backend_parent": 23968,
+  "vite": 30416,
+  "ollama_preserved": 34696,
+  "remaining_lab_listeners": 0,
+  "ollama_still_listening": true,
+  "status": "PASS"
+}

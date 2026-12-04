@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from types import SimpleNamespace
 
 from fastapi import FastAPI, Request
@@ -39,7 +41,11 @@ configure_logging()
 async def lifespan(app: FastAPI):
     if settings.host not in ("127.0.0.1", "localhost"):
         raise RuntimeError("Este prototipo solo permite servicio en 127.0.0.1")
-    store = Store()
+    store = (
+        Store(Path(os.environ["DERMS_REVIEW_STORE"]))
+        if os.getenv("DERMS_REVIEW_STORE")
+        else Store()
+    )
     remote = RemoteOpenDSS()
     monitor = HealthMonitor(remote)
     manager = RunManager(store)

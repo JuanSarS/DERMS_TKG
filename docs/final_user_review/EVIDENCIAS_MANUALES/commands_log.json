@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "lab": "C:\\Universidad\\Maestria\\DERMS_TKG_reliability\\data\\runtime\\review_checked",
+  "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+  "commands": [
+    {
+      "method": "GET",
+      "path": "/models",
+      "status": "PASS",
+      "seconds": 0.0800642000103835
+    },
+    {
+      "method": "POST",
+      "path": "/simulations",
+      "status": "PASS",
+      "seconds": 0.044433099988964386
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/model/preflight",
+      "status": "PASS",
+      "seconds": 0.11299370000779163
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/capabilities",
+      "status": "PASS",
+      "seconds": 0.021695800009183586
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/storage/state",
+      "status": "PASS",
+      "seconds": 0.023430500004906207
+    },
+    {
+      "method": "POST",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/reliability/scenarios",
+      "status": "PASS",
+      "seconds": 0.02210950000153389
+    },
+    {
+      "method": "POST",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/reliability/scenarios",
+      "status": "PASS",
+      "seconds": 0.026012900008936413
+    },
+    {
+      "check": "same command_id with different payload",
+      "status": "PASS",
+      "http": 409
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/scenario-status/40038513-59ed-4dc2-ac7f-90ed96b66939",
+      "status": "PASS",
+      "seconds": 0.02290559999528341
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/asset-series/40038513-59ed-4dc2-ac7f-90ed96b66939?after_step=0&limit=96",
+      "status": "PASS",
+      "seconds": 0.030428700003540143
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/19b6bf5a-278b-43c0-857c-025100ebb348/research/v1/storage/state",
+      "status": "PASS",
+      "seconds": 0.02053560000786092
+    },
+    {
+      "method": "POST",
+      "path": "/simulations",
+      "status": "PASS",
+      "seconds": 0.03864850000536535
+    },
+    {
+      "method": "GET",
+      "path": "/simulations/b04ad7ad-92a2-4463-a2f0-61a68e4f9a4e/research/v1/model/preflight",
+      "status": "PASS",
+      "seconds": 0.05182490000152029
+    },
+    {
+      "method": "DELETE",
+      "path": "/simulations/b04ad7ad-92a2-4463-a2f0-61a68e4f9a4e",
+      "status": "PASS",
+      "seconds": 0.031463999999687076
+    },
+    {
+      "check": "no_feasible",
+      "status": "PASS",
+      "request_id": "09b5f26b-b5a2-4676-9011-d069f7d8e726"
+    },
+    {
+      "check": "window_changed",
+      "status": "PASS",
+      "request_id": "9ab13cb8-2501-40b6-9b6e-1acc1922964d"
+    },
+    {
+      "check": "manual line/transformer/SOC/J and RDF as-of",
+      "status": "PASS",
+      "graphs": 30,
+      "quads": 154312
+    }
+  ],
+  "secrets": "OMITTED",
+  "annual_reexecution": "NOT_RUN; existing canonical full-year evidence verified instead"
+}

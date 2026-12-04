@@ -78,6 +78,17 @@ def main():
         )
         for key in ("AUTH_USERS_JSON_FILE", "JWT_SECRET_FILE", "WORKER_SHARED_TOKEN_FILE"):
             env.pop(key, None)
+        # Private, ignored, ephemeral access for explicit manual native API checks.
+        (args.output / "review_access.local.json").write_text(
+            json.dumps(
+                {
+                    "base_url": env["RESEARCH_MOTOR_URL"],
+                    "username": "review_operator",
+                    "password": password,
+                }
+            ),
+            encoding="utf8",
+        )
     processes = []
     handles = []
 

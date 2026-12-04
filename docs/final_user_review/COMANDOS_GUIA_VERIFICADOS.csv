@@ -1,0 +1,144 @@
+step,block,execution,powershell_exact,evidence,scope
+1. Terminal 1: ubicar proyectos y comprobar herramientas — PROBADO,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$env:MOTOR_REPO='C:/Universidad/Monitoria/DT_OpenDSS_cloud'
+$reviewLab='data/runtime/user_review_01'
+Test-Path .venv/Scripts/python.exe
+Test-Path ""$env:MOTOR_REPO/.venv/Scripts/python.exe""
+.venv/Scripts/python.exe --version
+node --version
+$PSVersionTable.PSVersion",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+2. Comprobar Git sin cambiar historia — PROBADO,1,PROBADO,"git status --short --branch
+git branch --show-current
+git log -1 --format='%H %cI %s'
+git -C $env:MOTOR_REPO status --short --branch
+git -C $env:MOTOR_REPO log -1 --format='%H %cI %s'",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+3. Comprobar Ollama existente — PROBADO,1,PROBADO,"$ollamaExe=Join-Path $env:LOCALAPPDATA 'Programs/Ollama/ollama.exe'
+& $ollamaExe --version
+& $ollamaExe list
+Invoke-RestMethod http://127.0.0.1:11434/api/tags",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+4. Revisar puertos y modelo — PROBADO,1,PROBADO,"Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
+  Where-Object LocalPort -in 19100,19101,19102,11434,8088,5173 |
+  Select-Object LocalAddress,LocalPort,OwningProcess
+Test-Path ""$env:MOTOR_REPO/data/research/ieee13/Master.dss""
+Test-Path ""$env:MOTOR_REPO/data/networks/ieee13/IEEE13Nodeckt.dss""",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+5. Iniciar los tres procesos — PROBADO,1,PROBADO,".venv/Scripts/python.exe -m scripts.run_iasam_http_demo `
+  --motor $env:MOTOR_REPO --output $reviewLab `
+  --authenticated --keep-running --shutdown-file ""$reviewLab/stop.signal""",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+6. Terminal 2: verificar salud e identificar la corrida — PROBADO,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$reviewLab='data/runtime/user_review_01'
+$derms='http://127.0.0.1:19102'
+Invoke-RestMethod ""$derms/health""
+Invoke-RestMethod ""$derms/api/llm/status""
+$report=Get-Content ""$reviewLab/controlled_results.json"" -Raw | ConvertFrom-Json
+$runId=$report.request_id
+$runId
+$report.controls",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+12. Consultar índices y candidatos — PROBADO,1,PROBADO,"$saved=Invoke-RestMethod ""$derms/api/research/v1/portfolios/$runId""
+$saved.result.controls
+$saved.result.candidates | ForEach-Object {
+  [pscustomobject]@{Candidato=$_.candidate_id;Estado=$_.assessment.status;J=$_.assessment.objective}
+}",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+13. Consultar TKG y estado por ventana — PROBADO,1,PROBADO,"$query='candidate_id=B2-all&asset_id=Storage.area_b&start=2025-01-01T22:30:00Z&end=2025-01-01T23:00:00Z'
+$evidence=Invoke-RestMethod ""$derms/api/research/v1/portfolios/$runId/evidence?$query""
+$evidence.claims | Select-Object name,value,unit,time,source_kind,id",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+14. Preguntar a Ollama real — PROBADO,1,PROBADO,"$question=[uri]::EscapeDataString('Cita SAIDI y SAIFI con unidades y horizonte anual.')
+$answer=Invoke-RestMethod -Method Post ""$derms/api/research/v1/portfolios/$runId/explain?candidate_id=B2-all&question=$question""
+$answer.explanation",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+15. Repetir las pruebas reales y adversariales — PROBADO,1,PROBADO,".venv/Scripts/python.exe -m scripts.validate_ollama_real `
+  --store ""$reviewLab/store.sqlite"" --run-id $runId `
+  --output ""$reviewLab/ollama_validation""",EVIDENCIAS_MANUALES/ollama_repeated_real.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+16. Ejecutar la comprobación práctica completa — PROBADO,1,PROBADO,.venv/Scripts/python.exe -m scripts.manual_review_checks --lab $reviewLab,EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+17. Guardar evidencia — PROBADO por archivo/API,1,PROBADO,"$saved | ConvertTo-Json -Depth 100 | Set-Content ""$reviewLab/my_saved_result.json"" -Encoding utf8
+$saved.result.candidates | ForEach-Object {
+  [pscustomobject]@{candidate=$_.candidate_id;status=$_.assessment.status;J=$_.assessment.objective}
+} | Export-Csv ""$reviewLab/my_candidates.csv"" -NoTypeInformation
+Get-FileHash ""$reviewLab/my_saved_result.json"" -Algorithm SHA256",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+18. Cerrar sin perder datos — PROBADO mediante señal,1,PROBADO,"Set-Content ""$reviewLab/stop.signal"" -Value stop",EVIDENCIAS_MANUALES/cleanup.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario. Cierre probado por señal y PIDs propios; tecla Ctrl+C física NO_EJECUTADA.
+"19. Verificar/generar el overlay — PROBADO, sin descarga",1,PROBADO,"Set-Location C:/Universidad/Monitoria/DT_OpenDSS_cloud
+.venv/Scripts/python.exe -m scripts.build_research_case
+Get-FileHash data/research/ieee13/Master.dss -Algorithm SHA256
+Get-FileHash data/research/ieee13/annual_profile.csv -Algorithm SHA256",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+20. Crear una sesión nativa propia — PROBADO por API y CLI,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$reviewLab='data/runtime/user_review_01'
+'{""topology"":""research_ieee13""}' | Set-Content ""$reviewLab/create_session.json"" -Encoding utf8
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab `
+  --path /simulations --method POST --body ""$reviewLab/create_session.json"" `
+  --save ""$reviewLab/my_session.json""
+$sid=(Get-Content ""$reviewLab/my_session.json"" -Raw | ConvertFrom-Json).session_id
+$nativeBase=""/simulations/$sid/research/v1""
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab --path ""$nativeBase/model/preflight""
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab --path ""$nativeBase/storage/state""",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+21. Lanzar un job y leer progreso/series — PROBADO,1,PROBADO,"$spec=Get-Content ""$reviewLab/manual_checks/native_study_request.json"" -Raw | ConvertFrom-Json
+$spec.command_id=[guid]::NewGuid().ToString()
+$spec | ConvertTo-Json -Depth 50 | Set-Content ""$reviewLab/my_study.json"" -Encoding utf8
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab `
+  --path ""$nativeBase/reliability/scenarios"" --method POST `
+  --body ""$reviewLab/my_study.json"" --save ""$reviewLab/my_job.json""
+$jobId=(Get-Content ""$reviewLab/my_job.json"" -Raw | ConvertFrom-Json).job_id
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab --path ""$nativeBase/scenario-status/$jobId""
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab `
+  --path ""$nativeBase/asset-series/$($jobId)?after_step=0&limit=96"" `
+  --save ""$reviewLab/my_native_series.json""",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+22. Iniciar el backend habitual en Terminal 2 — PROBADO,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$reviewLab='data/runtime/user_review_01'
+$env:DERMS_REVIEW_ACCESS_FILE=(Resolve-Path ""$reviewLab/review_access.local.json"").Path
+$env:DERMS_REVIEW_STORE=Join-Path (Get-Location).Path ""$reviewLab/store.sqlite""
+.venv/Scripts/python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8088",EVIDENCIAS_MANUALES/UI_VERIFICATION.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario. Mismos argv y entorno ejecutados con Start-Process oculto; script start.ps1 interactivo completo NO_EJECUTADO.
+23. Iniciar Vite en Terminal 3 — PROBADO,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability/frontend
+node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173",EVIDENCIAS_MANUALES/UI_VERIFICATION.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario. Mismos argv y entorno ejecutados con Start-Process oculto; script start.ps1 interactivo completo NO_EJECUTADO.
+24. Comparación controlada y cambios de condiciones — PROBADO,1,PROBADO,"$report=Get-Content ""$reviewLab/controlled_results.json"" -Raw | ConvertFrom-Json
+$report.candidates | Where-Object {$_.native} | ForEach-Object {
+  $_.candidate_id
+  $_.native.initial_storage | Select-Object element,soc_kwh
+}",EVIDENCIAS_MANUALES/window_changed_summary.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+24. Comparación controlada y cambios de condiciones — PROBADO,2,PROBADO,"$newRequest=$report.request
+$newRequest.request_id=[guid]::NewGuid().ToString()
+$newRequest.controls=@('B2')
+$newRequest.events=@()
+$changed=Invoke-RestMethod -Method Post ""$derms/api/research/v1/portfolios"" `
+  -ContentType 'application/json' -Body ($newRequest | ConvertTo-Json -Depth 50)
+$changed.controls",EVIDENCIAS_MANUALES/window_changed_summary.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+"26. Año completo y sensibilidad — canónico verificado, año NO_REEJECUTADO",1,NO_EJECUTADO_LITERAL,"Set-Location C:/Universidad/Monitoria/DT_OpenDSS_cloud
+.venv/Scripts/python.exe -m scripts.run_research_evidence --hours 8760 `
+  --output data/runtime/user_review_annual_01
+.venv/Scripts/python.exe -m scripts.replay_stress_sensitivity `
+  data/runtime/user_review_annual_01 --output data/runtime/user_review_annual_01/sensitivity.json",EVIDENCIAS_MANUALES/commands_log.json,Nueva corrida anual no repetida. Canónicos equivalentes verificados; sensibilidad repetida sobre iasam_study_rating450 en review_sensitivity_20261203.json.
+27. Exportación científica fuera del navegador — PROBADO,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$reviewLab='data/runtime/user_review_01'
+$docPython='C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe'
+& $docPython scripts/build_iasam_package.py `
+  --motor C:/Universidad/Monitoria/DT_OpenDSS_cloud `
+  --annual C:/Universidad/Monitoria/DT_OpenDSS_cloud/data/runtime/iasam_study_rating450/canonical_results.json `
+  --controlled ""$reviewLab/controlled_results.json"" --output ""$reviewLab/export""
+pdftoppm -f 3 -l 3 -png ""$reviewLab/export/evidence_figures.pdf"" ""$reviewLab/observed_soc""",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario. Exportación real en data/runtime/review_checked/export; PNG por pdftoppm.
+28. Regresión e integridad — PROBADO,1,PROBADO,"Set-Location C:/Universidad/Monitoria/DT_OpenDSS_cloud
+.venv/Scripts/python.exe -m pytest tests -q -p no:faulthandler
+Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$env:MOTOR_REPO='C:/Universidad/Monitoria/DT_OpenDSS_cloud'
+.venv/Scripts/python.exe -m pytest tests -q -p no:faulthandler
+.venv/Scripts/python.exe -m ruff check backend scripts tests
+Set-Location frontend
+node --test tests/*.test.js
+node node_modules/@biomejs/biome/bin/biome check .
+node node_modules/vite/bin/vite.js build",REGRESION_FINAL.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+29. Cierre y conservación — PROBADO con PIDs propios/señal,1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+.venv/Scripts/python.exe -m scripts.review_motor --lab $reviewLab `
+  --path ""/simulations/$sid"" --method DELETE
+Set-Content ""$reviewLab/stop.signal"" -Value stop",EVIDENCIAS_MANUALES/cleanup.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario. Cierre probado por señal y PIDs propios; tecla Ctrl+C física NO_EJECUTADA.
+"C2. Una línea, un transformador, SOC y J — PROBADO",1,PROBADO,"Set-Location C:/Universidad/Maestria/DERMS_TKG_reliability
+$reviewLab='data/runtime/user_review_01'
+$m=Get-Content ""$reviewLab/manual_checks/manual_electrical.json"" -Raw | ConvertFrom-Json
+$uLine=($m.line.currents_a | Measure-Object -Maximum).Maximum/$m.line.rating_a
+$uTransformer=($m.transformer.windings | ForEach-Object {$_.observed_kva/$_.rating_kva} | Measure-Object -Maximum).Maximum
+$s=$m.storage
+$eAfter=$s.soc_before_kwh-$s.duration_hours*($s.observed_kw+$s.rated_kw*$s.idle_losses_percent/100)/($s.discharge_efficiency_percent/100)
+$uLine
+$uTransformer
+$eAfter
+[math]::Abs($eAfter-$s.soc_after_kwh) -lt 0.00001",EVIDENCIAS_MANUALES/manual_electrical.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.
+C3. Integridad y procedencia — PROBADO,1,PROBADO,"$motor='C:/Universidad/Monitoria/DT_OpenDSS_cloud'
+$manifest=Get-Content ""$motor/data/research/ieee13/manifest.json"" -Raw | ConvertFrom-Json
+$masterHash=(Get-FileHash ""$motor/data/research/ieee13/Master.dss"" -Algorithm SHA256).Hash
+$masterHash -eq $manifest.files.'Master.dss'
+git status --short --branch
+git -C $motor status --short --branch",EVIDENCIAS_MANUALES/commands_log.json,Ejecutado con carpeta review_checked y UUIDs descubiertos; user_review_01 es el nombre nuevo para el usuario.

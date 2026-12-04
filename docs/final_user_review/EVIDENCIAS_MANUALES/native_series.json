@@ -1,0 +1,2318 @@
+{
+  "job_id": "40038513-59ed-4dc2-ac7f-90ed96b66939",
+  "rows": [
+    {
+      "step": 1,
+      "simulated_minutes": 30.0,
+      "simulated_hour": 0.5,
+      "opendss_hour": 0.5,
+      "opendss_time_of_step_us": 47.5,
+      "converged": true,
+      "solve_ms": 0.154,
+      "load_multiplier": 0.6,
+      "total_kw": -2044.1927990220418,
+      "total_kvar": -632.5850204835839,
+      "min_voltage_pu": 1.0000132753360158,
+      "max_voltage_pu": 1.0581452013472599,
+      "solution_iterations": 5,
+      "rss_mb": 166.293,
+      "interval_start_utc": "2025-01-01T05:00:00Z",
+      "interval_end_utc": "2025-01-01T05:30:00Z",
+      "interval_start_local": "2025-01-01T00:00:00-05:00",
+      "duration_hours": 0.5,
+      "measured_at_utc": "2026-12-04T02:14:36.116682Z",
+      "assets": [
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "rg60.1.2.3",
+              "currents_a": [
+                305.5575078762296,
+                227.12427385001962,
+                317.6166508020254
+              ],
+              "voltages_v": [
+                2517.518518272775,
+                2518.575286492176,
+                2517.26667196606
+              ],
+              "voltages_pu": [
+                1.0481898996740295,
+                1.0486298939643726,
+                1.0480850413569793
+              ],
+              "power_kw": 2040.4311619839928,
+              "power_kvar": 632.406754373013
+            },
+            {
+              "terminal": 2,
+              "bus": "632.1.2.3",
+              "currents_a": [
+                305.55794073919196,
+                227.1245154782598,
+                317.61698512710285
+              ],
+              "voltages_v": [
+                2468.593128895101,
+                2513.6941778940486,
+                2462.119875924218
+              ],
+              "voltages_pu": [
+                1.0278194044379185,
+                1.0465976035583104,
+                1.0251242114004628
+              ],
+              "power_kw": -2022.811690583179,
+              "power_kvar": -575.3752346511183
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.650632",
+          "bus_from": "rg60.1.2.3",
+          "bus_to": "632.1.2.3",
+          "currents_a": [
+            305.5575078762296,
+            227.12427385001962,
+            317.6166508020254
+          ],
+          "rating_a": 450.0,
+          "utilization": 0.7058147795600564,
+          "power_kw": 2040.4311619839928,
+          "power_kvar": 632.406754373013,
+          "losses_kw": 17.619471400813783,
+          "losses_kvar": 57.03151972189476,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "632.1.2.3",
+              "currents_a": [
+                260.8315648230527,
+                115.59812242834646,
+                259.8451978928182
+              ],
+              "voltages_v": [
+                2468.593128895101,
+                2513.6941778940486,
+                2462.119875924218
+              ],
+              "voltages_pu": [
+                1.0278194044379185,
+                1.0465976035583104,
+                1.0251242114004628
+              ],
+              "power_kw": 1540.5280355990863,
+              "power_kvar": 237.37155717883877
+            },
+            {
+              "terminal": 2,
+              "bus": "670.1.2.3",
+              "currents_a": [
+                260.8316836394836,
+                115.59808951084229,
+                259.84523810231804
+              ],
+              "voltages_v": [
+                2456.96624401839,
+                2520.064597587928,
+                2447.6751084165153
+              ],
+              "voltages_pu": [
+                1.0229784536349817,
+                1.0492499811004588,
+                1.0191100115863136
+              ],
+              "power_kw": -1536.776566511212,
+              "power_kvar": -225.24585391701152
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.632670",
+          "bus_from": "632.1.2.3",
+          "bus_to": "670.1.2.3",
+          "currents_a": [
+            260.8315648230527,
+            115.59812242834646,
+            259.8451978928182
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.40127933049700415,
+          "power_kw": 1540.5280355990863,
+          "power_kvar": 237.37155717883877,
+          "losses_kw": 3.7514690878744004,
+          "losses_kvar": 12.125703261827235,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "670.1.2.3",
+              "currents_a": [
+                256.1545634533775,
+                101.18190860418639,
+                230.0514766756835
+              ],
+              "voltages_v": [
+                2456.96624401839,
+                2520.064597587928,
+                2447.6751084165153
+              ],
+              "voltages_pu": [
+                1.0229784536349817,
+                1.0492499811004588,
+                1.0191100115863136
+              ],
+              "power_kw": 1416.7727961264468,
+              "power_kvar": 155.64411176067017
+            },
+            {
+              "terminal": 2,
+              "bus": "671.1.2.3",
+              "currents_a": [
+                256.1547877459504,
+                101.18175703072106,
+                230.05150055928712
+              ],
+              "voltages_v": [
+                2432.3710429018947,
+                2536.4091115450997,
+                2424.24409243634
+              ],
+              "voltages_pu": [
+                1.0127380358570621,
+                1.0560551562444107,
+                1.0093543120308757
+              ],
+              "power_kw": -1410.2062668440751,
+              "power_kvar": -134.43347953207618
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.670671",
+          "bus_from": "670.1.2.3",
+          "bus_to": "671.1.2.3",
+          "currents_a": [
+            256.1545634533775,
+            101.18190860418639,
+            230.0514766756835
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.3940839437744269,
+          "power_kw": 1416.7727961264468,
+          "power_kvar": 155.64411176067017,
+          "losses_kw": 6.566529282371514,
+          "losses_kvar": 21.210632228593983,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "671.1.2.3",
+              "currents_a": [
+                0.0005907503063879918,
+                0.0006101870128823282,
+                0.0005937242354239899
+              ],
+              "voltages_v": [
+                2432.3710429018947,
+                2536.4091115450997,
+                2424.24409243634
+              ],
+              "voltages_pu": [
+                1.0127380358570621,
+                1.0560551562444107,
+                1.0093543120308757
+              ],
+              "power_kw": 8.33992748484598e-12,
+              "power_kvar": -0.004423823092962067
+            },
+            {
+              "terminal": 2,
+              "bus": "680.1.2.3",
+              "currents_a": [
+                5.9117155615240335e-12,
+                3.2155493553843714e-12,
+                3.637978807091713e-12
+              ],
+              "voltages_v": [
+                2432.3710739242915,
+                2536.409147405069,
+                2424.244127240413
+              ],
+              "voltages_pu": [
+                1.0127380487734967,
+                1.0560551711750088,
+                1.0093543265218425
+              ],
+              "power_kw": -1.0811459176149396e-11,
+              "power_kvar": 2.540083956195782e-11
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.671680",
+          "bus_from": "671.1.2.3",
+          "bus_to": "680.1.2.3",
+          "currents_a": [
+            0.0005907503063879918,
+            0.0006101870128823282,
+            0.0005937242354239899
+          ],
+          "rating_a": 650.0,
+          "utilization": 9.387492505881973e-07,
+          "power_kw": 8.33992748484598e-12,
+          "power_kvar": -0.004423823092962067,
+          "losses_kw": -2.471531691425387e-12,
+          "losses_kvar": -0.004423823067561227,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "632.1.2.3",
+              "currents_a": [
+                46.797405001145265,
+                35.14632773291316,
+                35.914983966971214
+              ],
+              "voltages_v": [
+                2468.593128895101,
+                2513.6941778940486,
+                2462.119875924218
+              ],
+              "voltages_pu": [
+                1.0278194044379185,
+                1.0465976035583104,
+                1.0251242114004628
+              ],
+              "power_kw": 232.06257419732464,
+              "power_kvar": 177.60533385997795
+            },
+            {
+              "terminal": 2,
+              "bus": "633.1.2.3",
+              "currents_a": [
+                46.79758139508375,
+                35.14651627386958,
+                35.91516965600951
+              ],
+              "voltages_v": [
+                2464.3945725552326,
+                2511.0684732206273,
+                2458.4985109499457
+              ],
+              "voltages_pu": [
+                1.0260713003756368,
+                1.0455043694477248,
+                1.023616425792725
+              ],
+              "power_kw": -231.79588893705954,
+              "power_kvar": -177.26489917608865
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.632633",
+          "bus_from": "632.1.2.3",
+          "bus_to": "633.1.2.3",
+          "currents_a": [
+            46.797405001145265,
+            35.14632773291316,
+            35.914983966971214
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.07199600769406964,
+          "power_kw": 232.06257419732464,
+          "power_kvar": 177.60533385997795,
+          "losses_kw": 0.26668526026511974,
+          "losses_kvar": 0.3404346838893107,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "632.3.2",
+              "currents_a": [
+                39.47873796275285,
+                85.75203801345982
+              ],
+              "voltages_v": [
+                2462.119875924218,
+                2513.6941778940486
+              ],
+              "voltages_pu": [
+                1.0251242114004628,
+                1.0465976035583104
+              ],
+              "power_kw": 250.22108078679645,
+              "power_kvar": 160.39834361231578
+            },
+            {
+              "terminal": 2,
+              "bus": "645.3.2",
+              "currents_a": [
+                39.47895129934473,
+                85.75217836441458
+              ],
+              "voltages_v": [
+                2459.2090445489102,
+                2500.516005361285
+              ],
+              "voltages_pu": [
+                1.0239122624018333,
+                1.0411107611598356
+              ],
+              "power_kw": -249.22417667102116,
+              "power_kvar": -159.53739244533645
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.632645",
+          "bus_from": "632.3.2",
+          "bus_to": "645.3.2",
+          "currents_a": [
+            39.47873796275285,
+            85.75203801345982
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.21438009503364955,
+          "power_kw": 250.22108078679645,
+          "power_kvar": 160.39834361231578,
+          "losses_kw": 0.996904115775309,
+          "losses_kvar": 0.8609511669793574,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "645.3.2",
+              "currents_a": [
+                39.47895129934382,
+                39.479051164265535
+              ],
+              "voltages_v": [
+                2459.2090445489102,
+                2500.516005361285
+              ],
+              "voltages_pu": [
+                1.0239122624018333,
+                1.0411107611598356
+              ],
+              "power_kw": 147.2243694461142,
+              "power_kvar": 84.5370262545947
+            },
+            {
+              "terminal": 2,
+              "bus": "646.3.2",
+              "currents_a": [
+                39.47907913293413,
+                39.4790791329312
+              ],
+              "voltages_v": [
+                2456.212744152254,
+                2497.9894217659257
+              ],
+              "voltages_pu": [
+                1.0226647276610288,
+                1.0400587969394675
+              ],
+              "power_kw": -147.0260028579226,
+              "power_kvar": -84.3796983373378
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.645646",
+          "bus_from": "645.3.2",
+          "bus_to": "646.3.2",
+          "currents_a": [
+            39.47895129934382,
+            39.479051164265535
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.09869762791066383,
+          "power_kw": 147.2243694461142,
+          "power_kvar": 84.5370262545947,
+          "losses_kw": 0.19836658819156583,
+          "losses_kvar": 0.15732791725690184,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "692.1.2.3",
+              "currents_a": [
+                115.33152296183768,
+                73.98733296461606,
+                68.68877032286989
+              ],
+              "voltages_v": [
+                2432.3710309182848,
+                2536.4091109251813,
+                2424.244083125942
+              ],
+              "voltages_pu": [
+                1.012738030867586,
+                1.0560551559863025,
+                1.0093543081544134
+              ],
+              "power_kw": 429.4962364175547,
+              "power_kvar": -352.99705226532745
+            },
+            {
+              "terminal": 2,
+              "bus": "675.1.2.3",
+              "currents_a": [
+                115.32086165072431,
+                73.95265138795648,
+                68.6735037632224
+              ],
+              "voltages_v": [
+                2425.237991397416,
+                2541.4289340525334,
+                2423.7337466220597
+              ],
+              "voltages_pu": [
+                1.009768130179475,
+                1.0581452013472599,
+                1.0091418252809323
+              ],
+              "power_kw": -427.99778890148536,
+              "power_kvar": 353.719307738221
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.692675",
+          "bus_from": "692.1.2.3",
+          "bus_to": "675.1.2.3",
+          "currents_a": [
+            115.33152296183768,
+            73.98733296461606,
+            68.68877032286989
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.17743311224898103,
+          "power_kw": 429.4962364175547,
+          "power_kvar": -352.99705226532745,
+          "losses_kw": 1.49844751606934,
+          "losses_kvar": 0.7222554728935793,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "671.1.3",
+              "currents_a": [
+                38.873424953623726,
+                47.87319241519949
+              ],
+              "voltages_v": [
+                2432.3710429018947,
+                2424.24409243634
+              ],
+              "voltages_pu": [
+                1.0127380358570621,
+                1.0093543120308757
+              ],
+              "power_kw": 181.78552371807237,
+              "power_kvar": -0.42629303350391723
+            },
+            {
+              "terminal": 2,
+              "bus": "684.1.3",
+              "currents_a": [
+                38.87349259428366,
+                47.87314254505658
+              ],
+              "voltages_v": [
+                2429.4153715860707,
+                2422.678553878851
+              ],
+              "voltages_pu": [
+                1.011507417374014,
+                1.0087024869532843
+              ],
+              "power_kw": -181.5424240204963,
+              "power_kvar": 0.6203783315876024
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.671684",
+          "bus_from": "671.1.3",
+          "bus_to": "684.1.3",
+          "currents_a": [
+            38.873424953623726,
+            47.87319241519949
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.11968298103799872,
+          "power_kw": 181.78552371807237,
+          "power_kvar": -0.42629303350391723,
+          "losses_kw": 0.2430996975760645,
+          "losses_kvar": 0.19408529808368621,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "684.3",
+              "currents_a": [
+                47.873142545059686
+              ],
+              "voltages_v": [
+                2422.678553878851
+              ],
+              "voltages_pu": [
+                1.0087024869532843
+              ],
+              "power_kw": 103.07459239548221,
+              "power_kvar": -53.17213037640062
+            },
+            {
+              "terminal": 2,
+              "bus": "611.3",
+              "currents_a": [
+                47.87307582084685
+              ],
+              "voltages_v": [
+                2421.1507364239856
+              ],
+              "voltages_pu": [
+                1.0080663673723909
+              ],
+              "power_kw": -102.90150679693458,
+              "power_kvar": 53.34724716338617
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.684611",
+          "bus_from": "684.3",
+          "bus_to": "611.3",
+          "currents_a": [
+            47.873142545059686
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.11968285636264922,
+          "power_kw": 103.07459239548221,
+          "power_kvar": -53.17213037640062,
+          "losses_kw": 0.1730855985476228,
+          "losses_kvar": 0.17511678698555624,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "684.1",
+              "currents_a": [
+                38.87349259428548
+              ],
+              "voltages_v": [
+                2429.4153715860707
+              ],
+              "voltages_pu": [
+                1.011507417374014
+              ],
+              "power_kw": 78.46783162502197,
+              "power_kvar": 52.551752044790376
+            },
+            {
+              "terminal": 2,
+              "bus": "652.1",
+              "currents_a": [
+                38.89170529144464
+              ],
+              "voltages_v": [
+                2421.1655338769797
+              ],
+              "voltages_pu": [
+                1.0080725284157583
+              ],
+              "power_kw": -78.16030614522798,
+              "power_kvar": -52.51366869819043
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.684652",
+          "bus_from": "684.1",
+          "bus_to": "652.1",
+          "currents_a": [
+            38.87349259428548
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.0971837314857137,
+          "power_kw": 78.46783162502197,
+          "power_kvar": 52.551752044790376,
+          "losses_kw": 0.30752547979398515,
+          "losses_kvar": 0.0380833465999458,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "671",
+              "currents_a": [
+                119.97277006442435,
+                73.98733388510696,
+                96.35964205888774
+              ],
+              "voltages_v": [
+                2432.3710429018947,
+                2536.4091115450997,
+                2424.24409243634
+              ],
+              "voltages_pu": [
+                1.0127380358570621,
+                1.0560551562444107,
+                1.0093543120308757
+              ],
+              "power_kw": 532.9163046918624,
+              "power_kvar": -261.1360599409586
+            },
+            {
+              "terminal": 2,
+              "bus": "692",
+              "currents_a": [
+                119.97277006442435,
+                73.98733388510696,
+                96.35964205888774
+              ],
+              "voltages_v": [
+                2432.3710309182848,
+                2536.4091109251813,
+                2424.244083125942
+              ],
+              "voltages_pu": [
+                1.012738030867586,
+                1.0560551559863025,
+                1.0093543081544134
+              ],
+              "power_kw": -532.9163017765851,
+              "power_kvar": 261.13605994095855
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.671692",
+          "bus_from": "671",
+          "bus_to": "692",
+          "currents_a": [
+            119.97277006442435,
+            73.98733388510696,
+            96.35964205888774
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.1845734924068067,
+          "power_kw": 532.9163046918624,
+          "power_kvar": -261.1360599409586,
+          "losses_kw": 2.9152772040106355e-06,
+          "losses_kvar": -1.4551915228366852e-14,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Transformer",
+          "windings": [
+            {
+              "winding": 1,
+              "bus": "sourcebus",
+              "connection": "delta",
+              "rated_kv": 115.0,
+              "rating_kva": 5000.0,
+              "observed_kva": 2149.965210958477,
+              "currents_a": [
+                9.64484887985534,
+                10.625864194993573,
+                12.1091560623741
+              ],
+              "utilization": 0.42999304219169543
+            },
+            {
+              "winding": 2,
+              "bus": "650",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 5000.0,
+              "observed_kva": 2144.4019126976073,
+              "currents_a": [
+                320.83565089432517,
+                238.48063883632145,
+                333.4976936937273
+              ],
+              "utilization": 0.42888038253952143
+            }
+          ],
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "sourcebus",
+              "currents_a": [
+                9.64484887985534,
+                10.625864194993573,
+                12.1091560623741
+              ],
+              "voltages_v": [
+                66398.11567649861,
+                66399.1252675371,
+                66397.47043070516
+              ],
+              "voltages_pu": [
+                1.0000426945959229,
+                1.0000579003609102,
+                1.0000329763481175
+              ],
+              "power_kw": 2044.1927990140757,
+              "power_kvar": 632.5850204915811
+            },
+            {
+              "terminal": 2,
+              "bus": "650",
+              "currents_a": [
+                320.83565089432517,
+                238.48063883632145,
+                333.4976936937273
+              ],
+              "voltages_v": [
+                2401.809004227144,
+                2401.8900191759326,
+                2401.850766771723
+              ],
+              "voltages_pu": [
+                1.0000132753360158,
+                1.0000470065878124,
+                1.000030663520887
+              ],
+              "power_kw": -2044.1834183629812,
+              "power_kvar": -632.5058082885892
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Transformer.sub",
+          "bus_from": "sourcebus",
+          "bus_to": "650",
+          "currents_a": [
+            9.64484887985534,
+            10.625864194993573,
+            12.1091560623741
+          ],
+          "rating_a": null,
+          "utilization": 0.42999304219169543,
+          "power_kw": 2044.1927990140757,
+          "power_kvar": 632.5850204915811,
+          "losses_kw": 0.009380651094717906,
+          "losses_kvar": 0.07921220299191191,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Transformer",
+          "windings": [
+            {
+              "winding": 1,
+              "bus": "633",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 500.0,
+              "observed_kva": 291.8804056774334,
+              "currents_a": [
+                46.79758139508349,
+                35.14651627387426,
+                35.91516965601051
+              ],
+              "utilization": 0.5837608113548668
+            },
+            {
+              "winding": 2,
+              "bus": "634",
+              "connection": "wye",
+              "rated_kv": 0.48,
+              "rating_kva": 500.0,
+              "observed_kva": 288.48107529331696,
+              "currents_a": [
+                405.578681558434,
+                304.6027532708522,
+                311.26442407527156
+              ],
+              "utilization": 0.5769621505866339
+            }
+          ],
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "633",
+              "currents_a": [
+                46.79758139508349,
+                35.14651627387426,
+                35.91516965601051
+              ],
+              "voltages_v": [
+                2464.3945725552326,
+                2511.0684732206273,
+                2458.4985109499457
+              ],
+              "voltages_pu": [
+                1.0260713003756368,
+                1.0455043694477248,
+                1.023616425792725
+              ],
+              "power_kw": 231.7958889370604,
+              "power_kvar": 177.2648991761095
+            },
+            {
+              "terminal": 2,
+              "bus": "634",
+              "currents_a": [
+                405.578681558434,
+                304.6027532708522,
+                311.26442407527156
+              ],
+              "voltages_v": [
+                280.50427882245475,
+                286.7870087667327,
+                280.65657520572324
+              ],
+              "voltages_pu": [
+                1.012182630543663,
+                1.0348534794472541,
+                1.0127321827803921
+              ],
+              "power_kw": -230.00070841712056,
+              "power_kvar": -174.00040836489785
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Transformer.xfm1",
+          "bus_from": "633",
+          "bus_to": "634",
+          "currents_a": [
+            46.79758139508349,
+            35.14651627387426,
+            35.91516965601051
+          ],
+          "rating_a": null,
+          "utilization": 0.5837608113548668,
+          "power_kw": 231.7958889370604,
+          "power_kvar": 177.2648991761095,
+          "losses_kw": 1.795180519939895,
+          "losses_kvar": 3.2644908112116826,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Transformer",
+          "windings": [
+            {
+              "winding": 1,
+              "bus": "650",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 5000.0,
+              "observed_kva": 2144.4019126992343,
+              "currents_a": [
+                320.8356508930757,
+                238.48063883715668,
+                333.49769369481857
+              ],
+              "utilization": 0.4288803825398469
+            },
+            {
+              "winding": 2,
+              "bus": "rg60",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 5000.0,
+              "observed_kva": 2140.802077081785,
+              "currents_a": [
+                305.5575078761192,
+                227.124273849958,
+                317.6166508020131
+              ],
+              "utilization": 0.42816041541635697
+            }
+          ],
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "650",
+              "currents_a": [
+                320.8356508930757,
+                238.48063883715668,
+                333.49769369481857
+              ],
+              "voltages_v": [
+                2401.809004227144,
+                2401.8900191759326,
+                2401.850766771723
+              ],
+              "voltages_pu": [
+                1.0000132753360158,
+                1.0000470065878124,
+                1.000030663520887
+              ],
+              "power_kw": 2044.1834183693063,
+              "power_kvar": 632.5058082750169
+            },
+            {
+              "terminal": 2,
+              "bus": "rg60",
+              "currents_a": [
+                305.5575078761192,
+                227.124273849958,
+                317.6166508020131
+              ],
+              "voltages_v": [
+                2517.518518272775,
+                2518.575286492176,
+                2517.26667196606
+              ],
+              "voltages_pu": [
+                1.0481898996740295,
+                1.0486298939643726,
+                1.0480850413569793
+              ],
+              "power_kw": -2040.4311619835394,
+              "power_kvar": -632.4067543728517
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Transformer.research_reg",
+          "bus_from": "650",
+          "bus_to": "rg60",
+          "currents_a": [
+            320.8356508930757,
+            238.48063883715668,
+            333.49769369481857
+          ],
+          "rating_a": null,
+          "utilization": 0.4288803825398469,
+          "power_kw": 2044.1834183693063,
+          "power_kvar": 632.5058082750169,
+          "losses_kw": 3.7522563857666684,
+          "losses_kvar": 0.09905390216514934,
+          "source": "OpenDSS"
+        }
+      ],
+      "storage": [
+        {
+          "asset_id": "Storage.area_a",
+          "requested_kw": null,
+          "applied_kw": -1.5,
+          "observed_kw": -1.5000028597004404,
+          "soc_before_kwh": 1200.0,
+          "soc_after_kwh": 1200.0,
+          "soc_before_percent": 60.0,
+          "soc_after_percent": 60.0,
+          "capacity_kwh": 2000.0,
+          "reserve_kwh": 400.0,
+          "rated_kw": 300.0,
+          "inverter_kva": 300.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "idle_losses_percent": 0.5,
+          "state": "Idling",
+          "duration_hours": 0.5,
+          "active_constraints": [],
+          "source": "OpenDSS"
+        },
+        {
+          "asset_id": "Storage.area_b",
+          "requested_kw": 10.0,
+          "applied_kw": 10.0,
+          "observed_kw": 10.000016080711033,
+          "soc_before_kwh": 420.0,
+          "soc_after_kwh": 414.4736757469942,
+          "soc_before_percent": 60.0,
+          "soc_after_percent": 59.210525106713455,
+          "capacity_kwh": 700.0,
+          "reserve_kwh": 140.0,
+          "rated_kw": 100.0,
+          "inverter_kva": 100.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "idle_losses_percent": 0.5,
+          "state": "Discharging",
+          "duration_hours": 0.5,
+          "active_constraints": [],
+          "source": "OpenDSS"
+        },
+        {
+          "asset_id": "Storage.central",
+          "requested_kw": null,
+          "applied_kw": -2.5,
+          "observed_kw": -2.5000044381086157,
+          "soc_before_kwh": 2400.0,
+          "soc_after_kwh": 2400.0,
+          "soc_before_percent": 60.0,
+          "soc_after_percent": 60.0,
+          "capacity_kwh": 4000.0,
+          "reserve_kwh": 800.0,
+          "rated_kw": 500.0,
+          "inverter_kva": 500.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "idle_losses_percent": 0.5,
+          "state": "Idling",
+          "duration_hours": 0.5,
+          "active_constraints": [],
+          "source": "OpenDSS"
+        }
+      ],
+      "pv": [
+        {
+          "asset_id": "PVSystem.research_pv",
+          "observed_kw": 80.00015251735682,
+          "source": "OpenDSS"
+        }
+      ],
+      "loss_kw": 37.17840449935471,
+      "loss_kvar": 96.29444297830548,
+      "commands": [
+        {
+          "status": "APPLIED",
+          "element": "Storage.area_b",
+          "requested_kw": 10.0,
+          "observed_kw": 9.999928478187474,
+          "soc_percent": 60.0,
+          "soc_kwh": 420.0,
+          "capacity_kwh": 700.0,
+          "applied_kw": 10.0,
+          "duration_hours": 0,
+          "state": "Discharging",
+          "converged": true,
+          "message": null
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "simulated_minutes": 60.0,
+      "simulated_hour": 1.0,
+      "opendss_hour": 1.0,
+      "opendss_time_of_step_us": 38.300000000000004,
+      "converged": true,
+      "solve_ms": 0.072,
+      "load_multiplier": 0.6,
+      "total_kw": -2064.7258591919913,
+      "total_kvar": -634.1568747123864,
+      "min_voltage_pu": 1.000012870002056,
+      "max_voltage_pu": 1.058090744291691,
+      "solution_iterations": 2,
+      "rss_mb": 166.457,
+      "interval_start_utc": "2025-01-01T05:30:00Z",
+      "interval_end_utc": "2025-01-01T06:00:00Z",
+      "interval_start_local": "2025-01-01T00:30:00-05:00",
+      "duration_hours": 0.5,
+      "measured_at_utc": "2026-12-04T02:14:36.120688Z",
+      "assets": [
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "rg60.1.2.3",
+              "currents_a": [
+                308.19177013144485,
+                229.77533514823227,
+                320.29488899802004
+              ],
+              "voltages_v": [
+                2517.475613907998,
+                2518.5334468630217,
+                2517.2239432179244
+              ],
+              "voltages_pu": [
+                1.048172036082765,
+                1.0486124736846933,
+                1.048067250885173
+              ],
+              "power_kw": 2060.8948056200447,
+              "power_kvar": 633.9754927448872
+            },
+            {
+              "terminal": 2,
+              "bus": "632.1.2.3",
+              "currents_a": [
+                308.1921999503003,
+                229.77557457279394,
+                320.295221068879
+              ],
+              "voltages_v": [
+                2468.244803216938,
+                2513.560304076529,
+                2461.802783208432
+              ],
+              "voltages_pu": [
+                1.0276743761273035,
+                1.0465418640742368,
+                1.024992187195066
+              ],
+              "power_kw": -2042.954541780689,
+              "power_kvar": -575.9046102750324
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.650632",
+          "bus_from": "rg60.1.2.3",
+          "bus_to": "632.1.2.3",
+          "currents_a": [
+            308.19177013144485,
+            229.77533514823227,
+            320.29488899802004
+          ],
+          "rating_a": 450.0,
+          "utilization": 0.7117664199956001,
+          "power_kw": 2060.8948056200447,
+          "power_kvar": 633.9754927448872,
+          "losses_kw": 17.940263839355787,
+          "losses_kvar": 58.07088246985487,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "632.1.2.3",
+              "currents_a": [
+                260.8606619757109,
+                115.60594264752416,
+                259.8648346882519
+              ],
+              "voltages_v": [
+                2468.244803216938,
+                2513.560304076529,
+                2461.802783208432
+              ],
+              "voltages_pu": [
+                1.0276743761273035,
+                1.0465418640742368,
+                1.024992187195066
+              ],
+              "power_kw": 1540.461247423633,
+              "power_kvar": 237.50338512975517
+            },
+            {
+              "terminal": 2,
+              "bus": "670.1.2.3",
+              "currents_a": [
+                260.86078080622593,
+                115.60590977123336,
+                259.8648749322745
+              ],
+              "voltages_v": [
+                2456.615001084327,
+                2519.9316866982504,
+                2447.3538779564187
+              ],
+              "voltages_pu": [
+                1.0228322107004633,
+                1.049194642539449,
+                1.0189762645964515
+              ],
+              "power_kw": -1536.709009226549,
+              "power_kvar": -225.37527503012268
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.632670",
+          "bus_from": "632.1.2.3",
+          "bus_to": "670.1.2.3",
+          "currents_a": [
+            260.8606619757109,
+            115.60594264752416,
+            259.8648346882519
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.40132409534724756,
+          "power_kw": 1540.461247423633,
+          "power_kvar": 237.50338512975517,
+          "losses_kw": 3.7522381970842833,
+          "losses_kvar": 12.128110099632512,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "670.1.2.3",
+              "currents_a": [
+                256.1828481906845,
+                101.18850853803113,
+                230.06633236626993
+              ],
+              "voltages_v": [
+                2456.615001084327,
+                2519.9316866982504,
+                2447.3538779564187
+              ],
+              "voltages_pu": [
+                1.0228322107004633,
+                1.049194642539449,
+                1.0189762645964515
+              ],
+              "power_kw": 1416.7090267540048,
+              "power_kvar": 155.77528513631148
+            },
+            {
+              "terminal": 2,
+              "bus": "671.1.2.3",
+              "currents_a": [
+                256.1830725115315,
+                101.18835706795686,
+                230.06635633339064
+              ],
+              "voltages_v": [
+                2432.014012408961,
+                2536.2780098343046,
+                2423.91538488342
+              ],
+              "voltages_pu": [
+                1.0125893832239823,
+                1.0560005709501663,
+                1.009217451890854
+              ],
+              "power_kw": -1410.141172496416,
+              "power_kvar": -134.5605532328231
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.670671",
+          "bus_from": "670.1.2.3",
+          "bus_to": "671.1.2.3",
+          "currents_a": [
+            256.1828481906845,
+            101.18850853803113,
+            230.06633236626993
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.39412745875489924,
+          "power_kw": 1416.7090267540048,
+          "power_kvar": 155.77528513631148,
+          "losses_kw": 6.567854257588973,
+          "losses_kvar": 21.21473190348837,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "671.1.2.3",
+              "currents_a": [
+                0.0005906680791845816,
+                0.0006101474711610245,
+                0.0005936477991739645
+              ],
+              "voltages_v": [
+                2432.014012408961,
+                2536.2780098343046,
+                2423.91538488342
+              ],
+              "voltages_pu": [
+                1.0125893832239823,
+                1.0560005709501663,
+                1.009217451890854
+              ],
+              "power_kw": 1.8354974338062754e-11,
+              "power_kvar": -0.0044228512289163635
+            },
+            {
+              "terminal": 2,
+              "bus": "680.1.2.3",
+              "currents_a": [
+                2.2737367544323206e-12,
+                5.823607568738997e-12,
+                2.5724394843074972e-12
+              ],
+              "voltages_v": [
+                2432.014043426248,
+                2536.278045692868,
+                2423.9154196828363
+              ],
+              "voltages_pu": [
+                1.0125893961382892,
+                1.0560005858801793,
+                1.0092174663798823
+              ],
+              "power_kw": -5.505792520844368e-12,
+              "power_kvar": -1.5091616910446473e-11
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.671680",
+          "bus_from": "671.1.2.3",
+          "bus_to": "680.1.2.3",
+          "currents_a": [
+            0.0005906680791845816,
+            0.0006101474711610245,
+            0.0005936477991739645
+          ],
+          "rating_a": 650.0,
+          "utilization": 9.386884171708069e-07,
+          "power_kw": 1.8354974338062754e-11,
+          "power_kvar": -0.0044228512289163635,
+          "losses_kw": 1.2849181818207721e-11,
+          "losses_kvar": -0.00442285124400798,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "632.1.2.3",
+              "currents_a": [
+                49.089105250408416,
+                37.311478274448035,
+                38.130839970025235
+              ],
+              "voltages_v": [
+                2468.244803216938,
+                2513.560304076529,
+                2461.802783208432
+              ],
+              "voltages_pu": [
+                1.0276743761273035,
+                1.0465418640742368,
+                1.024992187195066
+              ],
+              "power_kw": 252.29803494564345,
+              "power_kvar": 178.01774015982187
+            },
+            {
+              "terminal": 2,
+              "bus": "633.1.2.3",
+              "currents_a": [
+                49.089273878176996,
+                37.31165621080358,
+                38.131015190126604
+              ],
+              "voltages_v": [
+                2463.9040960670454,
+                2510.7915055589883,
+                2457.996683706324
+              ],
+              "voltages_pu": [
+                1.025867086385863,
+                1.0453890516443565,
+                1.023407485820952
+              ],
+              "power_kw": -252.00099645867317,
+              "power_kvar": -177.6387570145645
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.632633",
+          "bus_from": "632.1.2.3",
+          "bus_to": "633.1.2.3",
+          "currents_a": [
+            49.089105250408416,
+            37.311478274448035,
+            38.130839970025235
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.07552170038524372,
+          "power_kw": 252.29803494564345,
+          "power_kvar": 178.01774015982187,
+          "losses_kw": 0.2970384869702684,
+          "losses_kvar": 0.3789831452574072,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "632.3.2",
+              "currents_a": [
+                39.47527246036611,
+                85.75183034691175
+              ],
+              "voltages_v": [
+                2461.802783208432,
+                2513.560304076529
+              ],
+              "voltages_pu": [
+                1.024992187195066,
+                1.0465418640742368
+              ],
+              "power_kw": 250.19525941148925,
+              "power_kvar": 160.38348498550084
+            },
+            {
+              "terminal": 2,
+              "bus": "645.3.2",
+              "currents_a": [
+                39.47548577332402,
+                85.75197069448555
+              ],
+              "voltages_v": [
+                2458.8925540200285,
+                2500.381932272484
+              ],
+              "voltages_pu": [
+                1.0237804889219926,
+                1.0410549387074965
+              ],
+              "power_kw": -249.19838269181423,
+              "power_kvar": -159.52254796901389
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.632645",
+          "bus_from": "632.3.2",
+          "bus_to": "645.3.2",
+          "currents_a": [
+            39.47527246036611,
+            85.75183034691175
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.21437957586727938,
+          "power_kw": 250.19525941148925,
+          "power_kvar": 160.38348498550084,
+          "losses_kw": 0.9968767196750268,
+          "losses_kvar": 0.8609370164869179,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "645.3.2",
+              "currents_a": [
+                39.4754857733214,
+                39.475585622928946
+              ],
+              "voltages_v": [
+                2458.8925540200285,
+                2500.381932272484
+              ],
+              "voltages_pu": [
+                1.0237804889219926,
+                1.0410549387074965
+              ],
+              "power_kw": 147.19837418780165,
+              "power_kvar": 84.52254203949497
+            },
+            {
+              "terminal": 2,
+              "bus": "646.3.2",
+              "currents_a": [
+                39.47561359274912,
+                39.47561359273946
+              ],
+              "voltages_v": [
+                2455.8965377887826,
+                2497.855512120366
+              ],
+              "voltages_pu": [
+                1.0225330724958341,
+                1.040003042538089
+              ],
+              "power_kw": -147.00004242399058,
+              "power_kvar": -84.36524173899805
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.645646",
+          "bus_from": "645.3.2",
+          "bus_to": "646.3.2",
+          "currents_a": [
+            39.4754857733214,
+            39.475585622928946
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.09868896405732236,
+          "power_kw": 147.19837418780165,
+          "power_kvar": 84.52254203949497,
+          "losses_kw": 0.19833176381107478,
+          "losses_kvar": 0.15730030049690685,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "692.1.2.3",
+              "currents_a": [
+                115.34223342135121,
+                73.98353659070465,
+                68.68575056463355
+              ],
+              "voltages_v": [
+                2432.014000423565,
+                2536.278009214513,
+                2423.915375572491
+              ],
+              "voltages_pu": [
+                1.0125893782337623,
+                1.056000570692111,
+                1.009217448014171
+              ],
+              "power_kw": 429.49115886537936,
+              "power_kvar": -352.8617829946347
+            },
+            {
+              "terminal": 2,
+              "bus": "675.1.2.3",
+              "currents_a": [
+                115.33158067209268,
+                73.94885676527056,
+                68.67049380101568
+              ],
+              "voltages_v": [
+                2424.878450095762,
+                2541.2981403424546,
+                2423.4044737162412
+              ],
+              "voltages_pu": [
+                1.009618432150176,
+                1.058090744291691,
+                1.0090047297515012
+              ],
+              "power_kw": -427.9924592801755,
+              "power_kvar": 353.58416906220657
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.692675",
+          "bus_from": "692.1.2.3",
+          "bus_to": "675.1.2.3",
+          "currents_a": [
+            115.34223342135121,
+            73.98353659070465,
+            68.68575056463355
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.17744958987900186,
+          "power_kw": 429.49115886537936,
+          "power_kvar": -352.8617829946347,
+          "losses_kw": 1.4986995852038962,
+          "losses_kvar": 0.7223860675718315,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "671.1.3",
+              "currents_a": [
+                38.867916597211455,
+                47.86961366315093
+              ],
+              "voltages_v": [
+                2432.014012408961,
+                2423.91538488342
+              ],
+              "voltages_pu": [
+                1.0125893832239823,
+                1.009217451890854
+              ],
+              "power_kw": 181.74606485083632,
+              "power_kvar": -0.4202878604696849
+            },
+            {
+              "terminal": 2,
+              "bus": "684.1.3",
+              "currents_a": [
+                38.86798422779338,
+                47.86956381476275
+              ],
+              "voltages_v": [
+                2429.0589164090484,
+                2422.349485373675
+              ],
+              "voltages_pu": [
+                1.0113590042785274,
+                1.0085654765277712
+              ],
+              "power_kw": -181.50301391798558,
+              "power_kvar": 0.614334864570445
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.671684",
+          "bus_from": "671.1.3",
+          "bus_to": "684.1.3",
+          "currents_a": [
+            38.867916597211455,
+            47.86961366315093
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.11967403415787732,
+          "power_kw": 181.74606485083632,
+          "power_kvar": -0.4202878604696849,
+          "losses_kw": 0.24305093285074691,
+          "losses_kvar": 0.19404700410076475,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "684.3",
+              "currents_a": [
+                47.86956381475854
+              ],
+              "voltages_v": [
+                2422.349485373675
+              ],
+              "voltages_pu": [
+                1.0085654765277712
+              ],
+              "power_kw": 103.0579452033939,
+              "power_kvar": -53.15112862952256
+            },
+            {
+              "terminal": 2,
+              "bus": "611.3",
+              "currents_a": [
+                47.86949711188587
+              ],
+              "voltages_v": [
+                2420.8213145514824
+              ],
+              "voltages_pu": [
+                1.0079292098194341
+              ],
+              "power_kw": -102.88488548165091,
+              "power_kvar": 53.32621927908276
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.684611",
+          "bus_from": "684.3",
+          "bus_to": "611.3",
+          "currents_a": [
+            47.86956381475854
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.11967390953689636,
+          "power_kw": 103.0579452033939,
+          "power_kvar": -53.15112862952256,
+          "losses_kw": 0.1730597217429895,
+          "losses_kvar": 0.17509064956019574,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "684.1",
+              "currents_a": [
+                38.86798422778811
+              ],
+              "voltages_v": [
+                2429.0589164090484
+              ],
+              "voltages_pu": [
+                1.0113590042785274
+              ],
+              "power_kw": 78.44506871457386,
+              "power_kvar": 52.5367937649242
+            },
+            {
+              "terminal": 2,
+              "bus": "652.1",
+              "currents_a": [
+                38.88619432112696
+              ],
+              "voltages_v": [
+                2420.8102524989213
+              ],
+              "voltages_pu": [
+                1.007924604041292
+              ],
+              "power_kw": -78.13763038138731,
+              "power_kvar": -52.49872041249336
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.684652",
+          "bus_from": "684.1",
+          "bus_to": "652.1",
+          "currents_a": [
+            38.86798422778811
+          ],
+          "rating_a": 400.0,
+          "utilization": 0.09716996056947026,
+          "power_kw": 78.44506871457386,
+          "power_kvar": 52.5367937649242,
+          "losses_kw": 0.3074383331865538,
+          "losses_kvar": 0.03807335243083071,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Line",
+          "windings": null,
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "671",
+              "currents_a": [
+                119.98963199665228,
+                73.98353378695296,
+                96.36033000819671
+              ],
+              "voltages_v": [
+                2432.014012408961,
+                2536.2780098343046,
+                2423.91538488342
+              ],
+              "voltages_pu": [
+                1.0125893832239823,
+                1.0560005709501663,
+                1.009217451890854
+              ],
+              "power_kw": 532.8951889881515,
+              "power_kvar": -261.0146814100135
+            },
+            {
+              "terminal": 2,
+              "bus": "692",
+              "currents_a": [
+                119.98963199665228,
+                73.98353378695296,
+                96.36033000819671
+              ],
+              "voltages_v": [
+                2432.014000423565,
+                2536.278009214513,
+                2423.915375572491
+              ],
+              "voltages_pu": [
+                1.0125893782337623,
+                1.056000570692111,
+                1.009217448014171
+              ],
+              "power_kw": -532.8951860725127,
+              "power_kvar": 261.0146814100135
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Line.671692",
+          "bus_from": "671",
+          "bus_to": "692",
+          "currents_a": [
+            119.98963199665228,
+            73.98353378695296,
+            96.36033000819671
+          ],
+          "rating_a": 650.0,
+          "utilization": 0.1845994338410035,
+          "power_kw": 532.8951889881515,
+          "power_kvar": -261.0146814100135,
+          "losses_kw": 2.9156387317925692e-06,
+          "losses_kvar": -1.4551915228366852e-14,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Transformer",
+          "windings": [
+            {
+              "winding": 1,
+              "bus": "sourcebus",
+              "connection": "delta",
+              "rated_kv": 115.0,
+              "rating_kva": 5000.0,
+              "observed_kva": 2169.9649244611896,
+              "currents_a": [
+                9.742278217158189,
+                10.728875677214925,
+                12.209934352650201
+              ],
+              "utilization": 0.4339929848922379
+            },
+            {
+              "winding": 2,
+              "bus": "650",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 5000.0,
+              "observed_kva": 2164.484697125848,
+              "currents_a": [
+                323.60162452873664,
+                241.26425197587008,
+                336.30984255268993
+              ],
+              "utilization": 0.4328969394251696
+            }
+          ],
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "sourcebus",
+              "currents_a": [
+                9.742278217158189,
+                10.728875677214925,
+                12.209934352650201
+              ],
+              "voltages_v": [
+                66398.09400301382,
+                66399.10434181383,
+                66397.44822682832
+              ],
+              "voltages_pu": [
+                1.00004236816482,
+                1.0000575851920763,
+                1.0000326419286147
+              ],
+              "power_kw": 2064.7258591970613,
+              "power_kvar": 634.1568747069683
+            },
+            {
+              "terminal": 2,
+              "bus": "650",
+              "currents_a": [
+                323.60162452873664,
+                241.26425197587008,
+                336.30984255268993
+              ],
+              "voltages_v": [
+                2401.8080307053137,
+                2401.8891146434785,
+                2401.8498235996335
+              ],
+              "voltages_pu": [
+                1.000012870002056,
+                1.0000466299781567,
+                1.0000302708232958
+              ],
+              "power_kw": -2064.716305433605,
+              "power_kvar": -634.0762776467225
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Transformer.sub",
+          "bus_from": "sourcebus",
+          "bus_to": "650",
+          "currents_a": [
+            9.742278217158189,
+            10.728875677214925,
+            12.209934352650201
+          ],
+          "rating_a": null,
+          "utilization": 0.4339929848922379,
+          "power_kw": 2064.7258591970613,
+          "power_kvar": 634.1568747069683,
+          "losses_kw": 0.009553763455711305,
+          "losses_kvar": 0.08059706024569459,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Transformer",
+          "windings": [
+            {
+              "winding": 1,
+              "bus": "633",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 500.0,
+              "observed_kva": 308.35896133749395,
+              "currents_a": [
+                49.089273878173906,
+                37.31165621080785,
+                38.13101519012008
+              ],
+              "utilization": 0.6167179226749879
+            },
+            {
+              "winding": 2,
+              "bus": "634",
+              "connection": "wye",
+              "rated_kv": 0.48,
+              "rating_kva": 500.0,
+              "observed_kva": 304.6371345725911,
+              "currents_a": [
+                425.44003269493606,
+                323.36732152875834,
+                330.46844039915715
+              ],
+              "utilization": 0.6092742691451822
+            }
+          ],
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "633",
+              "currents_a": [
+                49.089273878173906,
+                37.31165621080785,
+                38.13101519012008
+              ],
+              "voltages_v": [
+                2463.9040960670454,
+                2510.7915055589883,
+                2457.996683706324
+              ],
+              "voltages_pu": [
+                1.025867086385863,
+                1.0453890516443565,
+                1.023407485820952
+              ],
+              "power_kw": 252.00099645865117,
+              "power_kvar": 177.6387570145729
+            },
+            {
+              "terminal": 2,
+              "bus": "634",
+              "currents_a": [
+                425.44003269493606,
+                323.36732152875834,
+                330.46844039915715
+              ],
+              "voltages_v": [
+                280.32308774507345,
+                286.63457948034886,
+                280.4752387887493
+              ],
+              "voltages_pu": [
+                1.0115288135605327,
+                1.0343034476377162,
+                1.012077841348181
+              ],
+              "power_kw": -249.99995884139912,
+              "power_kvar": -173.99998097804942
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Transformer.xfm1",
+          "bus_from": "633",
+          "bus_to": "634",
+          "currents_a": [
+            49.089273878173906,
+            37.31165621080785,
+            38.13101519012008
+          ],
+          "rating_a": null,
+          "utilization": 0.6167179226749879,
+          "power_kw": 252.00099645865117,
+          "power_kvar": 177.6387570145729,
+          "losses_kw": 2.001037617252019,
+          "losses_kvar": 3.638776036523457,
+          "source": "OpenDSS"
+        },
+        {
+          "asset_type": "Transformer",
+          "windings": [
+            {
+              "winding": 1,
+              "bus": "650",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 5000.0,
+              "observed_kva": 2164.484697122161,
+              "currents_a": [
+                323.6016245281899,
+                241.2642519754785,
+                336.3098425520931
+              ],
+              "utilization": 0.4328969394244322
+            },
+            {
+              "winding": 2,
+              "bus": "rg60",
+              "connection": "wye",
+              "rated_kv": 4.16,
+              "rating_kva": 5000.0,
+              "observed_kva": 2160.8160960240793,
+              "currents_a": [
+                308.19177013141336,
+                229.77533514817247,
+                320.29488899807194
+              ],
+              "utilization": 0.4321632192048159
+            }
+          ],
+          "terminals": [
+            {
+              "terminal": 1,
+              "bus": "650",
+              "currents_a": [
+                323.6016245281899,
+                241.2642519754785,
+                336.3098425520931
+              ],
+              "voltages_v": [
+                2401.8080307053137,
+                2401.8891146434785,
+                2401.8498235996335
+              ],
+              "voltages_pu": [
+                1.000012870002056,
+                1.0000466299781567,
+                1.0000302708232958
+              ],
+              "power_kw": 2064.7163054319262,
+              "power_kvar": 634.0762776379967
+            },
+            {
+              "terminal": 2,
+              "bus": "rg60",
+              "currents_a": [
+                308.19177013141336,
+                229.77533514817247,
+                320.29488899807194
+              ],
+              "voltages_v": [
+                2517.475613907998,
+                2518.5334468630217,
+                2517.2239432179244
+              ],
+              "voltages_pu": [
+                1.048172036082765,
+                1.0486124736846933,
+                1.048067250885173
+              ],
+              "power_kw": -2060.8948056199074,
+              "power_kvar": -633.9754927449753
+            }
+          ],
+          "rating_provenance": "compiled_explicit",
+          "overload": false,
+          "overload_hours": 0.0,
+          "overload_intensity_pu": 0.0,
+          "asset_id": "Transformer.research_reg",
+          "bus_from": "650",
+          "bus_to": "rg60",
+          "currents_a": [
+            323.6016245281899,
+            241.2642519754785,
+            336.3098425520931
+          ],
+          "rating_a": null,
+          "utilization": 0.4328969394244322,
+          "power_kw": 2064.7163054319262,
+          "power_kvar": 634.0762776379967,
+          "losses_kw": 3.8214998120184753,
+          "losses_kvar": 0.10078489302133675,
+          "source": "OpenDSS"
+        }
+      ],
+      "storage": [
+        {
+          "asset_id": "Storage.area_a",
+          "requested_kw": null,
+          "applied_kw": -1.5,
+          "observed_kw": -1.4999998869361342,
+          "soc_before_kwh": 1200.0,
+          "soc_after_kwh": 1200.0,
+          "soc_before_percent": 60.0,
+          "soc_after_percent": 60.0,
+          "capacity_kwh": 2000.0,
+          "reserve_kwh": 400.0,
+          "rated_kw": 300.0,
+          "inverter_kva": 300.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "idle_losses_percent": 0.5,
+          "state": "Idling",
+          "duration_hours": 0.5,
+          "active_constraints": [],
+          "source": "OpenDSS"
+        },
+        {
+          "asset_id": "Storage.area_b",
+          "requested_kw": -10.0,
+          "applied_kw": -10.0,
+          "observed_kw": -9.99999932985947,
+          "soc_before_kwh": 414.4736757469942,
+          "soc_after_kwh": 418.9861754286775,
+          "soc_before_percent": 59.210525106713455,
+          "soc_after_percent": 59.85516791838249,
+          "capacity_kwh": 700.0,
+          "reserve_kwh": 140.0,
+          "rated_kw": 100.0,
+          "inverter_kva": 100.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "idle_losses_percent": 0.5,
+          "state": "Charging",
+          "duration_hours": 0.5,
+          "active_constraints": [],
+          "source": "OpenDSS"
+        },
+        {
+          "asset_id": "Storage.central",
+          "requested_kw": null,
+          "applied_kw": -2.5,
+          "observed_kw": -2.499999824614134,
+          "soc_before_kwh": 2400.0,
+          "soc_after_kwh": 2400.0,
+          "soc_before_percent": 60.0,
+          "soc_after_percent": 60.0,
+          "capacity_kwh": 4000.0,
+          "reserve_kwh": 800.0,
+          "rated_kw": 500.0,
+          "inverter_kva": 500.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "idle_losses_percent": 0.5,
+          "state": "Idling",
+          "duration_hours": 0.5,
+          "active_constraints": [],
+          "source": "OpenDSS"
+        }
+      ],
+      "pv": [
+        {
+          "asset_id": "PVSystem.research_pv",
+          "observed_kw": 79.99999396992717,
+          "source": "OpenDSS"
+        }
+      ],
+      "loss_kw": 37.80694594584739,
+      "loss_kvar": 97.75627714742707,
+      "commands": [
+        {
+          "status": "APPLIED",
+          "element": "Storage.area_b",
+          "requested_kw": -10.0,
+          "observed_kw": -9.999805144876305,
+          "soc_percent": 59.210525106713455,
+          "soc_kwh": 414.4736757469942,
+          "capacity_kwh": 700.0,
+          "applied_kw": -10.0,
+          "duration_hours": 0,
+          "state": "Charging",
+          "converged": true,
+          "message": null
+        }
+      ]
+    }
+  ],
+  "next_after_step": 2
+}

@@ -4,7 +4,11 @@
 
 Una aplicación web con FastAPI (backend) y JavaScript/Vite (frontend) que conecta con OpenDSS Cloud mediante REST/WSS, ejecuta QSTS de 48 pasos, conserva corridas verificadas y permite optimizar un modelo energético BESS/FV/carga flexible de forma desacoplada. Utiliza el modelo CIM100 RDF/XML real de IEEE13 aportado por el usuario, genera un grafo temporal RDF y admite explicaciones locales opcionales mediante Ollama.
 
-## Windows 11 · instalación
+## Revisión local verificada — 3 de diciembre de 2026
+
+La ruta vigente está descrita en [el informe técnico](docs/final_user_review/INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md) y [la guía práctica Windows](docs/final_user_review/GUIA_PRUEBAS_Y_OPERACION_WINDOWS.md). Incluye Storage físico en OpenDSS, selección operativa, dataset RDF persistente y explicaciones probadas con Ollama real. El [digest anónimo](docs/publication/IASAM2027_DIGEST/digest.pdf) está preparado para revisión, sin envío. Las secciones siguientes describen también recorridos anteriores; use la guía actual para iniciar ambos sistemas localmente con autenticación.
+
+## Windows 11 · instalación histórica
 
 ```powershell
 Expand-Archive "$HOME\Downloads\derms-tkg-power-lab.zip" "$HOME\Documents" -Force
@@ -43,4 +47,4 @@ Más detalle: `docs/ARCHITECTURE.md`, `docs/REMOTE_API_CONTRACT.md`, `docs/OPTIM
 
 ## Integración experimental de confiabilidad
 
-La rama incorpora una integración local de QSTS interactivo, estrés por línea, confiabilidad zonal y consignas Storage. La orquestación se entrega como `PARTIAL`: el MILP continúa siendo energético y no hay un dataset RDF histórico unificado. Véanse [contrato](docs/reliability/CONTRATO_CONSUMIDO.md), [guía](docs/reliability/GUIA_DEMO.md) y [validación](docs/reliability/VALIDACION.md).
+La rama incorpora una integración local de QSTS interactivo, estrés por línea, confiabilidad zonal y consignas Storage. Este apartado conserva el estado histórico `PARTIAL`. La implementación vigente incorpora un dataset RDF persistente y selección de candidatos verificados por OpenDSS; consulte el informe de revisión anterior para su alcance y limitaciones. Véanse [contrato](docs/reliability/CONTRATO_CONSUMIDO.md), [guía](docs/reliability/GUIA_DEMO.md) y [validación](docs/reliability/VALIDACION.md).

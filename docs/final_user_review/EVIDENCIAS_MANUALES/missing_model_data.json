@@ -1,0 +1,1401 @@
+{
+  "status": "MISSING_MODEL_DATA",
+  "missing": [
+    {
+      "element": "Line.650632",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.650632",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.650632",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632670",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632670",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632670",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.670671",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.670671",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.670671",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671680",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671680",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671680",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632633",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632633",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632633",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632645",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632645",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.632645",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.645646",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.645646",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.645646",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.692675",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.692675",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.692675",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671684",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671684",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671684",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.684611",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.684611",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.684611",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.684652",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.684652",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.684652",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671692",
+      "field": "Units",
+      "expected_unit": "line length unit",
+      "source_file": null,
+      "reason": "FaultRate requires an identified length unit"
+    },
+    {
+      "element": "Line.671692",
+      "field": "FaultRate",
+      "expected_unit": "failures/line-length-unit/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671692",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Line.671692",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.sub",
+      "field": "FaultRate",
+      "expected_unit": "failures/equipment/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.sub",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.sub",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg1",
+      "field": "FaultRate",
+      "expected_unit": "failures/equipment/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg1",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg1",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg2",
+      "field": "FaultRate",
+      "expected_unit": "failures/equipment/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg2",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg2",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg3",
+      "field": "FaultRate",
+      "expected_unit": "failures/equipment/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg3",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.reg3",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.xfm1",
+      "field": "FaultRate",
+      "expected_unit": "failures/equipment/year",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.xfm1",
+      "field": "Repair",
+      "expected_unit": "h",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Transformer.xfm1",
+      "field": "pctPerm",
+      "expected_unit": "%",
+      "source_file": null,
+      "reason": "Not explicitly declared in compiled model"
+    },
+    {
+      "element": "Load.671",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.634a",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.634b",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.634c",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.645",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.646",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.692",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.675a",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.675b",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.675c",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.611",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.652",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.670a",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.670b",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "Load.670c",
+      "field": "NumCust",
+      "expected_unit": "customers",
+      "source_file": null,
+      "reason": "Positive explicit customer count required"
+    },
+    {
+      "element": "EnergyMeter",
+      "field": "zone",
+      "expected_unit": "disjoint coverage",
+      "source_file": null,
+      "reason": "At least one enabled EnergyMeter required"
+    },
+    {
+      "element": "Line.671692",
+      "field": "NormAmps",
+      "expected_unit": "A",
+      "source_file": null,
+      "reason": "Positive explicit research rating required"
+    }
+  ],
+  "zone_validation": {
+    "status": "MISSING_MODEL_DATA",
+    "source": "compiled DSS model",
+    "horizon": "annual",
+    "assume_restoration": false,
+    "zone": null,
+    "zones": [],
+    "reason": null,
+    "missing": [
+      {
+        "element": "Line.650632",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.650632",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.650632",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632670",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632670",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632670",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.670671",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.670671",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.670671",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671680",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671680",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671680",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632633",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632633",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632633",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632645",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632645",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.632645",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.645646",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.645646",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.645646",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.692675",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.692675",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.692675",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671684",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671684",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671684",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.684611",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.684611",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.684611",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.684652",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.684652",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.684652",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671692",
+        "field": "Units",
+        "expected_unit": "line length unit",
+        "source_file": null,
+        "reason": "FaultRate requires an identified length unit"
+      },
+      {
+        "element": "Line.671692",
+        "field": "FaultRate",
+        "expected_unit": "failures/line-length-unit/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671692",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Line.671692",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.sub",
+        "field": "FaultRate",
+        "expected_unit": "failures/equipment/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.sub",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.sub",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg1",
+        "field": "FaultRate",
+        "expected_unit": "failures/equipment/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg1",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg1",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg2",
+        "field": "FaultRate",
+        "expected_unit": "failures/equipment/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg2",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg2",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg3",
+        "field": "FaultRate",
+        "expected_unit": "failures/equipment/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg3",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.reg3",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.xfm1",
+        "field": "FaultRate",
+        "expected_unit": "failures/equipment/year",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.xfm1",
+        "field": "Repair",
+        "expected_unit": "h",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Transformer.xfm1",
+        "field": "pctPerm",
+        "expected_unit": "%",
+        "source_file": null,
+        "reason": "Not explicitly declared in compiled model"
+      },
+      {
+        "element": "Load.671",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.634a",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.634b",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.634c",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.645",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.646",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.692",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.675a",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.675b",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.675c",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.611",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.652",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.670a",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.670b",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "Load.670c",
+        "field": "NumCust",
+        "expected_unit": "customers",
+        "source_file": null,
+        "reason": "Positive explicit customer count required"
+      },
+      {
+        "element": "EnergyMeter",
+        "field": "zone",
+        "expected_unit": "disjoint coverage",
+        "source_file": null,
+        "reason": "At least one enabled EnergyMeter required"
+      },
+      {
+        "element": "Line.671692",
+        "field": "NormAmps",
+        "expected_unit": "A",
+        "source_file": null,
+        "reason": "Positive explicit research rating required"
+      }
+    ],
+    "parameters": [],
+    "provenance": null,
+    "model_fingerprint": null,
+    "fingerprint_scope": null,
+    "engine_version": null,
+    "transformer_thermal_ageing": "NOT_EVALUATED"
+  },
+  "model_fingerprint": "f1ca6a25ee7e2ffddd5bf30f55a6d1b90081e15795fbe072d7bd8a2a39c83f9a",
+  "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033747; License Status: Open \nAltDSS-Python version: 0.2.4",
+  "customers": 15,
+  "loads": 15,
+  "load_inventory": [
+    {
+      "asset_id": "Load.671",
+      "bus": "671.1.2.3",
+      "customers": 1,
+      "rated_kw": 1155.0
+    },
+    {
+      "asset_id": "Load.634a",
+      "bus": "634.1",
+      "customers": 1,
+      "rated_kw": 160.0
+    },
+    {
+      "asset_id": "Load.634b",
+      "bus": "634.2",
+      "customers": 1,
+      "rated_kw": 120.0
+    },
+    {
+      "asset_id": "Load.634c",
+      "bus": "634.3",
+      "customers": 1,
+      "rated_kw": 120.0
+    },
+    {
+      "asset_id": "Load.645",
+      "bus": "645.2",
+      "customers": 1,
+      "rated_kw": 170.0
+    },
+    {
+      "asset_id": "Load.646",
+      "bus": "646.2.3",
+      "customers": 1,
+      "rated_kw": 230.0
+    },
+    {
+      "asset_id": "Load.692",
+      "bus": "692.3.1",
+      "customers": 1,
+      "rated_kw": 170.0
+    },
+    {
+      "asset_id": "Load.675a",
+      "bus": "675.1",
+      "customers": 1,
+      "rated_kw": 485.0
+    },
+    {
+      "asset_id": "Load.675b",
+      "bus": "675.2",
+      "customers": 1,
+      "rated_kw": 68.0
+    },
+    {
+      "asset_id": "Load.675c",
+      "bus": "675.3",
+      "customers": 1,
+      "rated_kw": 290.0
+    },
+    {
+      "asset_id": "Load.611",
+      "bus": "611.3",
+      "customers": 1,
+      "rated_kw": 170.0
+    },
+    {
+      "asset_id": "Load.652",
+      "bus": "652.1",
+      "customers": 1,
+      "rated_kw": 128.0
+    },
+    {
+      "asset_id": "Load.670a",
+      "bus": "670.1",
+      "customers": 1,
+      "rated_kw": 17.0
+    },
+    {
+      "asset_id": "Load.670b",
+      "bus": "670.2",
+      "customers": 1,
+      "rated_kw": 66.0
+    },
+    {
+      "asset_id": "Load.670c",
+      "bus": "670.3",
+      "customers": 1,
+      "rated_kw": 117.0
+    }
+  ],
+  "lines": [
+    {
+      "element": "Line.650632",
+      "length": 2000.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.632670",
+      "length": 667.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.670671",
+      "length": 1333.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.671680",
+      "length": 1000.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.632633",
+      "length": 500.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.632645",
+      "length": 500.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.645646",
+      "length": 300.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.692675",
+      "length": 500.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.671684",
+      "length": 300.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.684611",
+      "length": 300.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.684652",
+      "length": 800.0,
+      "length_unit": "ft",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    },
+    {
+      "element": "Line.671692",
+      "length": 0.001,
+      "length_unit": "none",
+      "norm_amps": 400.0,
+      "fault_rate": 0.1,
+      "repair_h": 3.0,
+      "pct_perm": 20.0
+    }
+  ],
+  "transformers": [
+    {
+      "element": "Transformer.sub",
+      "buses": [
+        "sourcebus",
+        "650"
+      ],
+      "kvs": [
+        115.0,
+        4.16
+      ],
+      "kvas": [
+        5000.0,
+        5000.0
+      ],
+      "connections": [
+        "delta",
+        "wye"
+      ],
+      "fault_rate": 0.007,
+      "repair_h": 0.0,
+      "pct_perm": 0.0
+    },
+    {
+      "element": "Transformer.reg1",
+      "buses": [
+        "650.1",
+        "rg60.1"
+      ],
+      "kvs": [
+        2.4,
+        2.4
+      ],
+      "kvas": [
+        1666.0,
+        1666.0
+      ],
+      "connections": [
+        "wye",
+        "wye"
+      ],
+      "fault_rate": 0.007,
+      "repair_h": 0.0,
+      "pct_perm": 0.0
+    },
+    {
+      "element": "Transformer.reg2",
+      "buses": [
+        "650.2",
+        "rg60.2"
+      ],
+      "kvs": [
+        2.4,
+        2.4
+      ],
+      "kvas": [
+        1666.0,
+        1666.0
+      ],
+      "connections": [
+        "wye",
+        "wye"
+      ],
+      "fault_rate": 0.007,
+      "repair_h": 0.0,
+      "pct_perm": 0.0
+    },
+    {
+      "element": "Transformer.reg3",
+      "buses": [
+        "650.3",
+        "rg60.3"
+      ],
+      "kvs": [
+        2.4,
+        2.4
+      ],
+      "kvas": [
+        1666.0,
+        1666.0
+      ],
+      "connections": [
+        "wye",
+        "wye"
+      ],
+      "fault_rate": 0.007,
+      "repair_h": 0.0,
+      "pct_perm": 0.0
+    },
+    {
+      "element": "Transformer.xfm1",
+      "buses": [
+        "633",
+        "634"
+      ],
+      "kvs": [
+        4.16,
+        0.48
+      ],
+      "kvas": [
+        500.0,
+        500.0
+      ],
+      "connections": [
+        "wye",
+        "wye"
+      ],
+      "fault_rate": 0.007,
+      "repair_h": 0.0,
+      "pct_perm": 0.0
+    }
+  ],
+  "storage": [],
+  "branches": [
+    {
+      "element": "Line.650632",
+      "bus_from": "rg60",
+      "bus_to": "632"
+    },
+    {
+      "element": "Line.632670",
+      "bus_from": "632",
+      "bus_to": "670"
+    },
+    {
+      "element": "Line.670671",
+      "bus_from": "670",
+      "bus_to": "671"
+    },
+    {
+      "element": "Line.671680",
+      "bus_from": "671",
+      "bus_to": "680"
+    },
+    {
+      "element": "Line.632633",
+      "bus_from": "632",
+      "bus_to": "633"
+    },
+    {
+      "element": "Line.632645",
+      "bus_from": "632",
+      "bus_to": "645"
+    },
+    {
+      "element": "Line.645646",
+      "bus_from": "645",
+      "bus_to": "646"
+    },
+    {
+      "element": "Line.692675",
+      "bus_from": "692",
+      "bus_to": "675"
+    },
+    {
+      "element": "Line.671684",
+      "bus_from": "671",
+      "bus_to": "684"
+    },
+    {
+      "element": "Line.684611",
+      "bus_from": "684",
+      "bus_to": "611"
+    },
+    {
+      "element": "Line.684652",
+      "bus_from": "684",
+      "bus_to": "652"
+    },
+    {
+      "element": "Line.671692",
+      "bus_from": "671",
+      "bus_to": "692"
+    },
+    {
+      "element": "Transformer.sub",
+      "bus_from": "sourcebus",
+      "bus_to": "650"
+    },
+    {
+      "element": "Transformer.reg1",
+      "bus_from": "650",
+      "bus_to": "rg60"
+    },
+    {
+      "element": "Transformer.reg2",
+      "bus_from": "650",
+      "bus_to": "rg60"
+    },
+    {
+      "element": "Transformer.reg3",
+      "bus_from": "650",
+      "bus_to": "rg60"
+    },
+    {
+      "element": "Transformer.xfm1",
+      "bus_from": "633",
+      "bus_to": "634"
+    }
+  ],
+  "protection": [],
+  "pv": [],
+  "thermal_method": "SUPPLIED_HOTSPOT_ONLY",
+  "actuation": {
+    "pv": "NOT_ACTUATED",
+    "flexible_load": "NOT_ACTUATED"
+  }
+}

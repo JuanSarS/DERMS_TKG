@@ -22,6 +22,13 @@ class Settings:
     app_token: str = os.getenv("DERMS_APP_TOKEN", "")
 
     def remote(self) -> dict:
+        review = os.getenv("DERMS_REVIEW_ACCESS_FILE")
+        if review:
+            from urllib.parse import urlsplit
+            data = read_json(Path(review))
+            if urlsplit(data["base_url"]).hostname not in {"127.0.0.1", "localhost"}:
+                raise ValueError("Review configuration must use loopback")
+            return data
         local = self.root / "secrets/opendss.local.json"
         data = (
             read_json(local)

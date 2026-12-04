@@ -1,0 +1,193 @@
+{
+  "candidate_id": "B0-all",
+  "step": 36,
+  "source": "data\\runtime\\review_checked\\controlled_results.json",
+  "line": {
+    "asset_type": "Line",
+    "windings": null,
+    "terminals": [
+      {
+        "terminal": 1,
+        "bus": "rg60.1.2.3",
+        "currents_a": [
+          259.0379269168986,
+          181.15081572887388,
+          269.7239367271171
+        ],
+        "voltages_v": [
+          2518.27666619791,
+          2519.30408071729,
+          2518.0297742033663
+        ],
+        "voltages_pu": [
+          1.048505560906238,
+          1.048933333537969,
+          1.048402765358514
+        ],
+        "power_kw": 1679.612206769808,
+        "power_kvar": 599.9056830338161
+      },
+      {
+        "terminal": 2,
+        "bus": "632.1.2.3",
+        "currents_a": [
+          259.038418001895,
+          181.15110715953128,
+          269.7243134896285
+        ],
+        "voltages_v": [
+          2475.0426969426176,
+          2515.726606682439,
+          2468.2072454558024
+        ],
+        "voltages_pu": [
+          1.030504736059354,
+          1.0474438222901032,
+          1.027658738639201
+        ],
+        "power_kw": -1667.1779842280935,
+        "power_kvar": -559.6989696883716
+      }
+    ],
+    "rating_provenance": "compiled_explicit",
+    "overload": false,
+    "overload_hours": 0.0,
+    "overload_intensity_pu": 0.0,
+    "asset_id": "Line.650632",
+    "bus_from": "rg60.1.2.3",
+    "bus_to": "632.1.2.3",
+    "currents_a": [
+      259.0379269168986,
+      181.15081572887388,
+      269.7239367271171
+    ],
+    "rating_a": 450.0,
+    "utilization": 0.5993865260602602,
+    "power_kw": 1679.612206769808,
+    "power_kvar": 599.9056830338161,
+    "losses_kw": 12.434222541714087,
+    "losses_kvar": 40.20671334544453,
+    "source": "OpenDSS"
+  },
+  "transformer": {
+    "asset_type": "Transformer",
+    "windings": [
+      {
+        "winding": 1,
+        "bus": "633",
+        "connection": "wye",
+        "rated_kv": 4.16,
+        "rating_kva": 500.0,
+        "observed_kva": 268.1953608220953,
+        "currents_a": [
+          43.3638681319784,
+          32.03126506854117,
+          32.673402831294815
+        ],
+        "utilization": 0.5363907216441907
+      },
+      {
+        "winding": 2,
+        "bus": "634",
+        "connection": "wye",
+        "rated_kv": 0.48,
+        "rating_kva": 500.0,
+        "observed_kva": 265.25309483558556,
+        "currents_a": [
+          375.81980560736196,
+          277.60387234498285,
+          283.16907452964585
+        ],
+        "utilization": 0.5305061896711711
+      }
+    ],
+    "terminals": [
+      {
+        "terminal": 1,
+        "bus": "633",
+        "currents_a": [
+          43.3638681319784,
+          32.03126506854117,
+          32.673402831294815
+        ],
+        "voltages_v": [
+          2471.066524252352,
+          2513.313337407821,
+          2464.871890574026
+        ],
+        "voltages_pu": [
+          1.0288492232903137,
+          1.0464390374352996,
+          1.0262700357265786
+        ],
+        "power_kw": 201.5129837776072,
+        "power_kvar": 176.75140834216123
+      },
+      {
+        "terminal": 2,
+        "bus": "634",
+        "currents_a": [
+          375.81980560736196,
+          277.60387234498285,
+          283.16907452964585
+        ],
+        "voltages_v": [
+          281.4693222225308,
+          287.2282499586933,
+          281.58327165675155
+        ],
+        "voltages_pu": [
+          1.015664930961248,
+          1.0364456714532293,
+          1.0160761105645064
+        ],
+        "power_kw": -200.0000000043392,
+        "power_kvar": -174.00000000431316
+      }
+    ],
+    "rating_provenance": "compiled_explicit",
+    "overload": false,
+    "overload_hours": 0.0,
+    "overload_intensity_pu": 0.0,
+    "asset_id": "Transformer.xfm1",
+    "bus_from": "633",
+    "bus_to": "634",
+    "currents_a": [
+      43.3638681319784,
+      32.03126506854117,
+      32.673402831294815
+    ],
+    "rating_a": null,
+    "utilization": 0.5363907216441907,
+    "power_kw": 201.5129837776072,
+    "power_kvar": 176.75140834216123,
+    "losses_kw": 1.5129837732680171,
+    "losses_kvar": 2.75140833784805,
+    "source": "OpenDSS"
+  },
+  "storage": {
+    "asset_id": "Storage.area_b",
+    "requested_kw": 40.0,
+    "applied_kw": 40.0,
+    "observed_kw": 40.000000000427846,
+    "soc_before_kwh": 398.99999886007095,
+    "soc_after_kwh": 377.68420938616157,
+    "soc_before_percent": 56.99999983715299,
+    "soc_after_percent": 53.95488705516594,
+    "capacity_kwh": 700.0,
+    "reserve_kwh": 140.0,
+    "rated_kw": 100.0,
+    "inverter_kva": 100.0,
+    "charge_efficiency_percent": 95.0,
+    "discharge_efficiency_percent": 95.0,
+    "idle_losses_percent": 0.5,
+    "state": "Discharging",
+    "duration_hours": 0.5,
+    "active_constraints": [],
+    "source": "OpenDSS"
+  },
+  "line_utilization_manual": 0.5993865260602602,
+  "transformer_utilization_manual": 0.5363907216441907,
+  "soc_manual_kwh": 377.68420938616157,
+  "objective_manual": 4.847962362004849
+}

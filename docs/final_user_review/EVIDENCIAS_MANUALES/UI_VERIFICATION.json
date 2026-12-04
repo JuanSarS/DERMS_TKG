@@ -1,0 +1,20 @@
+{
+  "status": "PASS_MANUAL_UI",
+  "browser_url": "http://127.0.0.1:5173",
+  "observed": [
+    "preflight READY, 15 customers, 3 Storage",
+    "new B0/B1/B2 run from form",
+    "Ollama explanation button rendered cited JSON"
+  ],
+  "run_id": "106d9358-ce70-494e-ac7b-4dbe419eccf7",
+  "wall_seconds": 15.6212707,
+  "real_inference": {
+    "model": "llama3.2:latest",
+    "endpoint": "/api/chat",
+    "wall_seconds": 1.1704123,
+    "prompt_eval_count": 1131,
+    "eval_count": 73
+  },
+  "csv_browser_download": "NOT_CONFIRMED; browser tool timed out; file/API exports PASS",
+  "png_browser_download": "NOT_RUN; offline pdftoppm PNG export PASS"
+}

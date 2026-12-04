@@ -1,0 +1,98 @@
+{
+  "evidence": {
+    "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+    "candidate_id": "B2-all",
+    "asset_id": null,
+    "start": null,
+    "end": null,
+    "claims": [
+      {
+        "id": "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:operational_objective",
+        "name": "operational_objective",
+        "value": 4.869362926184498,
+        "unit": "dimensionless",
+        "candidate_id": "B2-all",
+        "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+        "source_kind": "DERIVED",
+        "source": "persisted_operational_assessment",
+        "zone": "research",
+        "horizon": "simulation_window",
+        "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69"
+      },
+      {
+        "id": "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:best_evaluated",
+        "name": "best_evaluated",
+        "value": 1,
+        "unit": "indicator",
+        "candidate_id": "B2-all",
+        "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+        "source_kind": "SIMULATED",
+        "source": "persisted_native_result",
+        "zone": "research",
+        "horizon": "simulation_window",
+        "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69"
+      },
+      {
+        "id": "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:overload_asset_hours",
+        "name": "overload_asset_hours",
+        "value": 0.0,
+        "unit": "asset-h",
+        "candidate_id": "B2-all",
+        "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+        "source_kind": "SIMULATED",
+        "source": "persisted_native_result",
+        "zone": "research",
+        "horizon": "simulation_window",
+        "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69"
+      },
+      {
+        "id": "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:SAIDI",
+        "name": "SAIDI",
+        "value": 0.4809091477272729,
+        "unit": "h/customer/year",
+        "candidate_id": "B2-all",
+        "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+        "source_kind": "SIMULATED",
+        "source": "persisted_native_result",
+        "zone": "research",
+        "horizon": "annual",
+        "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69"
+      },
+      {
+        "id": "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:SAIFI",
+        "name": "SAIFI",
+        "value": 0.15830304924242428,
+        "unit": "interruptions/customer/year",
+        "candidate_id": "B2-all",
+        "run_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+        "source_kind": "SIMULATED",
+        "source": "persisted_native_result",
+        "zone": "research",
+        "horizon": "annual",
+        "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69"
+      }
+    ],
+    "scope": "PERSISTED_SQL_AND_RDF",
+    "missing": null
+  },
+  "explanation": {
+    "status": "CITED_CLAIMS_ONLY",
+    "model": "llama3.2",
+    "generation": "REAL_MODEL_RESPONSE",
+    "inference": {
+      "endpoint": "/api/chat",
+      "transport": "HTTP",
+      "model": "llama3.2",
+      "wall_seconds": 7.858939499987173,
+      "total_duration": 7843902200,
+      "load_duration": 6573535800,
+      "prompt_eval_count": 1138,
+      "eval_count": 75
+    },
+    "answer": "SAIDI: 0.4809091477272729 h/customer/year [urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:SAIDI] (SIMULATED)\nSAIFI: 0.15830304924242428 interruptions/customer/year [urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:SAIFI] (SIMULATED)",
+    "citations": [
+      "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:SAIDI",
+      "urn:derms:claim:350fdcf9-764f-4aa0-b750-1755c4229604:B2-all:SAIFI"
+    ]
+  }
+}

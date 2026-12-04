@@ -1,0 +1,1259 @@
+{
+  "status": "EXPERIMENTAL",
+  "request_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+  "request": {
+    "request_id": "350fdcf9-764f-4aa0-b750-1755c4229604",
+    "case": "research_ieee13",
+    "session_id": null,
+    "start": "2025-01-01T00:00:00-05:00",
+    "hours": 24,
+    "step_minutes": 30,
+    "load_multiplier": 0.6,
+    "voltage_min_pu": 0.95,
+    "voltage_max_pu": 1.06,
+    "critical_asset": "Transformer.xfm1",
+    "criticality": 10.0,
+    "events": [
+      {
+        "element": "Storage.area_b",
+        "start": "2025-01-01T17:00:00-05:00",
+        "end": "2025-01-01T20:00:00-05:00",
+        "available": false,
+        "max_kw": null,
+        "min_soc_kwh": null
+      }
+    ],
+    "static_unavailable": [
+      "Storage.central"
+    ],
+    "controls": [
+      "B0",
+      "B1",
+      "B2"
+    ],
+    "include_rejected": true,
+    "timeout_seconds": 180.0,
+    "references": {
+      "utilization": 24.0,
+      "overload": 1.0,
+      "voltage": 1.0,
+      "throughput": 1000.0,
+      "losses": 1000.0,
+      "cost": 1000.0
+    },
+    "weights": {
+      "utilization": 1.0,
+      "overload": 100.0,
+      "voltage": 100.0,
+      "throughput": 0.01,
+      "losses": 0.01,
+      "cost": 0.0
+    }
+  },
+  "controls": {
+    "B0": {
+      "best_candidate_id": "B0-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    },
+    "B1": {
+      "best_candidate_id": "B1-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    },
+    "B2": {
+      "best_candidate_id": "B2-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    }
+  },
+  "critical_asset": "Transformer.xfm1",
+  "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+  "wall_seconds": 9.986104600000544,
+  "validity": "PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS",
+  "pv_control": "NOT_ACTUATED",
+  "flexible_load": "NOT_ACTUATED",
+  "candidates": [
+    {
+      "candidate_id": "B0-idle",
+      "control": "B0",
+      "group": [],
+      "job_id": "56f40452-2dd2-4f4d-b36c-67277f501797",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.977549610787597,
+        "values": {
+          "overload": 0.0,
+          "utilization": 119.21924103387892,
+          "voltage": 0.0,
+          "throughput": 108.00000385671845,
+          "losses": 900.1234337408896,
+          "cost": 4931.912530736416
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B0-all",
+      "control": "B0",
+      "group": [
+        "storage.area_a",
+        "storage.area_b",
+        "storage.central"
+      ],
+      "job_id": "909486d6-c47e-494b-aca1-e6650fd12a7b",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.847962362004849,
+        "values": {
+          "overload": 0.0,
+          "utilization": 115.8368470048207,
+          "voltage": 0.0,
+          "throughput": 1276.144619759691,
+          "losses": 866.5623939723432,
+          "cost": 4813.380135861726
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B0-downstream",
+      "control": "B0",
+      "group": [
+        "storage.area_b"
+      ],
+      "job_id": "41ecb183-477a-4b4e-8ca4-806cb382c714",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.883185793567887,
+        "values": {
+          "overload": 0.0,
+          "utilization": 116.92702097497359,
+          "voltage": 0.0,
+          "throughput": 226.200003874956,
+          "losses": 896.4586238571352,
+          "cost": 4919.477913040905
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B0-resource-1",
+      "control": "B0",
+      "group": [
+        "storage.area_a"
+      ],
+      "job_id": "e2d0b8eb-87fa-4cb6-a4c7-37f5e4979966",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.963726820481879,
+        "values": {
+          "overload": 0.0,
+          "utilization": 118.80024348990763,
+          "voltage": 0.0,
+          "throughput": 482.69460219470216,
+          "losses": 888.9729047114356,
+          "cost": 4896.507171370852
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B0-resource-3",
+      "control": "B0",
+      "group": [
+        "storage.central"
+      ],
+      "job_id": "b4db1bc8-02f0-4ad2-a354-ec8ab9e70d87",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.953727417515474,
+        "values": {
+          "overload": 0.0,
+          "utilization": 118.49036895968173,
+          "voltage": 0.0,
+          "throughput": 783.2500171342537,
+          "losses": 879.6210690725931,
+          "cost": 4861.048927457681
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B0-overrated",
+      "control": "B0",
+      "group": [
+        "storage.area_a",
+        "storage.area_b",
+        "storage.central"
+      ],
+      "job_id": "337e8f59-09bf-4542-8931-47d332aafa10",
+      "assessment": {
+        "status": "REJECTED",
+        "reasons": [
+          {
+            "status": "NOT_SUPPORTED",
+            "element": "Storage.area_a",
+            "requested_kw": 600.0,
+            "observed_kw": null,
+            "soc_percent": null,
+            "soc_kwh": null,
+            "capacity_kwh": null,
+            "applied_kw": null,
+            "duration_hours": 0,
+            "state": null,
+            "converged": null,
+            "message": "Exceeds kW rating"
+          }
+        ]
+      },
+      "initial_storage": null
+    },
+    {
+      "candidate_id": "B1-idle",
+      "control": "B1",
+      "group": [],
+      "job_id": "da3879e8-6897-4358-8735-0897b7138774",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.977549610787597,
+        "values": {
+          "overload": 0.0,
+          "utilization": 119.21924103387892,
+          "voltage": 0.0,
+          "throughput": 108.00000385671845,
+          "losses": 900.1234337408896,
+          "cost": 4931.912530736416
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B1-all",
+      "control": "B1",
+      "group": [
+        "storage.area_a",
+        "storage.area_b",
+        "storage.central"
+      ],
+      "job_id": "72823414-ebb5-4041-95d4-8cfd80a08cfd",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.869600447629475,
+        "values": {
+          "overload": 0.0,
+          "utilization": 116.51368607879003,
+          "voltage": 0.0,
+          "throughput": 600.894602279085,
+          "losses": 885.4581657099268,
+          "cost": 4884.087373422183
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B1-downstream",
+      "control": "B1",
+      "group": [
+        "storage.area_b"
+      ],
+      "job_id": "e1b59128-9399-445e-864f-53f0a4c2f682",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.883185793567887,
+        "values": {
+          "overload": 0.0,
+          "utilization": 116.92702097497359,
+          "voltage": 0.0,
+          "throughput": 226.200003874956,
+          "losses": 896.4586238571352,
+          "cost": 4919.477913040905
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B1-resource-1",
+      "control": "B1",
+      "group": [
+        "storage.area_a"
+      ],
+      "job_id": "5da7c331-71fa-44d2-839f-feea5e9821a4",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.963726820481879,
+        "values": {
+          "overload": 0.0,
+          "utilization": 118.80024348990763,
+          "voltage": 0.0,
+          "throughput": 482.69460219470216,
+          "losses": 888.9729047114356,
+          "cost": 4896.507171370852
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B1-overrated",
+      "control": "B1",
+      "group": [
+        "storage.area_a",
+        "storage.area_b",
+        "storage.central"
+      ],
+      "job_id": "4096aab8-d00e-4a7b-b205-2f3d96c003ed",
+      "assessment": {
+        "status": "REJECTED",
+        "reasons": [
+          {
+            "status": "NOT_SUPPORTED",
+            "element": "Storage.area_a",
+            "requested_kw": 600.0,
+            "observed_kw": null,
+            "soc_percent": null,
+            "soc_kwh": null,
+            "capacity_kwh": null,
+            "applied_kw": null,
+            "duration_hours": 0,
+            "state": null,
+            "converged": null,
+            "message": "Exceeds kW rating"
+          }
+        ]
+      },
+      "initial_storage": null
+    },
+    {
+      "candidate_id": "B2-idle",
+      "control": "B2",
+      "group": [],
+      "job_id": "4e4b4739-8af2-4f0f-b434-e97a68b60da9",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.977549610787597,
+        "values": {
+          "overload": 0.0,
+          "utilization": 119.21924103387892,
+          "voltage": 0.0,
+          "throughput": 108.00000385671845,
+          "losses": 900.1234337408896,
+          "cost": 4931.912530736416
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-all",
+      "control": "B2",
+      "group": [
+        "storage.area_a",
+        "storage.area_b",
+        "storage.central"
+      ],
+      "job_id": "676584ed-b3d6-4b64-a829-559b113b1944",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.869362926184498,
+        "values": {
+          "overload": 0.0,
+          "utilization": 116.5080215728874,
+          "voltage": 0.0,
+          "throughput": 600.8946318661701,
+          "losses": 885.3080995527328,
+          "cost": 4884.072548824767
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-downstream",
+      "control": "B2",
+      "group": [
+        "storage.area_b"
+      ],
+      "job_id": "280d4eea-3260-4ebc-99b0-94dc61bcfcc9",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.883185716490216,
+        "values": {
+          "overload": 0.0,
+          "utilization": 116.92701911685869,
+          "voltage": 0.0,
+          "throughput": 226.20003352818642,
+          "losses": 896.4586285821867,
+          "cost": 4919.477908190331
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-resource-1",
+      "control": "B2",
+      "group": [
+        "storage.area_a"
+      ],
+      "job_id": "324cae2d-3afe-41b4-8c7b-d120cd714a59",
+      "assessment": {
+        "status": "FEASIBLE_OBSERVED",
+        "objective": 4.963726820481879,
+        "values": {
+          "overload": 0.0,
+          "utilization": 118.80024348990763,
+          "voltage": 0.0,
+          "throughput": 482.69460219470216,
+          "losses": 888.9729047114356,
+          "cost": 4896.507171370852
+        },
+        "units": {
+          "overload": "criticality-weighted pu-excess^2 h",
+          "utilization": "criticality-weighted pu^2 h",
+          "voltage": "pu-excess^2 h",
+          "throughput": "kWh",
+          "losses": "kWh",
+          "cost": "AUD"
+        },
+        "violations": [],
+        "reasons": [],
+        "references": {
+          "utilization": 24,
+          "overload": 1,
+          "voltage": 1,
+          "throughput": 1000,
+          "losses": 1000,
+          "cost": 1000
+        },
+        "weights": {
+          "utilization": 1,
+          "overload": 100,
+          "voltage": 100,
+          "throughput": 0.01,
+          "losses": 0.01,
+          "cost": 0
+        }
+      },
+      "initial_storage": [
+        {
+          "element": "Storage.area_a",
+          "bus": "675",
+          "rated_kw": 300.0,
+          "capacity_kwh": 2000.0,
+          "soc_kwh": 1200.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 400.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.area_b",
+          "bus": "634",
+          "rated_kw": 100.0,
+          "capacity_kwh": 700.0,
+          "soc_kwh": 420.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 140.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        },
+        {
+          "element": "Storage.central",
+          "bus": "671",
+          "rated_kw": 500.0,
+          "capacity_kwh": 4000.0,
+          "soc_kwh": 2400.0,
+          "soc_percent": 60.0,
+          "reserve_kwh": 800.0,
+          "charge_efficiency_percent": 95.0,
+          "discharge_efficiency_percent": 95.0,
+          "source": "OpenDSS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B2-overrated",
+      "control": "B2",
+      "group": [
+        "storage.area_a",
+        "storage.area_b",
+        "storage.central"
+      ],
+      "job_id": "25a99e32-2ed5-4e03-9281-1b77f03fe608",
+      "assessment": {
+        "status": "REJECTED",
+        "reasons": [
+          {
+            "status": "NOT_SUPPORTED",
+            "element": "Storage.area_a",
+            "requested_kw": 600.0,
+            "observed_kw": null,
+            "soc_percent": null,
+            "soc_kwh": null,
+            "capacity_kwh": null,
+            "applied_kw": null,
+            "duration_hours": 0,
+            "state": null,
+            "converged": null,
+            "message": "Exceeds kW rating"
+          }
+        ]
+      },
+      "initial_storage": null
+    }
+  ],
+  "full_result_sha256": "ec2c3f3ed73c2f673d5622486f90aee3b5a80e6f3b0f1d156401f89a6632bc0e",
+  "store_path": "data\\runtime\\review_checked\\store.sqlite"
+}
