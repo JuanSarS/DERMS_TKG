@@ -1,0 +1,115 @@
+{
+  "status": "EXPERIMENTAL",
+  "request_id": "03224b2c-3e1f-47f5-b5cb-2f8800d9ad86",
+  "source": {
+    "mode": "AWS_CLOUDFRONT",
+    "public_origin": "https://d25wustiq9433y.cloudfront.net",
+    "deployment_sha": "ECS/ECR image tag references with matching running digests; not source attestation",
+    "deployment_checked_at": "2026-12-04T07:14:28.174708+00:00",
+    "ecs_images": [
+      {
+        "service": "opendss-thesis-api",
+        "images": [
+          {
+            "container": "api-manager",
+            "repository_tag": "opendss-thesis-api-manager:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+            "running_digests": [
+              "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+            ],
+            "digest_matches": true
+          }
+        ]
+      },
+      {
+        "service": "opendss-thesis-worker",
+        "images": [
+          {
+            "container": "simulation-worker",
+            "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+            "running_digests": [
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+            ],
+            "digest_matches": true
+          }
+        ]
+      }
+    ],
+    "contract": "research/v1 routes verified through HTTPS; native preflight still required"
+  },
+  "controls": {
+    "B0": {
+      "best_candidate_id": "B0-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    }
+  },
+  "wall_seconds": 35.913727199993446,
+  "hours": 1,
+  "event_stages": [
+    "QUEUED",
+    "SESSION_CREATE_PENDING",
+    "SESSION_CONFIRMED",
+    "COMMAND_PENDING",
+    "COMMAND_CONFIRMED",
+    "JOB_PROGRESS",
+    "CANDIDATE_EVALUATED",
+    "COMMAND_PENDING",
+    "COMMAND_CONFIRMED",
+    "JOB_PROGRESS",
+    "CANDIDATE_EVALUATED",
+    "COMMAND_PENDING",
+    "COMMAND_CONFIRMED",
+    "JOB_PROGRESS",
+    "CANDIDATE_EVALUATED",
+    "COMMAND_PENDING",
+    "COMMAND_CONFIRMED",
+    "JOB_PROGRESS",
+    "CANDIDATE_EVALUATED",
+    "COMMAND_PENDING",
+    "COMMAND_CONFIRMED",
+    "JOB_PROGRESS",
+    "CANDIDATE_EVALUATED",
+    "COMMAND_PENDING",
+    "COMMAND_CONFIRMED",
+    "JOB_PROGRESS",
+    "CANDIDATE_EVALUATED"
+  ],
+  "duplicate_http": 409,
+  "candidate_jobs": [
+    {
+      "candidate_id": "B0-idle",
+      "job_id": "88027508-fd7c-4272-9eff-4d3d445a6007",
+      "status": "FEASIBLE_OBSERVED"
+    },
+    {
+      "candidate_id": "B0-all",
+      "job_id": "4c88baab-cbb8-48a8-a541-f7d5bf8fd925",
+      "status": "FEASIBLE_OBSERVED"
+    },
+    {
+      "candidate_id": "B0-downstream",
+      "job_id": "24592db3-cd2e-436e-a6cf-e7a383ba6538",
+      "status": "FEASIBLE_OBSERVED"
+    },
+    {
+      "candidate_id": "B0-resource-1",
+      "job_id": "8500b818-6e1f-474f-9296-c8b9350f7445",
+      "status": "FEASIBLE_OBSERVED"
+    },
+    {
+      "candidate_id": "B0-resource-3",
+      "job_id": "e8d20efa-4f81-4ba2-a6dd-991375d570e3",
+      "status": "FEASIBLE_OBSERVED"
+    },
+    {
+      "candidate_id": "B0-overrated",
+      "job_id": "30762c06-446a-424d-99c4-d894312b968e",
+      "status": "REJECTED"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
 
 Una aplicación web con FastAPI (backend) y JavaScript/Vite (frontend) que conecta con OpenDSS Cloud mediante REST/WSS, ejecuta QSTS de 48 pasos, conserva corridas verificadas y permite optimizar un modelo energético BESS/FV/carga flexible de forma desacoplada. Utiliza el modelo CIM100 RDF/XML real de IEEE13 aportado por el usuario, genera un grafo temporal RDF y admite explicaciones locales opcionales mediante Ollama.
 
+## Integración AWS verificada — 4 de diciembre de 2026
+
+La nueva ruta HTTPS autenticada, B0/B1/B2 en workers AWS, Ollama real y arranque/cierre Windows se documentan en [docs/cloud](docs/cloud/01_COMO_CONECTAR_AWS_DESDE_WINDOWS.md). El [anexo](docs/final_user_review/ANEXO_VALIDACION_AWS.md) complementa la entrega local sin reescribir su evidencia. No se hizo despliegue ni push.
+
 ## Revisión local verificada — 3 de diciembre de 2026
 
 La ruta vigente está descrita en [el informe técnico](docs/final_user_review/INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md) y [la guía práctica Windows](docs/final_user_review/GUIA_PRUEBAS_Y_OPERACION_WINDOWS.md). Incluye Storage físico en OpenDSS, selección operativa, dataset RDF persistente y explicaciones probadas con Ollama real. El [digest anónimo](docs/publication/IASAM2027_DIGEST/digest.pdf) está preparado para revisión, sin envío. Las secciones siguientes describen también recorridos anteriores; use la guía actual para iniciar ambos sistemas localmente con autenticación.

@@ -1,0 +1,8 @@
+{
+  "version": "research/v1",
+  "max_steps": 17568,
+  "max_storage": 608,
+  "annual": true,
+  "native_resume": false,
+  "stress_calibration": "EXPLICIT_ASSUMPTION_REQUIRED"
+}

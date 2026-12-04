@@ -1,0 +1,24 @@
+area,status,level,evidence,observed,limitation
+AWS image/stack identity,PASS,EJECUTADO_AWS,aws_readonly_final.json,API1/1 workers3/3; running digests match ECR,"Tag is reference, not source attestation"
+HTTPS/auth/catalog/research routes,PASS,EJECUTADO_AWS,native_smoke_journal.json,CloudFront exact; credentials kept backend-only,No generic IEEE13 substitution
+Native physics 1h,PASS,EJECUTADO_AWS,native_result.json,"2 converged steps, storage trajectory, native ratings and reliability",Window not annual thermal simulation
+B0 24h,PASS,EJECUTADO_AWS,cloud_b0_summary.json,"6 candidates,5 feasible,240 steps",Finite search
+B0/B1/B2 24h,PASS,EJECUTADO_AWS,cloud_all_summary.json,"16 candidates,13 feasible,3 rejected,624 steps",No calibrated SAIDI improvement
+Initial context/SOC/model/time/J,PASS,AWS_VALUES_LOCAL_AUDIT,physical_checks.json,Independent initial energies; exact timestamps; recomputed J,Not a second electrical solver
+TKG alters storage operation,PASS,EJECUTADO_AWS,physical_checks.json,B0 discharge vs B2 Idling during event,Restriction is ASSUMED
+UI normal + Ollama button,PASS,MANUAL_UI_AWS_VALUES,ui_verification.json,"5173/8088, no local worker, new B0 and cited SAIDI",Browser button downloads NOT_RUN
+Background driver + duplicate protection,PASS,LOCAL_DRIVER_AWS_ENGINE,final_driver_summary.json,"Persisted before202, same request409, short native B0",Local task driver not durable queue
+SQL/RDF export/reload/provenance,PASS,LOCAL_PERSISTED_AWS_VALUES,rdf_roundtrip.json,95830quads17graphs; JSON/CSV hashes,Full SQL/RDF not published
+Real Ollama on new AWS run,PASS,OLLAMA_REAL_LOCAL,ollama_aws_results.json,"20 cases,15 real inferences",Does not control motor
+Anonymous401 and command409,PASS,EJECUTADO_AWS,native_smoke_journal.json,Fresh anonymous client and changed payload same UUID,No additional account created
+403 secondary AWS account,NOT_RUN,AWS,regression.json,No second account supplied/created,Roles tested locally/mocks
+GET429/502/503/504; POST timeout; scope/redirects,PASS,MOCK_UNIT,derms_tests.xml,Bounded retries and no POST replay,No injected ECS outage
+Closed context lookup,PASS,EJECUTADO_AWS,closed_context_lookup.json,Specific context loss after own session deletion,Not stateful failover
+Regression/lint/build,PASS,LOCAL_UNIT_MOCK_NATIVE,regression.json,114 DERMS/111 motor/2 JS; scoped lint/build pass,Warnings preserved
+Global motor Ruff debt,FAIL,HISTORICAL_STATIC,regression.json,121 pre-existing findings,Separate cleanup
+Custom model upload AWS,NOT_RUN,AWS,regression.json,Existing research model sufficient,Policy and security regressed
+Stateful worker failover/new annual/cloud scaling,NOT_RUN,AWS,regression.json,No destructive tests or extra infrastructure,No native resume claim
+Calibrated reliability/TYN_201/hotspot,BLOCKED,SCIENTIFIC,../03_RESULTADOS_Y_LIMITACIONES.md,Original feeder/failure/thermal data unavailable,Do not infer measured benefit
+Native terminal target/PV-flex actuation,NOT_RUN,EXISTING_LIMIT,../03_RESULTADOS_Y_LIMITACIONES.md,Terminal70% only planned;PV/flex not actuated,No new actuation claims
+Sensitive tracked files,BLOCKED,REPOSITORY_SECURITY,../01_COMO_CONECTAR_AWS_DESDE_WINDOWS.md,Two sensitive paths tracked; values not inspected,Rotate if real; sanitize history with authorization
+Deploy/push/merge/submission,NOT_RUN,INTENTIONALLY_NOT_EXECUTED,../03_RESULTADOS_Y_LIMITACIONES.md,No such actions performed,Preserve existing AWS stack

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "sql_rdf_preserved": true,
+  "remaining_local_ui_or_worker_listeners": 0,
+  "ollama_preserved": true,
+  "aws_infrastructure_actions": "NONE",
+  "closed": "Own backend/Vite process trees, birth-time verified"
+}

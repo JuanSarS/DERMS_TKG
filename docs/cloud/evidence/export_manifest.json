@@ -1,0 +1,11 @@
+{
+  "run_id": "27458866-681b-49d6-a5d6-84f9cef0840f",
+  "rdf_quads": 95830,
+  "graphs": 17,
+  "privacy": "Full RDF is local/private; do not commit or publish blindly",
+  "hashes": {
+    "portfolio.csv": "81d447e762456e4c65e9a576b61eb2b0a46acea1e3715072f3d248a5037de5ce",
+    "portfolio.json": "5d8c16d5f3872a10f259dc3367daea102a655368dbc713417aa5fde3f5b7be86",
+    "run_dataset.nq": "68afd2d525bd20e0015185d6d1c4840bc0eec9722c5e02ac82f97044d7103618"
+  }
+}

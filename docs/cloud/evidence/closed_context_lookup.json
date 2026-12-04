@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "backend_http": 409,
+  "body": {
+    "code": "CONTEXT_LOST",
+    "detail": "El contrato o contexto del worker no est\u00e1 disponible; no se reenv\u00eda a otro worker."
+  },
+  "scope": "Previously completed and deleted own session; this is not proof of worker failover"
+}

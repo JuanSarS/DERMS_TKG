@@ -33,3 +33,10 @@ Prueba real: docs/validation/OLLAMA_REAL_20261203.md. El laboratorio de revisió
 `--authenticated`, JWT del manager y Bearer del worker, con credenciales locales efímeras
 ignoradas por Git. DERMS_REVIEW_STORE/DERMS_REVIEW_ACCESS_FILE permiten conectar el backend
 habitual a la misma evidencia aislada sin editar secretos ni el histórico predeterminado.
+
+
+## Cierre cloud 2026-12-04
+
+La investigación remota requiere opt-in y origen HTTPS exacto en backend. La misma política cubre cartera, preflight e importación. Valores, errores, trazabilidad y comandos en docs/cloud/.
+Rutas aditivas: GET /api/research/v1/connection; POST /api/research/v1/portfolio-jobs (202, registro SQL previo); GET /api/research/v1/portfolio-jobs/{run_id}; GET /api/research/v1/portfolios/{run_id}/export?format=json|csv; GET /api/research/v1/native-jobs/{session_id}/{job_id} (dos UUID, solo lectura).
+Se mantienen POST /portfolios y GET/evidence/explain anteriores. GET transitorio usa reintentos acotados y Retry-After; POST incierto nunca se reenvía. No hay promesa de reanudación nativa ni de cola durable tras reiniciar el backend. Ver 04_DIAGNOSTICO_Y_RECUPERACION.md.

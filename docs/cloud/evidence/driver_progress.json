@@ -1,0 +1,358 @@
+{
+  "request_id": "03224b2c-3e1f-47f5-b5cb-2f8800d9ad86",
+  "status": "EXPERIMENTAL",
+  "events": [
+    {
+      "stage": "QUEUED",
+      "recorded_at": "2026-12-04T07:23:53Z",
+      "data": {
+        "source": {
+          "mode": "AWS_CLOUDFRONT",
+          "public_origin": "https://d25wustiq9433y.cloudfront.net",
+          "deployment_sha": "ECS/ECR image tag references with matching running digests; not source attestation",
+          "deployment_checked_at": "2026-12-04T07:14:28.174708+00:00",
+          "ecs_images": [
+            {
+              "service": "opendss-thesis-api",
+              "images": [
+                {
+                  "container": "api-manager",
+                  "repository_tag": "opendss-thesis-api-manager:f55c582",
+                  "git_tag_reference": "f55c582",
+                  "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+                  "running_digests": [
+                    "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+                  ],
+                  "digest_matches": true
+                }
+              ]
+            },
+            {
+              "service": "opendss-thesis-worker",
+              "images": [
+                {
+                  "container": "simulation-worker",
+                  "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+                  "git_tag_reference": "f55c582",
+                  "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                  "running_digests": [
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+                  ],
+                  "digest_matches": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "SESSION_CREATE_PENDING",
+      "recorded_at": "2026-12-04T07:23:54Z",
+      "data": {
+        "source": {
+          "mode": "AWS_CLOUDFRONT",
+          "public_origin": "https://d25wustiq9433y.cloudfront.net",
+          "deployment_sha": "ECS/ECR image tag references with matching running digests; not source attestation",
+          "deployment_checked_at": "2026-12-04T07:14:28.174708+00:00",
+          "ecs_images": [
+            {
+              "service": "opendss-thesis-api",
+              "images": [
+                {
+                  "container": "api-manager",
+                  "repository_tag": "opendss-thesis-api-manager:f55c582",
+                  "git_tag_reference": "f55c582",
+                  "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+                  "running_digests": [
+                    "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+                  ],
+                  "digest_matches": true
+                }
+              ]
+            },
+            {
+              "service": "opendss-thesis-worker",
+              "images": [
+                {
+                  "container": "simulation-worker",
+                  "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+                  "git_tag_reference": "f55c582",
+                  "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                  "running_digests": [
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+                  ],
+                  "digest_matches": true
+                }
+              ]
+            }
+          ],
+          "contract": "research/v1 routes verified through HTTPS; native preflight still required"
+        }
+      }
+    },
+    {
+      "stage": "SESSION_CONFIRMED",
+      "recorded_at": "2026-12-04T07:23:55Z",
+      "data": {
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "source": {
+          "mode": "AWS_CLOUDFRONT",
+          "public_origin": "https://d25wustiq9433y.cloudfront.net",
+          "deployment_sha": "ECS/ECR image tag references with matching running digests; not source attestation",
+          "deployment_checked_at": "2026-12-04T07:14:28.174708+00:00",
+          "ecs_images": [
+            {
+              "service": "opendss-thesis-api",
+              "images": [
+                {
+                  "container": "api-manager",
+                  "repository_tag": "opendss-thesis-api-manager:f55c582",
+                  "git_tag_reference": "f55c582",
+                  "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+                  "running_digests": [
+                    "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+                  ],
+                  "digest_matches": true
+                }
+              ]
+            },
+            {
+              "service": "opendss-thesis-worker",
+              "images": [
+                {
+                  "container": "simulation-worker",
+                  "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+                  "git_tag_reference": "f55c582",
+                  "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                  "running_digests": [
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+                    "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+                  ],
+                  "digest_matches": true
+                }
+              ]
+            }
+          ],
+          "contract": "research/v1 routes verified through HTTPS; native preflight still required"
+        }
+      }
+    },
+    {
+      "stage": "COMMAND_PENDING",
+      "recorded_at": "2026-12-04T07:24:06Z",
+      "data": {
+        "candidate_id": "B0-idle",
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "spec_sha256": "86b51f1999df1c18cb93f7e88f990a493558a8c37d9b00b10c46b3f90c70c6f5"
+      }
+    },
+    {
+      "stage": "COMMAND_CONFIRMED",
+      "recorded_at": "2026-12-04T07:24:07Z",
+      "data": {
+        "candidate_id": "B0-idle",
+        "job_id": "88027508-fd7c-4272-9eff-4d3d445a6007"
+      }
+    },
+    {
+      "stage": "JOB_PROGRESS",
+      "recorded_at": "2026-12-04T07:24:10Z",
+      "data": {
+        "candidate_id": "B0-idle",
+        "job_id": "88027508-fd7c-4272-9eff-4d3d445a6007",
+        "status": "COMPLETED",
+        "completed_steps": 2
+      }
+    },
+    {
+      "stage": "CANDIDATE_EVALUATED",
+      "recorded_at": "2026-12-04T07:24:10Z",
+      "data": {
+        "candidate_id": "B0-idle",
+        "job_id": "88027508-fd7c-4272-9eff-4d3d445a6007"
+      }
+    },
+    {
+      "stage": "COMMAND_PENDING",
+      "recorded_at": "2026-12-04T07:24:10Z",
+      "data": {
+        "candidate_id": "B0-all",
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "spec_sha256": "9008ad31493cc2f169e210369696153623410292d01f2ede560242b1b92c3cd0"
+      }
+    },
+    {
+      "stage": "COMMAND_CONFIRMED",
+      "recorded_at": "2026-12-04T07:24:10Z",
+      "data": {
+        "candidate_id": "B0-all",
+        "job_id": "4c88baab-cbb8-48a8-a541-f7d5bf8fd925"
+      }
+    },
+    {
+      "stage": "JOB_PROGRESS",
+      "recorded_at": "2026-12-04T07:24:14Z",
+      "data": {
+        "candidate_id": "B0-all",
+        "job_id": "4c88baab-cbb8-48a8-a541-f7d5bf8fd925",
+        "status": "COMPLETED",
+        "completed_steps": 2
+      }
+    },
+    {
+      "stage": "CANDIDATE_EVALUATED",
+      "recorded_at": "2026-12-04T07:24:14Z",
+      "data": {
+        "candidate_id": "B0-all",
+        "job_id": "4c88baab-cbb8-48a8-a541-f7d5bf8fd925"
+      }
+    },
+    {
+      "stage": "COMMAND_PENDING",
+      "recorded_at": "2026-12-04T07:24:14Z",
+      "data": {
+        "candidate_id": "B0-downstream",
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "spec_sha256": "466af8a999f43fd9a570bba73f7d6c8bc320f2e83bf73ecef050d90090a32355"
+      }
+    },
+    {
+      "stage": "COMMAND_CONFIRMED",
+      "recorded_at": "2026-12-04T07:24:14Z",
+      "data": {
+        "candidate_id": "B0-downstream",
+        "job_id": "24592db3-cd2e-436e-a6cf-e7a383ba6538"
+      }
+    },
+    {
+      "stage": "JOB_PROGRESS",
+      "recorded_at": "2026-12-04T07:24:18Z",
+      "data": {
+        "candidate_id": "B0-downstream",
+        "job_id": "24592db3-cd2e-436e-a6cf-e7a383ba6538",
+        "status": "COMPLETED",
+        "completed_steps": 2
+      }
+    },
+    {
+      "stage": "CANDIDATE_EVALUATED",
+      "recorded_at": "2026-12-04T07:24:18Z",
+      "data": {
+        "candidate_id": "B0-downstream",
+        "job_id": "24592db3-cd2e-436e-a6cf-e7a383ba6538"
+      }
+    },
+    {
+      "stage": "COMMAND_PENDING",
+      "recorded_at": "2026-12-04T07:24:18Z",
+      "data": {
+        "candidate_id": "B0-resource-1",
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "spec_sha256": "ee8ff7130f88d2f2bd010888d7dd4c3891d2f370685fe348b5643007238812e1"
+      }
+    },
+    {
+      "stage": "COMMAND_CONFIRMED",
+      "recorded_at": "2026-12-04T07:24:18Z",
+      "data": {
+        "candidate_id": "B0-resource-1",
+        "job_id": "8500b818-6e1f-474f-9296-c8b9350f7445"
+      }
+    },
+    {
+      "stage": "JOB_PROGRESS",
+      "recorded_at": "2026-12-04T07:24:21Z",
+      "data": {
+        "candidate_id": "B0-resource-1",
+        "job_id": "8500b818-6e1f-474f-9296-c8b9350f7445",
+        "status": "COMPLETED",
+        "completed_steps": 2
+      }
+    },
+    {
+      "stage": "CANDIDATE_EVALUATED",
+      "recorded_at": "2026-12-04T07:24:22Z",
+      "data": {
+        "candidate_id": "B0-resource-1",
+        "job_id": "8500b818-6e1f-474f-9296-c8b9350f7445"
+      }
+    },
+    {
+      "stage": "COMMAND_PENDING",
+      "recorded_at": "2026-12-04T07:24:22Z",
+      "data": {
+        "candidate_id": "B0-resource-3",
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "spec_sha256": "bab0d7d7de45d5811f46b8164ba5255221a44eb929f37440e1164ca5ef8d3dec"
+      }
+    },
+    {
+      "stage": "COMMAND_CONFIRMED",
+      "recorded_at": "2026-12-04T07:24:22Z",
+      "data": {
+        "candidate_id": "B0-resource-3",
+        "job_id": "e8d20efa-4f81-4ba2-a6dd-991375d570e3"
+      }
+    },
+    {
+      "stage": "JOB_PROGRESS",
+      "recorded_at": "2026-12-04T07:24:25Z",
+      "data": {
+        "candidate_id": "B0-resource-3",
+        "job_id": "e8d20efa-4f81-4ba2-a6dd-991375d570e3",
+        "status": "COMPLETED",
+        "completed_steps": 2
+      }
+    },
+    {
+      "stage": "CANDIDATE_EVALUATED",
+      "recorded_at": "2026-12-04T07:24:25Z",
+      "data": {
+        "candidate_id": "B0-resource-3",
+        "job_id": "e8d20efa-4f81-4ba2-a6dd-991375d570e3"
+      }
+    },
+    {
+      "stage": "COMMAND_PENDING",
+      "recorded_at": "2026-12-04T07:24:25Z",
+      "data": {
+        "candidate_id": "B0-overrated",
+        "session_id": "732754d0-70b8-4ee2-b4e4-60de015a8766",
+        "spec_sha256": "318bd488284c0d01bfab0a2cb31a309b1154dba8cd9a6ef1077039cf70a3d4ee"
+      }
+    },
+    {
+      "stage": "COMMAND_CONFIRMED",
+      "recorded_at": "2026-12-04T07:24:26Z",
+      "data": {
+        "candidate_id": "B0-overrated",
+        "job_id": "30762c06-446a-424d-99c4-d894312b968e"
+      }
+    },
+    {
+      "stage": "JOB_PROGRESS",
+      "recorded_at": "2026-12-04T07:24:29Z",
+      "data": {
+        "candidate_id": "B0-overrated",
+        "job_id": "30762c06-446a-424d-99c4-d894312b968e",
+        "status": "REJECTED",
+        "completed_steps": 0
+      }
+    },
+    {
+      "stage": "CANDIDATE_EVALUATED",
+      "recorded_at": "2026-12-04T07:24:29Z",
+      "data": {
+        "candidate_id": "B0-overrated",
+        "job_id": "30762c06-446a-424d-99c4-d894312b968e"
+      }
+    }
+  ],
+  "result_available": true
+}

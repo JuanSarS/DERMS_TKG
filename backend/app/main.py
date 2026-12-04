@@ -79,11 +79,18 @@ async def prevent_exposure(request: Request, call_next):
 @app.exception_handler(UpstreamError)
 async def remote_error_handler(_request: Request, exc: UpstreamError):
     code = (
-        503
-        if exc.code in ("OFFLINE", "NETWORK_ERROR")
-        else 401
-        if exc.code == "AUTH_ERROR"
-        else 502
+        int(exc.code[5:])
+        if exc.code.startswith("HTTP_") and exc.code[5:].isdigit()
+        else {
+            "OFFLINE": 503,
+            "NETWORK_ERROR": 503,
+            "AUTH_ERROR": 401,
+            "BLOCKED_REMOTE_DESTINATION": 403,
+            "NOT_SUPPORTED": 501,
+            "CONTEXT_LOST": 409,
+            "CONTRACT_INCOMPATIBLE": 502,
+            "DEPLOYMENT_UNVERIFIED": 412,
+        }.get(exc.code, 502)
     )
     return JSONResponse({"code": exc.code, "detail": str(exc)}, status_code=code)
 

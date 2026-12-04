@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+import asyncio
+import random
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+
 import httpx
 
 from backend.app.contracts.upstream import CreateSimulation, SolveQSTS
@@ -21,14 +27,16 @@ class RemoteOpenDSS:
         self.base_url = self.config["base_url"].rstrip("/")
         self.client = client or httpx.AsyncClient(
             base_url=self.base_url,
-            timeout=float(self.config.get("timeout_seconds", 20)),
+            timeout=float(
+                self.config.get("request_timeout_seconds", self.config.get("timeout_seconds", 20))
+            ),
             follow_redirects=False,
         )
         self.auth = RemoteAuth(self.config)
 
     async def health(self) -> dict:
         try:
-            response = await self.client.get("/health", timeout=6)
+            response = await self.client.get("/health", timeout=6, follow_redirects=False)
             if response.status_code != 200 or response.json().get("status") != "ok":
                 return {
                     "state": "OFFLINE",
@@ -47,23 +55,82 @@ class RemoteOpenDSS:
             raise UpstreamError("AUTH_ERROR", type(exc).__name__) from exc
 
     async def request(self, method: str, path: str, **kwargs) -> dict | list:
-        token = await self._get_token()
-        try:
-            response = await self.client.request(
-                method, path, headers={"Authorization": f"Bearer {token}"}, **kwargs
+        if not path.startswith("/") or path.startswith("//") or "://" in path or "\\" in path:
+            raise UpstreamError(
+                "BLOCKED_REMOTE_DESTINATION", "Only relative typed paths are permitted"
             )
-            if response.status_code == 401:
-                self.auth.expire()
-                raise UpstreamError("AUTH_ERROR", "Token caducado o usuario no autorizado")
-            if response.status_code in (400, 403, 404, 409, 422, 429):
-                raise UpstreamError(
-                    f"HTTP_{response.status_code}",
-                    f"OpenDSS rechazó la solicitud: {response.status_code}",
+        method = method.upper()
+        attempts = (
+            min(5, max(0, int(self.config.get("get_retry_attempts", 3)))) if method == "GET" else 0
+        )
+        budget = min(120, max(0.1, float(self.config.get("get_retry_budget_seconds", 60))))
+        begin = time.monotonic()
+        refreshed = False
+        for attempt in range(attempts + 1):
+            token = await self._get_token()
+            try:
+                remaining = budget - (time.monotonic() - begin)
+                if remaining <= 0:
+                    raise UpstreamError("NETWORK_ERROR", "Safe GET retry budget exhausted")
+                request_timeout = min(
+                    remaining,
+                    float(
+                        kwargs.get(
+                            "timeout",
+                            self.config.get(
+                                "request_timeout_seconds", self.config.get("timeout_seconds", 20)
+                            ),
+                        )
+                    ),
                 )
-            response.raise_for_status()
-            return response.json() if response.content else {}
-        except httpx.HTTPError as exc:
-            raise UpstreamError("NETWORK_ERROR", type(exc).__name__) from exc
+                options = {**kwargs, "timeout": request_timeout, "follow_redirects": False}
+                async with asyncio.timeout(request_timeout):
+                    response = await self.client.request(
+                        method, path, headers={"Authorization": f"Bearer {token}"}, **options
+                    )
+                if 300 <= response.status_code < 400:
+                    raise UpstreamError("BLOCKED_REMOTE_DESTINATION", "Remote redirect rejected")
+                if response.status_code == 401:
+                    self.auth.expire()
+                    if method == "GET" and not refreshed and attempt < attempts:
+                        refreshed = True
+                        continue
+                    raise UpstreamError(
+                        "AUTH_ERROR", "Token caducado o usuario no autorizado; command not replayed"
+                    )
+                if response.status_code in {429, 502, 503, 504} and attempt < attempts:
+                    raw = response.headers.get("Retry-After")
+                    delay = min(8.0, 0.5 * 2**attempt)
+                    if raw:
+                        try:
+                            delay = max(0, float(raw))
+                        except ValueError:
+                            try:
+                                delay = max(
+                                    0,
+                                    (
+                                        parsedate_to_datetime(raw) - datetime.now(timezone.utc)
+                                    ).total_seconds(),
+                                )
+                            except (ValueError, TypeError):
+                                delay = 1
+                    if delay <= min(30, budget - (time.monotonic() - begin)):
+                        await asyncio.sleep(delay)
+                        continue
+                if response.status_code >= 400:
+                    raise UpstreamError(
+                        f"HTTP_{response.status_code}",
+                        f"OpenDSS returned HTTP {response.status_code}; no command replay",
+                    )
+                return response.json() if response.content else {}
+            except (httpx.HTTPError, TimeoutError) as exc:
+                if attempt < attempts:
+                    delay = min(8, 0.5 * 2**attempt) + random.uniform(0, 0.1)
+                    if time.monotonic() - begin + delay < budget:
+                        await asyncio.sleep(delay)
+                        continue
+                raise UpstreamError("NETWORK_ERROR", type(exc).__name__) from exc
+        raise UpstreamError("NETWORK_ERROR", "Safe read attempts exhausted")
 
     async def checked(self, method: str, path: str, **kwargs) -> dict | list:
         status = await self.health()

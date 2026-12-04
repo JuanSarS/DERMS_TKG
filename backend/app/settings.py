@@ -25,6 +25,7 @@ class Settings:
         review = os.getenv("DERMS_REVIEW_ACCESS_FILE")
         if review:
             from urllib.parse import urlsplit
+
             data = read_json(Path(review))
             if urlsplit(data["base_url"]).hostname not in {"127.0.0.1", "localhost"}:
                 raise ValueError("Review configuration must use loopback")
@@ -41,6 +42,20 @@ class Settings:
             data["username"] = os.environ["DERMS_OPENDSS_USERNAME"]
         if os.getenv("DERMS_OPENDSS_PASSWORD"):
             data["password"] = os.environ["DERMS_OPENDSS_PASSWORD"]
+        data["research_remote_enabled"] = (
+            os.getenv(
+                "DERMS_RESEARCH_REMOTE_ENABLED", str(data.get("research_remote_enabled", False))
+            ).lower()
+            == "true"
+        )
+        for field, variable in {
+            "research_remote_allowed_origin": "DERMS_RESEARCH_REMOTE_ALLOWED_ORIGIN",
+            "research_poll_seconds": "DERMS_RESEARCH_POLL_SECONDS",
+            "request_timeout_seconds": "DERMS_REQUEST_TIMEOUT_SECONDS",
+            "research_job_timeout_seconds": "DERMS_RESEARCH_JOB_TIMEOUT_SECONDS",
+        }.items():
+            if os.getenv(variable):
+                data[field] = os.environ[variable]
         if not data["base_url"].startswith("https://") and not data["base_url"].startswith(
             "http://127.0.0.1"
         ):

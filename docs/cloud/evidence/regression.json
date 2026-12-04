@@ -1,0 +1,46 @@
+{
+  "pytest": {
+    "motor": {
+      "tests": "111",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "15.542"
+    },
+    "derms": {
+      "tests": "114",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "30.803"
+    }
+  },
+  "javascript": {
+    "passed": 2,
+    "failed": 0
+  },
+  "biome": {
+    "status": "PASS",
+    "files": 26
+  },
+  "vite": {
+    "status": "PASS",
+    "warning": "chunk >500kB; see build output"
+  },
+  "ruff_derms": "PASS",
+  "ruff_motor_new_python": "PASS",
+  "ruff_motor_global_findings": 121,
+  "new_cloud_test_scope": "unit/mocks plus existing native Windows integrations; these counts are not AWS smoke counts",
+  "ollama_final": {
+    "status": "PASS",
+    "cases": 20,
+    "real_inferences": 15
+  },
+  "historical_integrity": {
+    "digest_sha256_files": 6,
+    "final_user_review_files": 35,
+    "status": "PASS"
+  },
+  "credentials": "Values never copied; tracked sensitive path names reported separately",
+  "new_cloud_python_tests": 48
+}

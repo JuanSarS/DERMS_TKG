@@ -25,8 +25,10 @@ class RemoteAuth:
         if not username or not password:
             raise AuthError("Configure secrets/opendss.local.json; credenciales no disponibles")
         response = await client.post(
-            "/auth/token", data={"username": username, "password": password}
+            "/auth/token", data={"username": username, "password": password}, follow_redirects=False
         )
+        if 300 <= response.status_code < 400:
+            raise AuthError("Authentication redirect rejected")
         if response.status_code in (401, 403, 429):
             raise AuthError(f"Autenticación remota rechazada, HTTP {response.status_code}")
         response.raise_for_status()

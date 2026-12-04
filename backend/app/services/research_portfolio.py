@@ -1,6 +1,9 @@
 """Topology-informed multi-resource plans; only motor observations establish feasibility."""
 
 import asyncio
+import hashlib
+import json
+import random
 from datetime import UTC, datetime, timedelta
 from time import perf_counter
 from urllib.parse import quote
@@ -8,7 +11,9 @@ from uuid import uuid4
 
 from rdflib import RDF, XSD, Dataset, Literal, Namespace, URIRef
 
+from backend.app.integrations.opendss_http import UpstreamError
 from backend.app.integrations.reliability_motor import ReliabilityMotor
+from backend.app.integrations.research_cloud import cloud_contract
 from backend.app.services.dispatcher import optimize
 from backend.app.services.reliability_objective import OPERATIONAL_UNITS, reliability_objective
 
@@ -181,22 +186,51 @@ def resource_plan(resource, request, contexts):
     }
 
 
-async def run_portfolio(remote, store, request):
+async def run_portfolio(remote, store, request, *, registered=False):
+    async with asyncio.timeout(request.timeout_seconds):
+        return await _run_portfolio(remote, store, request, registered=registered)
+
+
+async def _run_portfolio(remote, store, request, *, registered=False):
     started = perf_counter()
     motor = ReliabilityMotor(remote)
     rid = str(request.request_id)
-    if not store.begin_reliability_search(rid, request.model_dump(mode="json")):
+    if registered and store.get_reliability_search(rid) is None:
+        raise ValueError("Queued request missing from persistent store")
+    if not registered and not store.begin_reliability_search(rid, request.model_dump(mode="json")):
         raise ValueError("Request already exists: inspect journal before retrying")
     session = str(request.session_id) if request.session_id else None
     own_session = request.session_id is None
     uncertain = False
     candidates = []
     try:
+        motor.source = await cloud_contract(remote, request.case)
+        store.checkpoint_reliability_search(
+            rid,
+            "SESSION_CREATE_PENDING",
+            {"request_id": rid, "case": request.case, "source": motor.source},
+        )
         if own_session:
             # Creation can succeed remotely before its response is lost. Never auto-retry.
             uncertain = True
-            session = (await remote.create(request.case))["session_id"]
+            try:
+                session = (await remote.create(request.case))["session_id"]
+            except UpstreamError as exc:
+                if exc.code in {
+                    "AUTH_ERROR",
+                    "HTTP_400",
+                    "HTTP_403",
+                    "HTTP_404",
+                    "HTTP_409",
+                    "HTTP_422",
+                    "HTTP_429",
+                }:
+                    uncertain = False
+                raise
             uncertain = False
+        store.checkpoint_reliability_search(
+            rid, "SESSION_CONFIRMED", {"session_id": session, "source": motor.source}
+        )
         base = f"/simulations/{session}/research/v1"
         inventory = await motor.call("GET", base + "/model/preflight")
         if inventory["status"] != "READY":
@@ -283,24 +317,89 @@ async def run_portfolio(remote, store, request):
                     "voltage_min_pu": request.voltage_min_pu,
                     "voltage_max_pu": request.voltage_max_pu,
                 }
+                if len(candidates) >= min(
+                    100, int(getattr(remote, "config", {}).get("research_max_candidates", 24))
+                ):
+                    raise ValueError("CANDIDATE_LIMIT_REACHED; inspect completed candidates")
                 store.checkpoint_reliability_search(
                     rid,
                     "COMMAND_PENDING",
-                    {"candidate_id": cid, "session_id": session, "spec": spec},
+                    {
+                        "candidate_id": cid,
+                        "session_id": session,
+                        "spec": spec,
+                        "spec_sha256": hashlib.sha256(
+                            json.dumps(spec, sort_keys=True).encode()
+                        ).hexdigest(),
+                    },
                 )
                 uncertain = True
-                job = await motor.call("POST", base + "/reliability/scenarios", json=spec)
+                try:
+                    job = await motor.call("POST", base + "/reliability/scenarios", json=spec)
+                except UpstreamError as exc:
+                    if exc.code in {
+                        "AUTH_ERROR",
+                        "HTTP_400",
+                        "HTTP_403",
+                        "HTTP_409",
+                        "HTTP_422",
+                        "HTTP_429",
+                    }:
+                        uncertain = False
+                        store.checkpoint_reliability_search(
+                            rid, "COMMAND_REJECTED", {"candidate_id": cid, "code": exc.code}
+                        )
+                    raise
                 store.checkpoint_reliability_search(
                     rid, "COMMAND_CONFIRMED", {"candidate_id": cid, "job_id": job["job_id"]}
                 )
-                deadline = perf_counter() + request.timeout_seconds
+                config = getattr(remote, "config", {})
+                deadline = perf_counter() + min(
+                    request.timeout_seconds,
+                    float(config.get("research_job_timeout_seconds", request.timeout_seconds)),
+                )
+                poll = max(
+                    0.05,
+                    min(
+                        30,
+                        float(
+                            config.get(
+                                "research_poll_seconds",
+                                3 if motor.source["mode"] == "AWS_CLOUDFRONT" else 0.3,
+                            )
+                        ),
+                    ),
+                )
                 while job["status"] in {"RUNNING", "QUEUED"}:
                     if perf_counter() > deadline:
                         raise TimeoutError(
                             "Study still running; reconcile job_id before any new command"
                         )
-                    await asyncio.sleep(0.3)
-                    job = await motor.call("GET", base + "/scenario-status/" + job["job_id"])
+                    await asyncio.sleep(min(poll, max(0, deadline - perf_counter())))
+                    if config.get("research_poll_jitter", False):
+                        await asyncio.sleep(random.uniform(0, min(0.5, poll / 10)))
+                    if perf_counter() >= deadline:
+                        raise TimeoutError("Native job deadline reached; consult existing job_id")
+                    async with asyncio.timeout(max(0.001, deadline - perf_counter())):
+                        job = await motor.call(
+                            "GET",
+                            base + "/scenario-status/" + job["job_id"],
+                            timeout=min(30, deadline - perf_counter()),
+                        )
+                    store.checkpoint_reliability_search(
+                        rid,
+                        "JOB_PROGRESS",
+                        {
+                            "candidate_id": cid,
+                            "job_id": job["job_id"],
+                            "status": job["status"],
+                            "completed_steps": job.get("completed_steps"),
+                        },
+                    )
+                    poll = min(
+                        max(poll, min(30, float(config.get("research_poll_max_seconds", 10)))),
+                        poll * max(1, min(2, float(config.get("research_poll_backoff", 1.25)))),
+                    )
                 uncertain = False
                 steps = []
                 if job["status"] == "COMPLETED":
@@ -315,6 +414,8 @@ async def run_portfolio(remote, store, request):
                         )
                         if not page["rows"]:
                             raise ValueError("Incomplete native series")
+                        if page["next_after_step"] <= after:
+                            raise ValueError("Non advancing native pagination")
                         steps.extend(page["rows"])
                         after = page["next_after_step"]
                 assessment = assess_portfolio(
@@ -357,6 +458,9 @@ async def run_portfolio(remote, store, request):
         result = {
             "status": "EXPERIMENTAL",
             "request_id": rid,
+            "source": motor.source,
+            "session_id": session,
+            "engine_version": inventory.get("engine_version"),
             "request": request.model_dump(mode="json"),
             "model_fingerprint": fingerprint,
             "preflight": inventory,
@@ -375,10 +479,16 @@ async def run_portfolio(remote, store, request):
         persist_portfolio(store, result)
         store.finish_reliability_search(rid, result)
         return result
-    except Exception:
+    except (Exception, asyncio.CancelledError) as exc:
         store.finish_reliability_search(
             rid,
-            {"status": "RECONCILIATION_REQUIRED", "session_id": session, "candidates": candidates},
+            {
+                "status": "RECONCILIATION_REQUIRED" if uncertain else "BLOCKED",
+                "source": motor.source,
+                "session_id": session,
+                "reason": getattr(exc, "code", type(exc).__name__),
+                "candidates": candidates,
+            },
         )
         raise
     finally:
@@ -390,6 +500,23 @@ async def run_portfolio(remote, store, request):
 def assess_portfolio(job, steps, inventory, request, selected, per_resource, control):
     if job["status"] != "COMPLETED":
         return {"status": "REJECTED", "reasons": [job.get("reason", job["status"])]}
+    if len(steps) != request.hours * 60 // request.step_minutes or [
+        s["step"] for s in steps
+    ] != list(range(1, len(steps) + 1)):
+        return {"status": "INCOMPLETE", "reasons": ["Native interval count or sequence mismatch"]}
+    if (job.get("result") or {}).get("model_fingerprint") != inventory["model_fingerprint"]:
+        return {"status": "INCOMPLETE", "reasons": ["Native model fingerprint mismatch"]}
+    try:
+        for index, step in enumerate(steps):
+            expected = request.start + timedelta(minutes=index * request.step_minutes)
+            if datetime.fromisoformat(
+                step["interval_start_utc"]
+            ) != expected or datetime.fromisoformat(
+                step["interval_end_utc"]
+            ) != expected + timedelta(minutes=request.step_minutes):
+                return {"status": "INCOMPLETE", "reasons": ["Native interval timestamp mismatch"]}
+    except (ValueError, TypeError, KeyError):
+        return {"status": "INCOMPLETE", "reasons": ["Native interval timestamp missing or invalid"]}
     values = dict.fromkeys(OPERATIONAL_UNITS, 0.0)
     violations = []
     initial = {r["element"].casefold(): r for r in inventory["storage"]}
@@ -478,6 +605,42 @@ def persist_portfolio(store, result):
         graph = ds.graph(URIRef(f"urn:derms:research:{run}:{c['candidate_id']}"))
         candidate = URIRef(str(graph.identifier) + ":decision")
         graph.add((candidate, K.status, Literal(c["assessment"]["status"])))
+        run_node = URIRef("urn:derms:research:" + run)
+        graph.add((candidate, K.run, run_node))
+        graph.add((candidate, K.nativeJobId, Literal(c["job_id"])))
+        graph.add((run_node, K.modelFingerprint, Literal(result["model_fingerprint"])))
+        if result.get("session_id"):
+            graph.add((run_node, K.nativeSessionId, Literal(result["session_id"])))
+        origin = result.get("source", {})
+        if origin.get("mode"):
+            graph.add((run_node, K.originMode, Literal(origin["mode"])))
+            graph.add((run_node, K.publicOrigin, URIRef(origin["public_origin"])))
+        for service in origin.get("ecs_images", []):
+            for item in service["images"]:
+                image = URIRef("urn:derms:image:" + item["ecr_digest"])
+                graph.add((run_node, K.engineImage, image))
+                graph.add((image, K.repositoryTag, Literal(item["repository_tag"])))
+        if c["assessment"].get("objective") is not None:
+            graph.add((candidate, K.operationalObjective, Literal(c["assessment"]["objective"])))
+            graph.add((candidate, K.objectiveUnit, Literal("dimensionless")))
+        zone = ((c.get("native") or {}).get("reliability") or {}).get("zone") or {}
+        for field, predicate, unit in [
+            ("saidi_hours_per_customer_year", K.saidiAnnual, "h/customer/year"),
+            ("saifi_interruptions_per_customer_year", K.saifiAnnual, "interruptions/customer/year"),
+        ]:
+            if zone.get(field) is not None:
+                observation = URIRef(str(candidate) + ":" + field)
+                graph.add((candidate, predicate, observation))
+                graph.add((observation, K.value, Literal(zone[field])))
+                graph.add((observation, K.unit, Literal(unit)))
+                graph.add(
+                    (
+                        observation,
+                        K.source,
+                        Literal("OpenDSS.DoReliabilityCalc; ASSUMED_NOT_CALIBRATED"),
+                    )
+                )
+
         for uri in c["knowledge_uris"]:
             graph.add((candidate, K.usedKnowledge, URIRef(uri)))
         for step in c["steps"]:

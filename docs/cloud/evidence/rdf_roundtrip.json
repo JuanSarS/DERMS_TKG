@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "rdf_quads": 95830,
+  "unique_triples_across_graphs": 95710,
+  "nonempty_graphs": 17,
+  "note": "Dataset length counts distinct triples across graphs; N-Quads count preserves named-graph assertions"
+}

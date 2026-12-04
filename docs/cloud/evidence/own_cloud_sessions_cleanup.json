@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "known_own_sessions": [
+    "5c6010d2-13da-4302-86b8-b05904c71c7b",
+    "b9c08696-eeaf-480c-87d1-53c44b9c9864",
+    "d0be9b58-27a1-4d6e-95fb-abf74df756aa",
+    "30e75ae8-013d-42e7-8431-e6a441b8cdaa",
+    "2bd5e360-6201-422b-9c35-ead590aa4a8e",
+    "732754d0-70b8-4ee2-b4e4-60de015a8766"
+  ],
+  "remaining_own_sessions": [],
+  "other_visible_sessions_not_modified": 0,
+  "no_delete_in_this_check": true
+}

@@ -1,0 +1,50 @@
+{
+  "status": "READ_ONLY_PASS",
+  "command_id": "2d90131d-511d-4f4b-8b30-507e96b5fe78",
+  "session_id": null,
+  "job_id": null,
+  "execution": "EJECUTADO_AWS",
+  "source": {
+    "mode": "AWS_CLOUDFRONT",
+    "public_origin": "https://d25wustiq9433y.cloudfront.net",
+    "deployment_sha": "ECS/ECR image tag references with matching running digests; not source attestation",
+    "deployment_checked_at": "2026-12-04T07:47:13.256862+00:00",
+    "ecs_images": [
+      {
+        "service": "opendss-thesis-api",
+        "images": [
+          {
+            "container": "api-manager",
+            "repository_tag": "opendss-thesis-api-manager:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+            "running_digests": [
+              "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+            ],
+            "digest_matches": true
+          }
+        ]
+      },
+      {
+        "service": "opendss-thesis-worker",
+        "images": [
+          {
+            "container": "simulation-worker",
+            "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+            "running_digests": [
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+            ],
+            "digest_matches": true
+          }
+        ]
+      }
+    ],
+    "contract": "research/v1 routes verified through HTTPS; native preflight still required"
+  },
+  "completed_job": false,
+  "wall_seconds": 1.875
+}

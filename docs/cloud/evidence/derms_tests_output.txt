@@ -1,0 +1,64 @@
+C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 63%]
+..........................................                               [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\compat.py:249
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\_pytest\compat.py:249: UserWarning: Code: _mock_name is not defined in namespace XSD
+    return getattr(object, name, default)
+
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_reliability_integration.py::test_reliability_store_does_not_replace_last_good
+tests/test_reliability_search.py::test_search_api_persists_and_rejects_duplicate
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\plugins\serializers\nquads.py:41: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+    for context in self.store.contexts():
+
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_reliability_integration.py::test_reliability_store_does_not_replace_last_good
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\graph.py:2508: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    context = self.default_context
+
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_reliability_integration.py::test_reliability_store_does_not_replace_last_good
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\plugins\parsers\nquads.py:80: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    ds_default = ds.default_context  # the DEFAULT_DATASET_GRAPH_ID
+
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_reliability_integration.py::test_reliability_store_does_not_replace_last_good
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\plugins\parsers\nquads.py:91: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    ds.default_context = new_default_context
+
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_reliability_search.py::test_named_dataset_sparql_preserves_historical_graph
+tests/test_research_portfolio.py::test_rag_run_and_candidate_scope_never_returns_other_run
+tests/test_research_portfolio.py::test_rag_run_and_candidate_scope_never_returns_other_run
+tests/test_research_portfolio.py::test_unknown_asset_has_no_unrelated_sql_claims
+tests/test_research_portfolio.py::test_unknown_asset_has_no_unrelated_sql_claims
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\graph.py:1721: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    query_graph = self.default_context.identifier
+
+tests/test_operational_motor_demo.py::test_two_feasible_candidates_one_rejected_and_tkg_feedback
+tests/test_reliability_search.py::test_named_dataset_sparql_preserves_historical_graph
+tests/test_research_portfolio.py::test_rag_run_and_candidate_scope_never_returns_other_run
+tests/test_research_portfolio.py::test_unknown_asset_has_no_unrelated_sql_claims
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\plugins\sparql\evaluate.py:233: DeprecationWarning: Dataset.contexts is deprecated, use Dataset.graphs instead.
+    for graph in ctx.dataset.contexts():
+
+tests/test_operational_motor_demo.py: 4 warnings
+tests/test_reliability_search.py: 4 warnings
+tests/test_research_portfolio.py: 4 warnings
+  C:\Universidad\Maestria\DERMS_TKG_reliability\.venv\Lib\site-packages\rdflib\plugins\sparql\evaluate.py:235: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    if graph == ctx.dataset.default_context:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 37 warnings in 30.83s

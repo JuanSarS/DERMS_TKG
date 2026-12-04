@@ -1,0 +1,52 @@
+{
+  "status": "AWS_NATIVE_SMOKE_PASS",
+  "command_id": "fb4c6572-9ccc-49c6-a234-81439dd1ce20",
+  "session_id": "b9c08696-eeaf-480c-87d1-53c44b9c9864",
+  "job_id": "4d1d0eaf-a9c1-428d-8d83-26b4c12b671d",
+  "execution": "EJECUTADO_AWS",
+  "source": {
+    "mode": "AWS_CLOUDFRONT",
+    "public_origin": "https://d25wustiq9433y.cloudfront.net",
+    "deployment_sha": "ECS/ECR image tag references with matching running digests; not source attestation",
+    "deployment_checked_at": "2026-12-04T06:55:41.037506+00:00",
+    "ecs_images": [
+      {
+        "service": "opendss-thesis-api",
+        "images": [
+          {
+            "container": "api-manager",
+            "repository_tag": "opendss-thesis-api-manager:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+            "running_digests": [
+              "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+            ],
+            "digest_matches": true
+          }
+        ]
+      },
+      {
+        "service": "opendss-thesis-worker",
+        "images": [
+          {
+            "container": "simulation-worker",
+            "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+            "running_digests": [
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+            ],
+            "digest_matches": true
+          }
+        ]
+      }
+    ],
+    "contract": "research/v1 routes verified through HTTPS; native preflight still required"
+  },
+  "spec_sha256": "e98512ca2e989cbc0fbaf17bf80f2e8fc76e5937c9975266553f088d0fe19e1c",
+  "own_session_closed": true,
+  "completed_job": true,
+  "wall_seconds": 8.5
+}

@@ -15,7 +15,7 @@ export async function studyPage(root) {
   root.innerHTML = `<section class="card"><h1>Estudio DERMS multirrecurso</h1>
     <p>OpenDSS verifica estados fisicos y confiabilidad. B0/B1/B2 compara restricciones sobre la misma red.</p>
     <p>El caso IEEE13 research contiene supuestos experimentales; no reproduce el alimentador del articulo.</p>
-    <form id="studyForm"><label for="case">Circuito</label><select id="case"><option value="research_ieee13">IEEE13 research — supuestos explicitos</option></select>
+    <pre id="engineSource">Comprobando origen configurado...</pre><form id="studyForm"><label for="case">Circuito</label><select id="case"><option value="research_ieee13">IEEE13 research — supuestos explicitos</option></select>
     <button type="button" id="preflight">Validar e inventariar</button>
     <label for="modelZip">Importar modelo DSS/ZIP (permiso administrador del motor)</label><input type="file" id="modelZip" accept=".zip,.dss">
     <button type="button" id="uploadModel">Importar al catalogo</button>
@@ -28,12 +28,12 @@ export async function studyPage(root) {
     <label for="restrictedResource">Recurso no disponible en B2</label><select id="restrictedResource"><option value="Storage.area_b">Storage.area_b</option></select>
     <label for="fromHour">No disponible desde hora local</label><input id="fromHour" type="number" min="0" max="23" value="17">
     <label for="toHour">Hasta hora local</label><input id="toHour" type="number" min="1" max="24" value="20">
-    <button type="submit">Ejecutar B0 / B1 / B2</button></form>
+    <label for="controlsMode">Comparacion</label><select id="controlsMode"><option value="B0">B0 primero</option><option value="all">B0 / B1 / B2</option></select><button type="submit">Ejecutar seleccion</button></form>
     <p id="studyMessage" aria-live="polite">Valide el circuito antes de ejecutar. Las restricciones se guardan y consultan en RDF.</p>
     <pre id="caseSummary"></pre><div id="network" style="height:340px"></div>
     <details><summary>Configuracion JSON avanzada</summary><textarea id="advancedStudy" rows="5" placeholder="Opcional: campos de PortfolioRequest"></textarea></details>
     <label for="studyId">Consultar estudio guardado</label><input id="studyId"><button id="readStudy">Consultar</button>
-    <button type="button" id="inspectKnowledge">Consultar TKG: recurso y ventana</button><pre id="knowledgeOutput"></pre>
+    <details><summary>Consultar job nativo existente, sin reenviar comandos</summary><label for="nativeSession">Session ID motor</label><input id="nativeSession"><label for="nativeJob">Job ID motor</label><input id="nativeJob"><button type="button" id="inspectNative">Consultar job existente</button><pre id="nativeOutput"></pre></details><button type="button" id="inspectKnowledge">Consultar TKG: recurso y ventana</button><pre id="knowledgeOutput"></pre>
     <label for="explainCandidate">Candidato para explicar</label><select id="explainCandidate"></select>
     <label for="explainQuestion">Pregunta a Ollama (solo hechos citados)</label><input id="explainQuestion" value="Cita J, SAIDI y SAIFI con unidades y sin afirmar optimo global.">
     <button type="button" id="explainStudy">Explicar evidencia con Ollama</button><pre id="explainOutput"></pre>
@@ -53,6 +53,10 @@ export async function studyPage(root) {
     }
   };
   try {
+    const connection = await request("/research/v1/connection");
+    byId("engineSource").textContent = JSON.stringify(connection, null, 2);
+    if (connection.state === "BLOCKED_REMOTE_DESTINATION")
+      throw new Error("Destino bloqueado: configure el opt-in exclusivamente en backend");
     const models = await request("/research/v1/cases");
     fill(
       byId("case"),
@@ -170,6 +174,17 @@ export async function studyPage(root) {
       message.textContent = error.message;
     }
   };
+  byId("inspectNative").onclick = async () => {
+    try {
+      const data = await request(
+        `/research/v1/native-jobs/${encodeURIComponent(byId("nativeSession").value)}/${encodeURIComponent(byId("nativeJob").value)}`,
+      );
+      byId("nativeOutput").textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+      byId("nativeOutput").textContent =
+        `${error.message}. No se crea otra sesion ni se reenvia el comando.`;
+    }
+  };
   byId("inspectKnowledge").onclick = async () => {
     try {
       const id = byId("studyId").value;
@@ -201,7 +216,7 @@ export async function studyPage(root) {
         const states = (selected?.steps ?? [])
           .flatMap((s) => s.assets)
           .filter((a) => a.asset_id.toLowerCase() === element.toLowerCase());
-        if (element.toLowerCase() === result.critical_asset.toLowerCase())
+        if (element.toLowerCase() === (result.critical_asset ?? "").toLowerCase())
           edge.style({ "line-color": "#f6ae2d", width: 4 });
         if (states.some((a) => a.utilization > 1))
           edge.style({ "line-color": "#e75c66", width: 5 });
@@ -212,6 +227,14 @@ export async function studyPage(root) {
     summary.textContent = JSON.stringify(
       {
         status: result.status,
+        source: result.source ?? "HISTORICAL_NO_ORIGIN",
+        run_id: result.request_id,
+        session_id: result.session_id,
+        model_fingerprint: result.model_fingerprint,
+        engine_version: result.engine_version,
+        start: result.request?.start,
+        step_minutes: result.request?.step_minutes,
+        rates: "ASSUMED / NOT_CALIBRATED; SAIDI and SAIFI annual",
         controls: result.controls,
         validity: result.validity,
         wall_seconds: result.wall_seconds,
@@ -241,7 +264,7 @@ export async function studyPage(root) {
         zone?.saifi_interruptions_per_customer_year ?? "",
       ]);
       const text = document.createElement("p");
-      text.textContent = `${candidate.candidate_id}: ${candidate.assessment.status}; J=${candidate.assessment.objective ?? "NO_DATA"}; SAIDI=${zone?.saidi_hours_per_customer_year ?? "NOT_EVALUATED"} h/(cliente ano); SAIFI=${zone?.saifi_interruptions_per_customer_year ?? "NOT_EVALUATED"} interrupciones/(cliente ano)`;
+      text.textContent = `${candidate.candidate_id}: ${candidate.assessment.status}; job_id=${candidate.job_id}; J=${candidate.assessment.objective ?? "NO_DATA"}; SAIDI=${zone?.saidi_hours_per_customer_year ?? "NOT_EVALUATED"} h/(cliente ano); SAIFI=${zone?.saifi_interruptions_per_customer_year ?? "NOT_EVALUATED"} interrupciones/(cliente ano)`;
       output.append(text);
       if (result.controls?.[candidate.control]?.best_candidate_id !== candidate.candidate_id)
         continue;
@@ -251,18 +274,18 @@ export async function studyPage(root) {
         min_v: step.min_voltage_pu,
         max_v: step.max_voltage_pu,
         target_u: step.assets.find(
-          (a) => a.asset_id.toLowerCase() === result.critical_asset.toLowerCase(),
+          (a) => a.asset_id.toLowerCase() === (result.critical_asset ?? "").toLowerCase(),
         )?.utilization,
         target_a: Math.max(
           ...(step.assets.find(
-            (a) => a.asset_id.toLowerCase() === result.critical_asset.toLowerCase(),
+            (a) => a.asset_id.toLowerCase() === (result.critical_asset ?? "").toLowerCase(),
           )?.currents_a ?? [0]),
         ),
         target_kw: step.assets.find(
-          (a) => a.asset_id.toLowerCase() === result.critical_asset.toLowerCase(),
+          (a) => a.asset_id.toLowerCase() === (result.critical_asset ?? "").toLowerCase(),
         )?.power_kw,
         target_ol_h: step.assets.find(
-          (a) => a.asset_id.toLowerCase() === result.critical_asset.toLowerCase(),
+          (a) => a.asset_id.toLowerCase() === (result.critical_asset ?? "").toLowerCase(),
         )?.overload_hours,
         ...Object.fromEntries(
           (step.storage ?? []).flatMap((s) => [
@@ -349,6 +372,7 @@ export async function studyPage(root) {
     }
     const button = event.target.querySelector('button[type="submit"]');
     button.disabled = true;
+    let launched = false;
     try {
       const start = byId("studyStart").value;
       if (!/(Z|[+-]\d{2}:\d{2})$/.test(start)) throw new Error("El inicio requiere zona horaria.");
@@ -366,7 +390,8 @@ export async function studyPage(root) {
         load_multiplier: Number(byId("loadFactor").value),
         voltage_max_pu: Number(byId("vmax").value),
         critical_asset: byId("criticalAsset").value,
-        controls: ["B0", "B1", "B2"],
+        timeout_seconds: 900,
+        controls: byId("controlsMode").value === "B0" ? ["B0"] : ["B0", "B1", "B2"],
         static_unavailable: inventory.storage
           .filter((s) => s.element.toLowerCase() === "storage.central")
           .map((s) => s.element),
@@ -381,13 +406,30 @@ export async function studyPage(root) {
         ...(byId("advancedStudy").value.trim() ? JSON.parse(byId("advancedStudy").value) : {}),
       };
       message.textContent = `Estudio ${requestId} en ejecucion; no repita comandos ante perdida de comunicacion.`;
-      const result = await request("/research/v1/portfolios", "POST", payload);
-      render(result);
+      launched = true;
+      output.replaceChildren();
+      byId("explainCandidate").replaceChildren();
+      byId("explainOutput").textContent = "";
+      byId("knowledgeOutput").textContent = "";
+      await request("/research/v1/portfolio-jobs", "POST", payload);
+      const deadline = Date.now() + 920000;
+      while (true) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+        const progress = await request(`/research/v1/portfolio-jobs/${requestId}`);
+        const last = progress.events?.at(-1);
+        message.textContent = `${requestId}: ${progress.status}; ${last?.stage ?? "QUEUED"}; ${JSON.stringify(last?.data ?? {})}`;
+        if (progress.result_available) break;
+        if (Date.now() > deadline)
+          throw new Error("Tiempo de seguimiento agotado; consulte el mismo ID");
+      }
+      const record = await request(`/research/v1/portfolios/${requestId}`);
+      render(record.result);
+      launched = record.result.status === "RECONCILIATION_REQUIRED";
       message.textContent = "Comparacion terminada. Los estados fisicos son observados en OpenDSS.";
     } catch (error) {
       message.textContent = `${error.message}. Consulte el ID antes de repetir.`;
     } finally {
-      button.disabled = false;
+      button.disabled = launched;
     }
   };
   byId("readStudy").onclick = async () => {
@@ -395,8 +437,16 @@ export async function studyPage(root) {
       const record = await request(
         `/research/v1/portfolios/${encodeURIComponent(byId("studyId").value)}`,
       );
-      if (record.result) render(record.result);
-      else message.textContent = record.status;
+      const sessionEvent = record.events?.findLast((entry) => entry.data?.session_id);
+      const jobEvent = record.events?.findLast((entry) => entry.data?.job_id);
+      byId("nativeSession").value = sessionEvent?.data.session_id ?? "";
+      byId("nativeJob").value = jobEvent?.data.job_id ?? "";
+      if (record.result) {
+        render(record.result);
+        root.querySelector('button[type="submit"]').disabled =
+          record.status === "RECONCILIATION_REQUIRED";
+      } else
+        message.textContent = `${record.status}; consulte el ID existente, no duplique comandos`;
     } catch (error) {
       message.textContent = error.message;
     }

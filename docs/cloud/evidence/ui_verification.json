@@ -1,0 +1,29 @@
+{
+  "status": "PASS_MANUAL_UI_AWS",
+  "url": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:8088",
+  "motor": "https://d25wustiq9433y.cloudfront.net",
+  "local_worker_used": false,
+  "observations": [
+    "AWS_CLOUDFRONT and matching ECS/ECR digests visible",
+    "preflight READY,15 customers,3Storage",
+    "B0 created via form and retrieved by ID after reload",
+    "all-control cloud run queried and graphed",
+    "Ollama button returned cited SAIDI of UI run"
+  ],
+  "ui_run_id": "457b755f-ecca-411b-812f-3e3bd2cf5b96",
+  "wall_seconds": 36.26223060001212,
+  "real_explanation": {
+    "status": "CITED_CLAIMS_ONLY",
+    "generation": "REAL_MODEL_RESPONSE",
+    "model": "llama3.2",
+    "endpoint": "/api/chat",
+    "eval_count": 42,
+    "wall_seconds": 1.0366263000032632,
+    "citation": "urn:derms:claim:457b755f-ecca-411b-812f-3e3bd2cf5b96:B0-all:SAIDI",
+    "value": 0.4809091477272729,
+    "unit": "h/customer/year"
+  },
+  "browser_button_download": "NOT_RUN; API/file exports PASS",
+  "proof_type": "Observed CUA accessibility state, plus persisted request/job and HTTP evidence; no synthetic screenshot"
+}
