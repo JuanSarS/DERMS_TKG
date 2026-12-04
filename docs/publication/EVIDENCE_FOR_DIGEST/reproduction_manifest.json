@@ -1,8 +1,8 @@
 {
-  "created_at_utc": "2026-12-04T00:21:01.341997+00:00",
+  "created_at_utc": "2026-12-04T00:23:06.425653+00:00",
   "code_commits": {
-    "motor": "4c0650135d22207a8945f64045782a015839666c",
-    "derms": "9cca91e5bd5a8843d8d24cf57ce17866b547e72b"
+    "motor": "8c9dfc6ae87544f8e9891930aca5a9d1623e3e7f",
+    "derms": "50bea7899de64f573ec54997a39f738513711706"
   },
   "source_file_sha256": {
     "packages\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -129,7 +129,7 @@
     "DERMS/frontend\\src\\pages\\graph.js": "3bf309c07df90ceb2e557e4abf039549a4fead77ef70e00aa7878792cdf5d609",
     "DERMS/frontend\\src\\pages\\reliability.js": "97371e05e14111d6e5fe246cedc58705dcf6bda0d7bcde090ec00515a3a26b7d",
     "DERMS/frontend\\src\\pages\\study.js": "51318355270ad93fa8166b56748ea60cc672c9c17e56504b2ee916850be6d9bc",
-    "DERMS/scripts\\build_iasam_package.py": "f3c86ebfb39766d5e2463399d84ddb4f87e854ec04bfaaa91761d09bd4aebae7",
+    "DERMS/scripts\\build_iasam_package.py": "3950ddb7aad4e2c10fe556dd42438821bb56318eb2435a1747158d4e46b1d234",
     "DERMS/scripts\\remote_probe.py": "684cb0209b5ac1b1b33af783f14b0a2c8ddd2b78258bc48fbe4958aae1e5fa82",
     "DERMS/scripts\\remote_smoke.py": "36e94163ef311908d0c3acece773fe655ca3cbdb39dd8873c11cee84e9a10868",
     "DERMS/scripts\\run_iasam_http_demo.py": "e25b26a19e576eab1bebc8b93213f4e4d4117d95f35d0f04a3eca3ea6885d069",
@@ -413,10 +413,10 @@
     "DERMS_FINAL_ACCEPTANCE.md": "f91abeb30cc732dc8cd8f91ace8ea187f99544d61a23b7d03022976a86a9291d",
     "DERMS_OPEN_ISSUES.md": "622900746614f81485d3d6058be3a39521de8e4c903c150416194c58554c5db4",
     "derms_pytest.xml": "916cdb885e69fa0996bfd048752522bd2897b8d39ea8e7098a8b0073e251c5d5",
-    "evidence_figures.pdf": "fd052655f99bb912166c7f74634b7ae4c7cf8e4223ba1fb07fbc26764aac2655",
+    "evidence_figures.pdf": "9db496f5b5be235869bf7a454cbdd9a76fd9d4a32f1052bc90b37e278e12e715",
     "experimental_protocol.md": "87900e0d50075b22e8d7439cd2f114fe036e4e12f3f635e4ceb0e17299598a63",
     "figure_architecture.svg": "be8cdd93365b92d215cf8ff0a07087b32f539b26689ecb4b19201ae2df86c02a",
-    "figure_scenario_comparison.svg": "d108cc225b0ae57c28c4b64066a1b52134e8874ad2eaa2aca6bfce2ea4fa71fc",
+    "figure_scenario_comparison.svg": "0f2ccb152f7ebdaabd10443def4d924d236c196793cd011d1b18cfa9a7490023",
     "figure_storage_soc.svg": "47a9c4ebac6ca19842ba3c589252a31c1afa9ce4b86a8842bb6ebdc588968243",
     "figure_temporal_stress.svg": "519478c6cb1074059d4c9fff451da67360d2773da1434de952600b817111914d",
     "http_summary.json": "3a703b50a93921a538e8789d44e38d032eaa78b0a73d14a0a40b4d9ca07e5c50",
