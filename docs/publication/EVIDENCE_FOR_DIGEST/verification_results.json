@@ -1,0 +1,37 @@
+{
+  "motor": {
+    "command": ".venv/Scripts/python.exe -m pytest tests -q -p no:faulthandler --junitxml=...",
+    "junit": "motor_pytest.xml",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "111",
+    "time": "12.541",
+    "timestamp": "2026-12-03T19:18:29.254595-05:00",
+    "hostname": "Pc_de_JuanDi"
+  },
+  "derms": {
+    "command": ".venv/Scripts/python.exe -m pytest tests -q -p no:faulthandler --junitxml=...",
+    "junit": "derms_pytest.xml",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "62",
+    "time": "15.025",
+    "timestamp": "2026-12-03T19:18:42.594667-05:00",
+    "hostname": "Pc_de_JuanDi"
+  },
+  "recorded_at_utc": "2026-12-04T00:19:20.325536+00:00",
+  "javascript": "2 passed",
+  "biome": "26 files passed",
+  "vite": "PASS; 29 modules; 708.85 kB chunk warning",
+  "ruff_derms": "PASS",
+  "ruff_motor_research": "PASS",
+  "ruff_motor_global": "FAIL; 122 existing diagnostics",
+  "browser": "PASS preflight, B0/B1/B2 execution, native topology and three Storage kW/kWh/% curves",
+  "pdf": "4 pages rendered and visually inspected",
+  "ollama_real": "NOT_RUN",
+  "aws": "NOT_RUN"
+}

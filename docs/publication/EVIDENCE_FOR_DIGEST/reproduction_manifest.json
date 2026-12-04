@@ -1,0 +1,433 @@
+{
+  "created_at_utc": "2026-12-04T00:21:01.341997+00:00",
+  "code_commits": {
+    "motor": "4c0650135d22207a8945f64045782a015839666c",
+    "derms": "9cca91e5bd5a8843d8d24cf57ce17866b547e72b"
+  },
+  "source_file_sha256": {
+    "packages\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packages\\common\\custom_model_paths.py": "335063128d57dfa8e2fd6536756028b31e69506dd667f17fe50e2f66120c850c",
+    "packages\\common\\secrets.py": "28d18a2e4517efaeb821391676b712b5c3a47f803e016591fe114509352ff6dc",
+    "packages\\common\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packages\\contracts\\auth.py": "12ed05fb0ac8cf66662dff5227364a4e335b6275d3f23a5a6b8d9b8a06270d12",
+    "packages\\contracts\\errors.py": "1ae3ca4fc21506b7141817c0f3a117ac65a3a8b10761f1cc0fbdd7ef3151cdef",
+    "packages\\contracts\\execution.py": "49315259f74697a336d0837e8e113cfb5dac0949d60c81f546f117e95a4de691",
+    "packages\\contracts\\interactive.py": "1c50db417519293891a8a11bdd8b1033912d3bc6508c8a3370bd415677bf1747",
+    "packages\\contracts\\jobs.py": "4762afb9ed33582fb5171f608d766f186d2a77e31d40200c6e1a1d588dfcd404",
+    "packages\\contracts\\models.py": "cc4286580da3be6e0c87c67faff609387ef2064c100ce2b63daae15d5b2b2007",
+    "packages\\contracts\\model_catalog.py": "00eb50f6bb0c08fb0c5814cf11cacc09cb6601de4848421a7cd00fe3915a5454",
+    "packages\\contracts\\ports.py": "33780f3c1004703863c16f39c3a6a5aeb90f5ebd7de0f763dcc1a91ec04687bc",
+    "packages\\contracts\\progress.py": "2142ecd2ba9010cf82bd27844fbed5f9d93ce81836dcaa04e098a6d82ec78b67",
+    "packages\\contracts\\reliability.py": "5586106d937db2533aea069be0e6df792086d0bf6f89ca9bfab01556b9913cb1",
+    "packages\\contracts\\research.py": "9818d751a45a2b255da6c4582cc2a57d63b73474eaeddca13435f545f575f167",
+    "packages\\contracts\\results.py": "f2cdac3a6923fbc16a3b40f50d32156592836a7f45ed58811b5c31f57b77490c",
+    "packages\\contracts\\version.py": "59b6bb6b71aa8b949c853d647de5d25f41087dd0f70b768736aa9f887eb7c24f",
+    "packages\\contracts\\worker_api.py": "3be2c3a4b821e88b0a2e9b1dc34e771ed87103d223f9fc86e092efad77ee7338",
+    "packages\\contracts\\__init__.py": "07e7fe688bab6b5ce0bd7485cba4430eaaa723a6f96f152a91651614f306b786",
+    "packages\\simulation_core\\custom_dss.py": "eb7a6151862c5fcb0197b0a3615121ca2ae23e115c047514739a0d1bc81d8332",
+    "packages\\simulation_core\\engine.py": "536462468d53d97cda19b5278c3538a729b2333fc21ef5d09d8bfcb2c2a57b90",
+    "packages\\simulation_core\\model_catalog.py": "4ce3ba4f945d31720dfd9fdc9897841c306376d00521a4942bbc35a59712d1d6",
+    "packages\\simulation_core\\qsts_profiles.py": "8073007742812fcc74ef681d2d16fa2d37df2ba428df5da8cc54629895e25178",
+    "packages\\simulation_core\\reliability.py": "894338fa320a9cb0eda87fa22336cb7b818ebf62d88953fcfb64507bd1ca182f",
+    "packages\\simulation_core\\research.py": "466a26c2dea66a3284ff6e8bb6cf1b4a05370cc215f044773756f83475e1073a",
+    "packages\\simulation_core\\research_stress.py": "265033db1cd50e12d23633eb0b2f81d220ab06acc69dac35a82864b26931b434",
+    "packages\\simulation_core\\thermal_history.py": "e461d74ebb09344b9033da069009a695d82efcc70f19a5dc7ddac0bcad60e1a9",
+    "packages\\simulation_core\\topology_catalog.py": "88bff99c931cd000862a5a0f23aedde5143bb08134964ed4a6a4d32e84ce1897",
+    "packages\\simulation_core\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data\\research\\ieee13\\annual_profile.csv": "e5ba000e23d1c405d9a8c420913dd4302cfd3fe84b974ffdd595257a06a4e4c9",
+    "data\\research\\ieee13\\manifest.json": "20ea94e1e9cc0cc7d22cb7ae996e3ef3ff742b45b0c2c86ad4582ea6bce43117",
+    "data\\research\\ieee13\\Master.dss": "fa32d6ed005f6d4eec92d32928dd5cdcf58258dc4ad806a98b533f2affd8c41c",
+    "DERMS/backend\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/backend\\app\\api_ws.py": "22234fc2fa26664c51b1eb4d3ad3de6f231f5e38ad23a388b8ee2e5cf35de3b5",
+    "DERMS/backend\\app\\logging_config.py": "d8c3f3e782ab144b2753c4d38972da133415151724fb50065f8c86d34f3ec9f4",
+    "DERMS/backend\\app\\main.py": "ab5180ebc720367d83ef2035adbbc0c2334e504c2660cae51170505c0aae7375",
+    "DERMS/backend\\app\\research_smoke.py": "78a5f3b0a6ab893dfd3d3b08eaa13e67e3164f4a6fd2715dad51fa9642df8c40",
+    "DERMS/backend\\app\\settings.py": "38e6208d96d6dfc17cf30bc9e9dd27efab1f2080c83e64fc83bbeb2c3d9e2dbf",
+    "DERMS/backend\\app\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/backend\\app\\api\\coupled.py": "9d1e2ab527dbb9cf19d54187b16600768dac0a12d823efe7d5ffe693a96a562b",
+    "DERMS/backend\\app\\api\\dependencies.py": "b24ff977fdc4c07bee903338272f5269e035f92a2cab74a9ef872a397375b6f0",
+    "DERMS/backend\\app\\api\\experiments.py": "6d2f9f2688ef85c65a220e652235fef95f8100f809908d62a4999ff35a28a5f2",
+    "DERMS/backend\\app\\api\\graph.py": "0fcd3390a564d6043ae975359d640c1b0ec1c678b787d95e526e260004462098",
+    "DERMS/backend\\app\\api\\llm.py": "8379eb49323d1747ecacf7dfe5557bd10881baec79d384f079591030f9667410",
+    "DERMS/backend\\app\\api\\objectives.py": "5de24c28475633be640bd5a2b22fda89a3a37b028d71c3971565ede6ddb72839",
+    "DERMS/backend\\app\\api\\reliability.py": "2b77df678e92185cc679ccfc727d4f5c873981f731af4d74e356e3ec53c8dba0",
+    "DERMS/backend\\app\\api\\research.py": "0cf245a3b501a74634f738efe018f1d7f2be957b0be9d0be49edcc2f627a783b",
+    "DERMS/backend\\app\\api\\sessions.py": "224bc2a2df03d10015e2b458039ad83010e1eb27de0f47fb517bd600b862bf6c",
+    "DERMS/backend\\app\\api\\simulations.py": "1da445c03f11600a3b4b99bfa89dcabc59564512a21f8208977621b6487dbb93",
+    "DERMS/backend\\app\\api\\snapshots.py": "e6b8d1ea375755d5302d5fdd25b017755965c698469dc79a62100d70003cc833",
+    "DERMS/backend\\app\\api\\status.py": "07960fbedc5e9cb02d8346cac29b2e930e2af06914bc4fad76bde1c2fec9f35a",
+    "DERMS/backend\\app\\api\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/backend\\app\\contracts\\graph.py": "672b5a4e7a4ad849d3bb7b14eb316a8eea4641755e00a927b2357f4937622eb3",
+    "DERMS/backend\\app\\contracts\\llm.py": "c3f0562b741ec9b148d4501ddd59af508233df407d7ae4dd00be885fc7286b80",
+    "DERMS/backend\\app\\contracts\\objective.py": "9a61a382e544b33a7aeaddf78c32a6ca1fc4e0a8bad5319eecacc39785d4f6f7",
+    "DERMS/backend\\app\\contracts\\research.py": "bdc070f1d5a9dc814569b475db55807f417161dc265f1b2cf63bca8485f9794b",
+    "DERMS/backend\\app\\contracts\\scenario.py": "a354f497d47537d3035f7b453829f7ceff1e3a42b95efdd3ea16636313165a96",
+    "DERMS/backend\\app\\contracts\\snapshot.py": "e87dc3f967a87cb11355af11182434428a7a8009a4e00c9b516d0c23579d3bc6",
+    "DERMS/backend\\app\\contracts\\upstream.py": "0220fbc01649a2fa35183bfad83c084146b067a1dd89d189d176aa5a6bd2d258",
+    "DERMS/backend\\app\\contracts\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/backend\\app\\integrations\\ollama_http.py": "6f2f45a1a4d1b7161b5bc1a5f21a1dfad5b480e0ba6127e9139e9bd58fcaf4b0",
+    "DERMS/backend\\app\\integrations\\opendss_auth.py": "b0ec352076728b7b39fc43fe98e235435c72f7af485365a941058bdffee28622",
+    "DERMS/backend\\app\\integrations\\opendss_http.py": "0a239feab4195dff1c69b7bc5c2c226ef6b7a31683c1d69c1f03910574d6d268",
+    "DERMS/backend\\app\\integrations\\opendss_ws.py": "8359f19b89e5c08024b69e5073eee3a876f8d59724de9c9781b0de7faea9ae88",
+    "DERMS/backend\\app\\integrations\\reliability_motor.py": "0e44d73af9b166c62dfe98d742d4efb38cdda0022a1c0b428eec4ea026cd6aec",
+    "DERMS/backend\\app\\integrations\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/backend\\app\\persistence\\file_store.py": "47562d9a96c43c6652a1f1b95cd9d0a5a3dfdfd1b27cc11efbbccd58c501ae27",
+    "DERMS/backend\\app\\persistence\\sqlite_store.py": "699e53e7ea4acc1c96f19da06e1b031f64dc93da1a8c622fc1f7cbd2de625dd4",
+    "DERMS/backend\\app\\persistence\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/backend\\app\\services\\ausgrid.py": "2652aa0d36ff6de4e29c3f35c42122437b3833030468b433c9ff0ba3c33d7cb6",
+    "DERMS/backend\\app\\services\\baselines.py": "fb1eb1296fccb8fd582b4ab3e515b38674671da9b65c9357ffa186987a894abd",
+    "DERMS/backend\\app\\services\\builtin_proxy.py": "7b110aa1a5f8245853e31dead47db38fe8c568e2daa25e7dd6b9ac2bea964aa9",
+    "DERMS/backend\\app\\services\\cim_import.py": "0d64939f4e5374a0c3bfe6d25e8a87cb3010ad3a452a63ae2b817c44fffe13af",
+    "DERMS/backend\\app\\services\\comparisons.py": "caf3c661beacb470647023b53259f7a0e74dfc9491861ed232a3d9d30dab5bf8",
+    "DERMS/backend\\app\\services\\constraints.py": "98fdc8e09c70624da7452bdef9629647b5a9ae826905eda39774e1d22a805fbf",
+    "DERMS/backend\\app\\services\\coupled_runner.py": "c712427535e67ff3b13ecd30285d747cfbf3096460c41839a04a1e5448307b7b",
+    "DERMS/backend\\app\\services\\coupled_tkg.py": "495746e6775ab4c23874020e1e2ab25e3a52c89dab958aeb05a49710901f3e9d",
+    "DERMS/backend\\app\\services\\custom_dss.py": "79b2f763d56427584bd2ac86c3fbb44811709124a65d64f7e92e2da33bb40526",
+    "DERMS/backend\\app\\services\\dispatcher.py": "d8e3a44a776de6878f75bd1d7dfcbcc0684e68eb02b7d983852468ec9b109923",
+    "DERMS/backend\\app\\services\\electrical_check.py": "6f46a10c2c2ab556c5dcc15a38b73fdfb585e50e5a8dad8acc1619ed72111805",
+    "DERMS/backend\\app\\services\\evidence_context.py": "4ded8f898356277c66b5f9d91c9571160c19239b68ee13408a1a3633b79bc017",
+    "DERMS/backend\\app\\services\\experiments.py": "d41d121b3e6809c3ae4bfcb51e2141aeb78440fb041711309b9d5b525042f839",
+    "DERMS/backend\\app\\services\\explanation.py": "8c0c93f3b90e32e892ce7bf251bee7804674784fc8526844c5e2ef87e9fc532f",
+    "DERMS/backend\\app\\services\\health_monitor.py": "13bc2dcae6fd366e781ef276704c4efa485cde44d7fc30cb50998c54b769724a",
+    "DERMS/backend\\app\\services\\llm_service.py": "cf72f232cb632ead8ab501a0866c22d124be57610eb4472e98c041e434bf3ab2",
+    "DERMS/backend\\app\\services\\objective_registry.py": "b53be1bf1a9a71a2a3a8c2bdf53d2ea27515a2e719aa64d837e2923d87288452",
+    "DERMS/backend\\app\\services\\operational_tkg.py": "6a5fe7b9f4440229b4bd24d3d442d5d06b8b6d59c614856afeea006673e84a73",
+    "DERMS/backend\\app\\services\\orchestrator.py": "c92ee7370bd5f13d0e557d1096a04265ea899177d4355dc1aac059e4228834dc",
+    "DERMS/backend\\app\\services\\profile_mapper.py": "a60b08e05b3014c26ef099e9d8d904febe8a9fb5783c24a2998f64ed42393925",
+    "DERMS/backend\\app\\services\\qsts_bridge.py": "c905d138ea6c5b3d711dbbb5ed1e489fb9ea6f6c703a9bc9e9994438b4d13a27",
+    "DERMS/backend\\app\\services\\rdf_store.py": "b916e51e3a0f651901fba60824c242cd41ae77111288b234c3ae751515a76149",
+    "DERMS/backend\\app\\services\\reliability_dataset.py": "51e3a5445bf74575804821b8e8d6718ca70f53776c6815079655b682a231c856",
+    "DERMS/backend\\app\\services\\reliability_evidence.py": "ff6319e6064b3c9fd7a42edbd172232cd2340897106462f8e3e67b8513a12ca0",
+    "DERMS/backend\\app\\services\\reliability_objective.py": "9ddbd512274d0537575f01adf0d3bbb889864a780e7fbd90f43ca8626cfd44a0",
+    "DERMS/backend\\app\\services\\reliability_runner.py": "07f400c1db3cad240e05680f2ce2b42f58d0517bf961ee2d09685383cfd84779",
+    "DERMS/backend\\app\\services\\reliability_search.py": "ae274dcdbb1c4c4fb18a85e6723a568ec6426ec3037ed89ccf501ba91b9c6ced",
+    "DERMS/backend\\app\\services\\research_portfolio.py": "cebce30e67277b1f17d264b7dc6ff011e5a6d233df598340f75de3f789c3cd71",
+    "DERMS/backend\\app\\services\\research_rag.py": "09c6955c8fd7e42f11596c96ca43be49bd9bce9c0dc14a26291b63daa2e023e1",
+    "DERMS/backend\\app\\services\\run_manager.py": "3e71c23ce12b88bad5fdd5b647d3a2698c424a23632f5f5c17044183ca26e968",
+    "DERMS/backend\\app\\services\\snapshot_runner.py": "71052196684b0355b4eedea28733980f943e4b04d1c2298d1873a484c1515bd5",
+    "DERMS/backend\\app\\services\\sparql_queries.py": "f173a28039ccebbd5e9480693d985ca8525e09dd4703749218b093726c421981",
+    "DERMS/backend\\app\\services\\tkg_builder.py": "f0fbc4e5439bd4fb6682f158fd23af61602f07bc9f5f2471de031206c952145a",
+    "DERMS/backend\\app\\services\\ws_recovery.py": "52577fc05abc49344897c182f6fd77d8410f7d854c3f04c4707803eeb1f55b1b",
+    "DERMS/backend\\app\\services\\__init__.py": "4a69157f31680c8eba0fe0ce8782ad103eac6931ae6c66cb8c1508c5e5a37755",
+    "DERMS/frontend\\src\\api.js": "a0aab85d35fb6a6efa500daa455f63565c754651637051de0744b0cb968ea64d",
+    "DERMS/frontend\\src\\live.js": "3ef42fb6614fad005475219ded169fd60573fb11c5c5e0ce8e623bc4d77bcb72",
+    "DERMS/frontend\\src\\main.js": "f90ce9cdcaf3351c46f4d6a33505c6c0a3cc9e362d2f5c31f92915ef5b2e13ba",
+    "DERMS/frontend\\src\\state.js": "ff89ab0b2c049880efc13a4b5eb745619107a1105d6cf21127633a9a0822b6c5",
+    "DERMS/frontend\\src\\components\\charts.js": "ad541cbf2ad6221fb407a0a68ed7897d4d532b75b4d9149085626a184a21c5af",
+    "DERMS/frontend\\src\\components\\coupled_control.js": "9ca9d0591537993fdac4781c7c4be9e0454c910c325e2488eb1b6592fdca8969",
+    "DERMS/frontend\\src\\components\\dispatch_table.js": "c7265d64c11ec784371d13bbe1cd479b27b06043f798f6adbbeacadfe39d1eb8",
+    "DERMS/frontend\\src\\components\\evidence.js": "ee8f7da5fa2b8d5be9217721492d9c307538a0b0b6549402f2117644a94b262e",
+    "DERMS/frontend\\src\\components\\feeder.js": "d88d897f667b8b9d52a62460eb624e7adaab82a144293fec8563546ff51ac0fb",
+    "DERMS/frontend\\src\\components\\graph_view.js": "55f6c216a4d3f12613e1099a472160534071bb7e077f683317726434254d2fd4",
+    "DERMS/frontend\\src\\components\\llm_panel.js": "99fa356a5237143c2dc96e636816643c449f59a0b00bde9714432d3259f3a973",
+    "DERMS/frontend\\src\\components\\scenario_form.js": "bddd7ebf354c14e5c65b569a7e7fbaf17930b68b33e11f4d623cab31e23b79ad",
+    "DERMS/frontend\\src\\components\\snapshot_control.js": "236b3fdfdc3dfb9fb04cab569f6622d49e9e0a7f6248c331ae1d1addfabc7768",
+    "DERMS/frontend\\src\\components\\status_bar.js": "04de85a7bd5f5b2f35573bf77d0518e6a9b03b63707719f4d899916c98eca0c7",
+    "DERMS/frontend\\src\\components\\timeline.js": "e49ef85334c91bb32b9c5cab8c23a557903cd3daaf9e9a46a01dbc05be495916",
+    "DERMS/frontend\\src\\pages\\derms.js": "9215edc08e4efbb689614f1fed2a53d404f52d020547b15157e950f9b6789cef",
+    "DERMS/frontend\\src\\pages\\experiments.js": "f53c429580003731b68c436207cf62f10e2e72a1b7798eb83ee948c09a0e6326",
+    "DERMS/frontend\\src\\pages\\graph.js": "3bf309c07df90ceb2e557e4abf039549a4fead77ef70e00aa7878792cdf5d609",
+    "DERMS/frontend\\src\\pages\\reliability.js": "97371e05e14111d6e5fe246cedc58705dcf6bda0d7bcde090ec00515a3a26b7d",
+    "DERMS/frontend\\src\\pages\\study.js": "51318355270ad93fa8166b56748ea60cc672c9c17e56504b2ee916850be6d9bc",
+    "DERMS/scripts\\build_iasam_package.py": "f3c86ebfb39766d5e2463399d84ddb4f87e854ec04bfaaa91761d09bd4aebae7",
+    "DERMS/scripts\\remote_probe.py": "684cb0209b5ac1b1b33af783f14b0a2c8ddd2b78258bc48fbe4958aae1e5fa82",
+    "DERMS/scripts\\remote_smoke.py": "36e94163ef311908d0c3acece773fe655ca3cbdb39dd8873c11cee84e9a10868",
+    "DERMS/scripts\\run_iasam_http_demo.py": "e25b26a19e576eab1bebc8b93213f4e4d4117d95f35d0f04a3eca3ea6885d069",
+    "DERMS/scripts\\__init__.py": "9010fcdf15683f00d2eb78f4e0c7af6208a4eed051830d85c850377569b3c9d9"
+  },
+  "canonical_input_sha256": {
+    "annual": "b8cfdd73ae993a30d96d15476c4095f5eddecc64e7ee6da9f6d5cd9779216a42",
+    "controlled": "cf9384728403192167582eecc9d0f93606e4ae452ef6abc6c944126323a944c4"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpu_count": 16,
+  "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033747; License Status: Open \nAltDSS-Python version: 0.2.4",
+  "scientific_sources": [
+    {
+      "title": "Integrating DERMS Operational Data into Distribution System Reliability Assessment",
+      "status": "USER_PROVIDED_PUBLICATION_UNCONFIRMED",
+      "sha256": "478fc3fcd4d35ce66163d88469d3c3a9f64281759212345cc2352478cb87ccf3",
+      "parameters": "source_parameters.json"
+    },
+    {
+      "doi": "10.3390/en19081982",
+      "scope": "cloud architecture and performance only"
+    },
+    {
+      "url": "https://standards.ieee.org/ieee/C57.91/7163/",
+      "version": "C57.91-2025",
+      "access": "METADATA_ONLY"
+    },
+    {
+      "url": "https://opendss.epri.com/DoReliabilityCalc.html",
+      "scope": "native annual indices"
+    }
+  ],
+  "execution_configuration": {
+    "annual": {
+      "hours": 8760,
+      "step_minutes": 60,
+      "year": 2025,
+      "timezone": "UTC-05 fixed",
+      "profile": "analytic_assumed"
+    },
+    "controlled": {
+      "request_id": "0bcf508c-febc-4600-a7a3-c1f66c1c4831",
+      "case": "research_ieee13",
+      "session_id": null,
+      "start": "2025-01-01T00:00:00-05:00",
+      "hours": 24,
+      "step_minutes": 30,
+      "load_multiplier": 0.6,
+      "voltage_min_pu": 0.95,
+      "voltage_max_pu": 1.06,
+      "critical_asset": "Transformer.xfm1",
+      "criticality": 10.0,
+      "events": [
+        {
+          "element": "Storage.area_b",
+          "start": "2025-01-01T17:00:00-05:00",
+          "end": "2025-01-01T20:00:00-05:00",
+          "available": false,
+          "max_kw": null,
+          "min_soc_kwh": null
+        }
+      ],
+      "static_unavailable": [
+        "Storage.central"
+      ],
+      "controls": [
+        "B0",
+        "B1",
+        "B2"
+      ],
+      "include_rejected": true,
+      "timeout_seconds": 180.0,
+      "references": {
+        "utilization": 24.0,
+        "overload": 1.0,
+        "voltage": 1.0,
+        "throughput": 1000.0,
+        "losses": 1000.0,
+        "cost": 1000.0
+      },
+      "weights": {
+        "utilization": 1.0,
+        "overload": 100.0,
+        "voltage": 100.0,
+        "throughput": 0.01,
+        "losses": 0.01,
+        "cost": 0.0
+      }
+    },
+    "native_year_performance": "three serial runs; process CPU/RSS not isolated per concurrent job",
+    "http_summary": "http_summary.json"
+  },
+  "random_seed": "NONE_DETERMINISTIC",
+  "model_manifest": {
+    "schema": "research-case/v1",
+    "validity": "PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS",
+    "paper_case": "PAPER_REFERENCE_NOT_REPLICATED",
+    "master": "Master.dss",
+    "year": 2025,
+    "profile_source": "ASSUMED_ANALYTIC_FULL_YEAR; not repeated measured daily data",
+    "profile_formula": ".48+.20*(1+cos(2*pi*(day-32)/365))/2+.28*(1+cos(2*pi*(hour-19)/24))/2",
+    "customers": 15,
+    "assets": [
+      {
+        "asset_id": "Line.650632",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 450
+      },
+      {
+        "asset_id": "Line.632670",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 650
+      },
+      {
+        "asset_id": "Line.670671",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 650
+      },
+      {
+        "asset_id": "Line.671680",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 650
+      },
+      {
+        "asset_id": "Line.632633",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 650
+      },
+      {
+        "asset_id": "Line.632645",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 400
+      },
+      {
+        "asset_id": "Line.645646",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 400
+      },
+      {
+        "asset_id": "Line.692675",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 650
+      },
+      {
+        "asset_id": "Line.671684",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 400
+      },
+      {
+        "asset_id": "Line.684611",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 400
+      },
+      {
+        "asset_id": "Line.684652",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 400
+      },
+      {
+        "asset_id": "Line.671692",
+        "asset_type": "Line",
+        "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+        "rating_source": "ASSUMED_RESEARCH_RATING",
+        "normamps": 650
+      }
+    ],
+    "assumptions": [
+      "One experimental customer per original load, not 1396",
+      "Three single-phase regulators replaced by one explicitly assumed equivalent three-phase transformer to obtain a radial native meter zone",
+      "Ratings head 450A, other three-phase 650A / others 400A, not verified IEEE13 ampacities",
+      "Research repair 3h lines and 5h transformers, not inferred from EIA CAIDI",
+      "Fault rates from manuscript reference used as ASSUMED research inputs; all lines overhead-equivalent",
+      "BESS buses, sizes and PV are research assignments, not 608 residential devices or 1.56km location",
+      "PV irradiance constant: observed, NOT_ACTUATED by DERMS"
+    ],
+    "sources": [
+      {
+        "url": "https://sourceforge.net/p/electricdss/code/HEAD/tree/trunk/Distrib/IEEETestCases/13Bus/",
+        "local_file": "../../networks/ieee13/IEEE13Nodeckt.dss",
+        "sha256": "033ccd4005c6538e9de5b2218e83001802ce14fbc5b6c312896ae8cbc5d4a504"
+      }
+    ],
+    "files": {
+      "Master.dss": "fa32d6ed005f6d4eec92d32928dd5cdcf58258dc4ad806a98b533f2affd8c41c",
+      "annual_profile.csv": "e5ba000e23d1c405d9a8c420913dd4302cfd3fe84b974ffdd595257a06a4e4c9"
+    }
+  },
+  "native_annual_intervals": 26280,
+  "controlled_candidates": 16,
+  "controlled_completed_intervals": 624,
+  "verification": {
+    "motor": {
+      "command": ".venv/Scripts/python.exe -m pytest tests -q -p no:faulthandler --junitxml=...",
+      "junit": "motor_pytest.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "111",
+      "time": "12.541",
+      "timestamp": "2026-12-03T19:18:29.254595-05:00",
+      "hostname": "Pc_de_JuanDi"
+    },
+    "derms": {
+      "command": ".venv/Scripts/python.exe -m pytest tests -q -p no:faulthandler --junitxml=...",
+      "junit": "derms_pytest.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "62",
+      "time": "15.025",
+      "timestamp": "2026-12-03T19:18:42.594667-05:00",
+      "hostname": "Pc_de_JuanDi"
+    },
+    "recorded_at_utc": "2026-12-04T00:19:20.325536+00:00",
+    "javascript": "2 passed",
+    "biome": "26 files passed",
+    "vite": "PASS; 29 modules; 708.85 kB chunk warning",
+    "ruff_derms": "PASS",
+    "ruff_motor_research": "PASS",
+    "ruff_motor_global": "FAIL; 122 existing diagnostics",
+    "browser": "PASS preflight, B0/B1/B2 execution, native topology and three Storage kW/kWh/% curves",
+    "pdf": "4 pages rendered and visually inspected",
+    "ollama_real": "NOT_RUN",
+    "aws": "NOT_RUN"
+  },
+  "annual_process_metrics": [
+    {
+      "scenario": "uncontrolled",
+      "wall_seconds": 30.73218999999517,
+      "process_cpu_seconds": 30.203125,
+      "peak_process_rss_mb": 126.734375
+    },
+    {
+      "scenario": "distributed",
+      "wall_seconds": 35.51196640000853,
+      "process_cpu_seconds": 34.875,
+      "peak_process_rss_mb": 237.09375
+    },
+    {
+      "scenario": "centralized",
+      "wall_seconds": 33.07943410000007,
+      "process_cpu_seconds": 32.5,
+      "peak_process_rss_mb": 247.30078125
+    }
+  ],
+  "ollama_real": "NOT_RUN",
+  "aws": "NOT_RUN",
+  "paper_replication": "PAPER_REFERENCE_NOT_REPLICATED",
+  "scope": "PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS; equations under explicit dimensional assumptions",
+  "artifact_sha256": {
+    "01_SOURCE_AUDIT.md": "d98b1686f316ec6f4b5b4f479efce8e251aa26d3dbf3e14ed93d4015052fdc28",
+    "canonical_annual_results.json": "168e07662466a489c57eba8debd3cec6c0354ec33dbd112633f5f1192f237c82",
+    "canonical_controlled_results.json": "8e42db1ba302d015b06716c844c69b676b391a26e958fc7bd650c5e6377c7881",
+    "contributions_and_limits.md": "5345619b4386e49069c4044c49235075828faa18e2058194fcf69b459dc5925c",
+    "DERMS_FINAL_ACCEPTANCE.md": "f91abeb30cc732dc8cd8f91ace8ea187f99544d61a23b7d03022976a86a9291d",
+    "DERMS_OPEN_ISSUES.md": "622900746614f81485d3d6058be3a39521de8e4c903c150416194c58554c5db4",
+    "derms_pytest.xml": "916cdb885e69fa0996bfd048752522bd2897b8d39ea8e7098a8b0073e251c5d5",
+    "evidence_figures.pdf": "fd052655f99bb912166c7f74634b7ae4c7cf8e4223ba1fb07fbc26764aac2655",
+    "experimental_protocol.md": "87900e0d50075b22e8d7439cd2f114fe036e4e12f3f635e4ceb0e17299598a63",
+    "figure_architecture.svg": "be8cdd93365b92d215cf8ff0a07087b32f539b26689ecb4b19201ae2df86c02a",
+    "figure_scenario_comparison.svg": "d108cc225b0ae57c28c4b64066a1b52134e8874ad2eaa2aca6bfce2ea4fa71fc",
+    "figure_storage_soc.svg": "47a9c4ebac6ca19842ba3c589252a31c1afa9ce4b86a8842bb6ebdc588968243",
+    "figure_temporal_stress.svg": "519478c6cb1074059d4c9fff451da67360d2773da1434de952600b817111914d",
+    "http_summary.json": "3a703b50a93921a538e8789d44e38d032eaa78b0a73d14a0a40b4d9ca07e5c50",
+    "MOTOR_FINAL_ACCEPTANCE.md": "6c64890824d8a49a41b042acfc307e10af3957a16ced50f70d53f0103c8892f8",
+    "MOTOR_OPEN_ISSUES.md": "2dd228fc6bba1fc1d27d8fc54c774bad827cc731ee5c541a94107c18922754da",
+    "motor_pytest.xml": "47b7a7b02a6e8b8335fd67f2d742d8a66ec14e3ce921e6e8cf054c46eca91b1a",
+    "paper_reference_only.csv": "1b65b8b6f56e20a9a3a7d0d226d06d13d4f75d98d30f7be29536f2bd7232760c",
+    "references_verified.md": "baf337731dfef7847b2732c6443eea82c52cd22a4450de940a6435c8229f0fe3",
+    "results_summary.csv": "66d92ad880e03389b2051df92932e297ebfc8348bd12bea7f8e3868c54f09be2",
+    "sensitivity_summary.json": "a1d554548d11c0570c8d2e0fae714177530d4d0045dc55f8044d6acb8a58797d",
+    "source_parameters.json": "217c45e9a0b2b919a1c3c6d04c6dc998b9fe2f5bd050ddd225690d11261ff09b",
+    "verification_results.json": "4f5305582641ec1675a065b43677993a93d472273e2a72c09ee76aea733e995b"
+  }
+}

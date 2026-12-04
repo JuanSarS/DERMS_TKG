@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="520" height="310" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 310" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="310"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-310)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="25" y="288" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,576) scale(1,-1)">Experimental DERMS–TKG / OpenDSS responsibilities</text>
+			<rect x="20" y="190" width="220" height="60" style="stroke: rgb(7%,40%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="30" y="224" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,448) scale(1,-1)">DSS / profiles / provenance</text>
+			<rect x="285" y="190" width="220" height="60" style="stroke: rgb(7%,40%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="295" y="224" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,448) scale(1,-1)">OpenDSS: physical simulation</text>
+			<rect x="20" y="80" width="220" height="60" style="stroke: rgb(7%,40%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="30" y="114" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,228) scale(1,-1)">Persistent RDF / MILP / candidates</text>
+			<rect x="285" y="80" width="220" height="60" style="stroke: rgb(7%,40%,50%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,98%); fill-rule: evenodd;"/>
+			<text x="295" y="114" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,228) scale(1,-1)">Native stress / reliability</text>
+			<path d="M 240,220 L 280,220 Z" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="280 220, 273 224, 273 216" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,28%,35%); fill-rule: evenodd;"/>
+			<path d="M 395,185 L 395,145 Z" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="395 145, 391 152, 399 152" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,28%,35%); fill-rule: evenodd;"/>
+			<path d="M 280,110 L 245,110 Z" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="245 110, 252 114, 252 106" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,28%,35%); fill-rule: evenodd;"/>
+			<path d="M 130,145 L 280,205 Z" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="280 205, 273 209, 273 201" style="stroke: rgb(81%,28%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,28%,35%); fill-rule: evenodd;"/>
+			<text x="30" y="165" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,330) scale(1,-1)">setpoints / constraints</text>
+			<text x="285" y="163" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,326) scale(1,-1)">observed SOC / currents / voltage</text>
+			<text x="25" y="48" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,96) scale(1,-1)">One native context per scenario; sequential timesteps. No physical SOC in DERMS.</text>
+			<text x="25" y="31" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,62) scale(1,-1)">SAIDI / SAIFI: posterior annual estimates, never MILP objective terms.</text>
+		</g>
+	</g>
+</svg>

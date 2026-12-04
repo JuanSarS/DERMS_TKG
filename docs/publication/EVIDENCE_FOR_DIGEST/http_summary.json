@@ -1,0 +1,24 @@
+{
+  "status": "EXPERIMENTAL",
+  "controls": {
+    "B0": {
+      "best_candidate_id": "B0-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    },
+    "B1": {
+      "best_candidate_id": "B1-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    },
+    "B2": {
+      "best_candidate_id": "B2-all",
+      "status": "BEST_EVALUATED_NOT_GLOBAL"
+    }
+  },
+  "wall_seconds": 14.927262099998188,
+  "processes": 3,
+  "transport": "REAL_LOOPBACK_HTTP",
+  "authentication_scope": "AUTH_DISABLED_TEST_MANAGER; worker Bearer fixture",
+  "ollama": "NOT_RUN",
+  "aws": "NOT_RUN",
+  "created_at": "2026-12-04T00:16:58.500462+00:00"
+}

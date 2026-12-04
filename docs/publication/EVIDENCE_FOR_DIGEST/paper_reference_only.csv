@@ -1,0 +1,5 @@
+scenario,SAIFI,SAIDI,validity,source_locator
+Baseline,0.2066,2.00474,PAPER_REFERENCE_NOT_REPLICATED,manuscript p4 Table II
+OL data added,0.2203,2.13758,PAPER_REFERENCE_NOT_REPLICATED,manuscript p4 Table II
+Residential BESS,0.21666,2.10159,PAPER_REFERENCE_NOT_REPLICATED,manuscript p4 Table II
+Utility BESS,0.21426,2.07832,PAPER_REFERENCE_NOT_REPLICATED,manuscript p4 Table II
