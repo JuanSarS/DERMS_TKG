@@ -267,7 +267,7 @@ def main():
     comparison.add(
         String(
             55,
-            280,
+            255,
             "; ".join(f"{c['control']}: {c['assessment']['objective']:.6f}" for c in best),
             fontSize=8,
         )
@@ -324,6 +324,36 @@ def main():
         "platform": platform.platform(),
         "logical_cpu_count": os.cpu_count(),
         "engine_version": annual["scenarios"][0]["engine_version"],
+        "scientific_sources": [
+            {
+                "title": "Integrating DERMS Operational Data into Distribution System Reliability Assessment",
+                "status": "USER_PROVIDED_PUBLICATION_UNCONFIRMED",
+                "sha256": "478fc3fcd4d35ce66163d88469d3c3a9f64281759212345cc2352478cb87ccf3",
+                "parameters": "source_parameters.json",
+            },
+            {"doi": "10.3390/en19081982", "scope": "cloud architecture and performance only"},
+            {
+                "url": "https://standards.ieee.org/ieee/C57.91/7163/",
+                "version": "C57.91-2025",
+                "access": "METADATA_ONLY",
+            },
+            {
+                "url": "https://opendss.epri.com/DoReliabilityCalc.html",
+                "scope": "native annual indices",
+            },
+        ],
+        "execution_configuration": {
+            "annual": {
+                "hours": 8760,
+                "step_minutes": 60,
+                "year": 2025,
+                "timezone": "UTC-05 fixed",
+                "profile": "analytic_assumed",
+            },
+            "controlled": controlled.get("request", "NOT_PROVIDED"),
+            "native_year_performance": "three serial runs; process CPU/RSS not isolated per concurrent job",
+            "http_summary": "http_summary.json",
+        },
         "random_seed": "NONE_DETERMINISTIC",
         "model_manifest": json.loads(
             (args.motor / "data/research/ieee13/manifest.json").read_text(encoding="utf8")
