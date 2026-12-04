@@ -135,3 +135,20 @@ def test_tariff_vector_follows_actual_local_clock_over_multiple_days():
     scenario = {"tariff": {"buy_prices_aud_per_kwh": prices}}
     assert tariff(scenario, 0) == tariff(scenario, 24) == 0.5
     assert tariff(scenario, 2) == tariff(scenario, 26) == 0.1
+
+
+def test_unknown_asset_has_no_unrelated_sql_claims(tmp_path):
+    store = Store(tmp_path / "unknown.sqlite")
+    store.begin_reliability_search("a", {})
+    store.finish_reliability_search(
+        "a",
+        {
+            "status": "EXPERIMENTAL",
+            "model_fingerprint": "unit",
+            "candidates": [{"candidate_id": "B2-test", "assessment": {"objective": 42}}],
+        },
+    )
+    packet = retrieve(
+        store, "a", "B2-test", "Storage.unknown", "2025-01-01T00:00:00Z", "2025-01-01T01:00:00Z"
+    )
+    assert packet["claims"] == [] and packet["missing"] == "NO_DATA"

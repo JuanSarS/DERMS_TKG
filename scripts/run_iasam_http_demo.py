@@ -3,6 +3,8 @@
 import argparse
 import json
 import os
+import secrets
+import socket
 import subprocess
 import sys
 import time
@@ -21,6 +23,11 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "data/runtime/iasam_http")
     parser.add_argument("--keep-running", action="store_true")
     parser.add_argument("--quick", action="store_true")
+    parser.add_argument(
+        "--authenticated",
+        action="store_true",
+        help="Keep native manager/worker authentication enabled with ephemeral credentials",
+    )
     parser.add_argument("--shutdown-file", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -39,6 +46,38 @@ def main():
     )
     for key in ("WORKER_SHARED_TOKEN_FILE", "JWT_SECRET_FILE", "AUTH_USERS_FILE"):
         env.pop(key, None)
+    for port in (19100, 19101, 19102):
+        with socket.socket() as probe:
+            try:
+                probe.bind(("127.0.0.1", port))
+            except OSError as exc:
+                raise RuntimeError(
+                    f"Port {port} is busy; stop only your own lab before retrying"
+                ) from exc
+    if args.authenticated:
+        from pwdlib import PasswordHash
+
+        password = secrets.token_urlsafe(24)
+        env.update(
+            AUTH_ENABLED="true",
+            RATE_LIMIT_ENABLED="true",
+            JWT_SECRET=secrets.token_urlsafe(48),
+            WORKER_SHARED_TOKEN=secrets.token_urlsafe(32),
+            AUTH_USERS_JSON=json.dumps(
+                {
+                    "review_operator": {
+                        "username": "review_operator",
+                        "role": "admin",
+                        "password_hash": PasswordHash.recommended().hash(password),
+                    }
+                }
+            ),
+            RESEARCH_AUTHENTICATED="true",
+            RESEARCH_REVIEW_USERNAME="review_operator",
+            RESEARCH_REVIEW_PASSWORD=password,
+        )
+        for key in ("AUTH_USERS_JSON_FILE", "JWT_SECRET_FILE", "WORKER_SHARED_TOKEN_FILE"):
+            env.pop(key, None)
     processes = []
     handles = []
 
@@ -140,7 +179,9 @@ def main():
             "wall_seconds": time.perf_counter() - begin,
             "processes": 3,
             "transport": "REAL_LOOPBACK_HTTP",
-            "authentication_scope": "AUTH_DISABLED_TEST_MANAGER; worker Bearer fixture",
+            "authentication_scope": "NATIVE_MANAGER_JWT_AND_WORKER_BEARER_EPHEMERAL"
+            if args.authenticated
+            else "AUTH_DISABLED_TEST_MANAGER; worker Bearer fixture",
             "ollama": "NOT_RUN",
             "aws": "NOT_RUN",
             "created_at": datetime.now(timezone.utc).isoformat(),

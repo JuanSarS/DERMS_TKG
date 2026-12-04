@@ -26,6 +26,22 @@ def sql_claims(result, run_id, candidate_id=None):
                 "dimensionless",
             )
         ]
+        if candidate.get("control") in result.get("controls", {}):
+            values.append(
+                (
+                    "best_evaluated",
+                    int(result["controls"][candidate["control"]].get("best_candidate_id") == cid),
+                    "indicator",
+                )
+            )
+        if native.get("assets"):
+            values.append(
+                (
+                    "overload_asset_hours",
+                    sum(a["overload_hours"] for a in native["assets"]),
+                    "asset-h",
+                )
+            )
         if zone:
             values.extend(
                 [
@@ -70,7 +86,7 @@ def retrieve(store, run_id, candidate_id=None, asset_id=None, start=None, end=No
         c["candidate_id"] for c in result.get("candidates", [])
     }:
         raise ValueError("Candidate does not belong to this run")
-    claims = sql_claims(result, run_id, candidate_id)
+    claims = [] if asset_id else sql_claims(result, run_id, candidate_id)
     if asset_id:
         if not start or not end:
             raise ValueError("Asset retrieval requires start/end with timezone")
@@ -80,9 +96,11 @@ def retrieve(store, run_id, candidate_id=None, asset_id=None, start=None, end=No
         ds = store.dataset()
         asset = asset_uri(result["model_fingerprint"], asset_id)
         query = """PREFIX k:<https://example.org/derms/research#>
-            SELECT ?state ?time ?soc ?utilization WHERE { GRAPH ?g {
+            SELECT ?state ?time ?soc ?utilization ?requested ?observed ?percent WHERE { GRAPH ?g {
               ?state a k:ObservedState; k:asset ?asset; k:time ?time; k:candidate ?candidate .
               OPTIONAL {?state k:soc_after_kwh ?soc} OPTIONAL {?state k:utilization ?utilization}
+              OPTIONAL {?state k:requested_kw ?requested} OPTIONAL {?state k:observed_kw ?observed}
+              OPTIONAL {?state k:soc_after_percent ?percent}
               FILTER(?time>=?start && ?time<?end)
             }} ORDER BY ?time LIMIT 96"""
         # Candidate binding ensures a run/asset query never leaks another run's state.
@@ -102,6 +120,9 @@ def retrieve(store, run_id, candidate_id=None, asset_id=None, start=None, end=No
                 for name, value, unit in (
                     ("soc_after_kwh", row.soc, "kWh"),
                     ("utilization", row.utilization, "pu"),
+                    ("requested_kw", row.requested, "kW"),
+                    ("observed_kw", row.observed, "kW"),
+                    ("soc_after_percent", row.percent, "%"),
                 ):
                     if value is not None:
                         claims.append(
@@ -119,10 +140,46 @@ def retrieve(store, run_id, candidate_id=None, asset_id=None, start=None, end=No
                                 "model_fingerprint": result["model_fingerprint"],
                             }
                         )
+        events = ds.query(
+            """PREFIX k:<https://example.org/derms/research#>
+            SELECT ?e ?available ?from ?to WHERE { GRAPH ?g {
+                ?e k:resource ?asset; k:validFrom ?from; k:validTo ?to; k:available ?available .
+                FILTER(?from < ?end && ?to > ?start)
+            }}""",
+            initBindings={
+                "g": URIRef(f"urn:derms:research:{run_id}:knowledge"),
+                "asset": asset,
+                "start": Literal(start, datatype=XSD.dateTime),
+                "end": Literal(end, datatype=XSD.dateTime),
+            },
+        )
+        for event in events:
+            instant = max(a, event[2].toPython())
+            for cid in ids:
+                claims.append(
+                    {
+                        "id": str(event.e) + ":" + quote(cid, safe="") + ":availability",
+                        "name": "availability",
+                        "value": "AVAILABLE" if event.available.toPython() else "UNAVAILABLE",
+                        "unit": "state",
+                        "run_id": run_id,
+                        "candidate_id": cid,
+                        "asset_id": asset_id,
+                        "time": instant.isoformat(),
+                        "validFrom": str(event[2]),
+                        "validTo": str(event.to),
+                        "source_kind": "ASSUMED",
+                        "source": str(event.e),
+                        "enforced_by_control": cid.startswith("B2-"),
+                        "model_fingerprint": result["model_fingerprint"],
+                    }
+                )
     return {
         "run_id": run_id,
         "candidate_id": candidate_id,
         "asset_id": asset_id,
+        "start": start,
+        "end": end,
         "claims": claims,
         "scope": "PERSISTED_SQL_AND_RDF",
         "missing": "NO_DATA" if not claims else None,

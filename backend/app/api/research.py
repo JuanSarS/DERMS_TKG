@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
 
 from backend.app.api.dependencies import require_mutation, services
@@ -72,6 +72,7 @@ async def import_model(request: Request, s=Depends(services)):
 @router.post("/research/v1/portfolios/{run_id}/explain")
 async def explain_portfolio(
     run_id: str,
+    question: str = Query(default="Describe verified claims with citations", max_length=500),
     candidate_id: str | None = None,
     asset_id: str | None = None,
     start: str | None = None,
@@ -87,7 +88,7 @@ async def explain_portfolio(
         raise HTTPException(422, str(exc)) from exc
     return {
         "evidence": evidence,
-        "explanation": await Ollama().explain(evidence, "Describe verified claims with citations"),
+        "explanation": await Ollama().explain(evidence, question),
     }
 
 

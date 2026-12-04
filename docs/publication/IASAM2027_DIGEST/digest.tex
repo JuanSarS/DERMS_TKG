@@ -1,0 +1,92 @@
+\documentclass[12pt,letterpaper]{article}
+% Formatting transcribed from the official IASAM 2027 digest PDF template.
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath,setspace,booktabs,array,graphicx}
+\usepackage{xurl,float}
+\emergencystretch=3em
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\thetable}{\Roman{table}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Temporal Knowledge Graph Guided DERMS for Operational Stress Mitigation and Native Reliability Assessment},pdfsubject={},pdfkeywords={}}
+\onehalfspacing
+\setlength{\parindent}{0.2in}
+\setlength{\parskip}{3pt}
+\pagestyle{plain}
+\newcommand{\sect}[1]{\vspace{5pt}\begin{center}\textbf{#1}\end{center}\vspace{-5pt}}
+\begin{document}
+\begin{center}\fontsize{17}{20}\selectfont\bfseries Temporal Knowledge Graph Guided DERMS for Operational Stress Mitigation and Native Reliability Assessment\end{center}
+\begingroup\fontsize{12}{14.4}\selectfont
+\noindent\textbf{Abstract---}A reproducible experimental platform coordinates battery dispatch using temporal knowledge while preserving OpenDSS as the authority for electrical states and reliability assessment. An energy MILP generates resource plans; finite portfolio search selects only candidates verified by native chronological simulation. Persistent RDF constraints affect decisions before simulation, and SQL/RDF evidence supports bounded local language-model explanations. A modified public IEEE 13-node case with three batteries is evaluated through controlled daily comparisons and three annual scenarios. The daily experiment yields thirteen feasible and three rejected candidates. Annual dispatch reduces feeder-head overload exposure by 2.30 and 2.64 percent, while violations remain. These results demonstrate operational integration and constraint enforcement, not calibrated reliability improvement or replication of a utility feeder.\par\endgroup
+\sect{I. INTRODUCTION AND OBJECTIVES}
+Operational relief and reliability are different assessment layers. A supplied manuscript links overload exposure, asset degradation, failure rates and OpenDSS reliability indices [1]. Its original feeder and raw profiles are unavailable; the present work therefore evaluates software integration on an explicitly assumed public case, rather than reproducing its numerical results. Cloud-native simulation research motivates separation of processes and measurement of execution cost [2], without establishing real-time performance for this prototype.
+
+The research question is whether persistent temporal restrictions materially change battery decisions while every selected plan remains verifiable by one electrical engine. The contributions are a native multi-resource scenario contract, a knowledge-constrained candidate workflow, and evidence-linked assessment. RDF represents resource identity and dated assertions [3]; it does not replace power flow.
+\begin{figure}[h]
+\centering\fontsize{11}{13}\selectfont
+\fbox{\begin{minipage}{0.94\linewidth}\centering
+DSS model and provenance $\longrightarrow$ API manager / native worker\\[4pt]
+Observed states $\longrightarrow$ persistent SQL/RDF $\longrightarrow$ MILP portfolios\\[4pt]
+Proposed setpoints $\longrightarrow$ independent OpenDSS contexts\\[4pt]
+Verified results $\longrightarrow$ selection, reliability assessment and explanations
+\end{minipage}}
+\caption{Separation of physical authority, operational decisions and evidence.}
+\end{figure}
+\newpage
+\sect{II. METHODS AND EXPERIMENTAL PROTOCOL}
+A worker uses independent AltDSS contexts, with sequential time steps within each scenario. Native Storage models determine actual terminal power and stored energy [4], [5]. Reading initial energy, applying a typed setpoint, advancing one interval and reading final energy prevents a second integration by the coordinator. Each candidate starts from the same compiled model and initial battery energies. Requested and observed power remain distinct.
+
+The MILP plans charge, discharge, grid exchange and energy with binary exclusivity, efficiencies, power limits, reserves and terminal-energy requirements. Its energy state is a forecast, not physical telemetry. Resource groups comprise idle operation, all available resources, resources connected downstream of a critical asset, individual resources and a deliberately overrated request. Exact duplicate plans are removed within each control. Connectivity identifies candidate groups, not electrical sensitivities.
+
+For evaluated portfolios, the operational score is
+\begin{equation}
+ J=\sum_{k\in\{o,u,v,b,l,c\}}w_k X_k/R_k .
+\end{equation}
+Here $X_o=\sum_{a,t}\alpha_a(U_{a,t}-1)_+^2\Delta t$ measures criticality-weighted overload exposure; $X_u$ is criticality-weighted squared utilization, $X_v$ squared voltage excess, $X_b$ battery AC throughput, $X_l$ energy losses and $X_c$ an assumed monetary cost. References normalize units. Default parameters, ordered as $(o,u,v,b,l,c)$, are
+\begin{gather*}
+ w=(100,1,100,0.01,0.01,0),\\
+ R=(1,24,1,1000,1000,1000),
+\end{gather*}
+with references in the respective units. Only native-convergent candidates satisfying voltage, rating, observed reserve and availability constraints are selectable. Selection is best among evaluated candidates, not a global optimum. Neither SAIDI nor SAIFI enters either optimization objective.
+
+The public IEEE13 overlay has fifteen experimental customers, one protected meter zone and three batteries rated 300/2000, 100/700 and 500/4000 kW/kWh. Initial energies are 1200, 420 and 2400 kWh; reserve is 20\%. A stated three-phase regulator equivalent ensures native radial reliability analysis. Feeder-head ampacity is assumed 450 A; repair times and failure parameters are explicit research inputs. These choices do not describe the 1396-customer feeder in [1]. PV is observed but not actuated.
+\newpage
+\sect{III. VERIFIED RESULTS}
+The controlled experiment uses 24 hours, thirty-minute intervals, a constant demand multiplier of 0.6 and study voltage limits 0.95--1.06 pu. B0 omits semantic restrictions. B1 makes the central battery unavailable; B2 additionally blocks the second distributed battery from 17:00 to 20:00. The graph is queried before planning. All controls retain identical electrical inputs and initial battery states; their permissible decisions intentionally differ. Table I summarizes selection outcomes.
+\begin{table}[H]\centering
+\caption{Controlled daily portfolios; dimensionless operational score.}
+\begin{tabular}{lrrr}\toprule Control & Feasible & Rejected & Best evaluated $J$\\\midrule
+B0 & 5 & 1 & 4.847962\\
+B1 & 4 & 1 & 4.869600\\
+B2 & 4 & 1 & 4.869363\\\bottomrule
+\end{tabular}\end{table}
+Thirteen completed candidates comprise 624 native intervals; three overrated requests are rejected. B2 changes requested and observed battery operation during the RDF restriction. B0 obtains lower $J$ while permitting more resources: the experiment demonstrates enforcement, not an unconditional score improvement due to knowledge.
+
+A separate analytic full-year profile drives three isolated 8760-step simulations. Uncontrolled, distributed-battery and central-battery scenarios all converge. Feeder-head exposure is 2347, 2293 and 2285 hours: reductions of 54 hours (2.30\%) and 62 hours (2.64\%). Maximum utilization remains above one, so these annual cases are partial mitigation, not feasible solutions.
+
+OpenDSS evaluates annual zone reliability through \texttt{DoReliabilityCalc} [6]. With unchanged base rates, the daily candidates retain SAIDI 0.480909 h/customer/year and SAIFI 0.158303 interruptions/customer/year; these are model estimates, not observed outages. Annual rate sensitivity produces small numerical differences, but Table I and equation (4) in [1] have an unresolved per-hour versus annual-rate interpretation. The selected interpretation is explicitly assumed; no calibrated reliability benefit is claimed. Transformer base rates remain unchanged because sourced hot-spot trajectories are absent.
+
+A local llama3.2 model selected verified SQL/RDF claim identifiers in real inference tests. Backend rendering supplies the values; unknown data, foreign scope and service loss trigger bounded rejection or factual fallback. This supports traceable retrieval, not electrical or causal validation.
+\newpage
+\sect{IV. LIMITATIONS AND CONCLUSIONS}
+The prototype demonstrates temporal constraint use before planning, individual battery actuation, native feasibility checks and persistent evidence across separate HTTP processes. It preserves the distinction between electrical simulation, operational optimization and posterior annual indices.
+
+External validity is limited by assumed ampacities, repair times, demand and DER placements. The original feeder, customer profiles, protection settings, battery locations and thermal parameters are missing. Hot-spot equations can be evaluated on supplied traces, but a loading guide [7] alone does not provide feeder temperatures or validate aging. Future reliability claims require sourced thermal models, calibrated rate increments and comparable original data. Distributed failover, AWS performance and physical-device control are not demonstrated. The finite search does not establish optimality, and the daily and annual experiments must not be pooled as one comparison.
+
+The reproducible contribution is the integration boundary: OpenDSS owns physical states and reliability; temporal knowledge constrains operational proposals; selection and explanations retain verifiable evidence. Future work should import the original study data and test whether experimentally validated operational relief leads to defensible reliability changes.
+\sect{REFERENCES}
+\begingroup\fontsize{11}{13.2}\selectfont\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+[1] D. Montenegro, R. Belchandan, R. Kerestes, and G. Ramos, ``Integrating DERMS Operational Data into Distribution System Reliability Assessment,'' user-provided manuscript, publication status unconfirmed, n.d.
+
+[2] J.-P. Nore\~na and E. Perez, ``Performance Evaluation of a Cloud-Native Open-Source Power System Digital Twin for Real-Time Simulation,'' \emph{Energies}, vol. 19, no. 8, Art. 1982, 2026, doi: 10.3390/en19081982.
+
+[3] W3C, ``RDF 1.1 Concepts and Abstract Syntax,'' W3C Recommendation, 2014. [Online]. Available: \url{https://www.w3.org/TR/rdf11-concepts/}
+
+[4] EPRI, ``Storage,'' OpenDSS documentation. [Online]. Available: \url{https://opendss.epri.com/Storage.html}. Accessed: Dec. 3, 2026.
+
+[5] DSS-Extensions, ``AltDSS-Python,'' software documentation; runtime 0.2.4. [Online]. Available: \url{https://dss-extensions.org/AltDSS-Python/}
+
+[6] EPRI, ``DoReliabilityCalc,'' OpenDSS documentation. [Online]. Available: \url{https://opendss.epri.com/DoReliabilityCalc.html}. Accessed: Dec. 3, 2026.
+
+[7] \emph{IEEE Guide for Loading Mineral-Oil-Immersed Transformers and Step-Voltage Regulators}, IEEE Std C57.91-2025, published 2026. Catalog metadata consulted; full standard not available.
+\endgroup
+\end{document}

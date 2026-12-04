@@ -1,7 +1,7 @@
 """Topology-informed multi-resource plans; only motor observations establish feasibility."""
 
 import asyncio
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from time import perf_counter
 from urllib.parse import quote
 from uuid import uuid4
@@ -35,6 +35,9 @@ def knowledge_graph(inventory, request, run_id):
         if event.element.casefold() not in known:
             raise ValueError("TKG event references a resource absent from native inventory")
         node = URIRef(str(graph_id) + f":event:{i}")
+        graph.add(
+            (node, K.recordedAt, Literal(datetime.now(UTC).isoformat(), datatype=XSD.dateTime))
+        )
         graph.add((node, K.resource, asset_uri(fingerprint, event.element)))
         graph.add((node, K.validFrom, Literal(event.start.isoformat(), datatype=XSD.dateTime)))
         graph.add((node, K.validTo, Literal(event.end.isoformat(), datatype=XSD.dateTime)))
@@ -296,7 +299,7 @@ async def run_portfolio(remote, store, request):
                         raise TimeoutError(
                             "Study still running; reconcile job_id before any new command"
                         )
-                    await asyncio.sleep(0.03)
+                    await asyncio.sleep(0.3)
                     job = await motor.call("GET", base + "/scenario-status/" + job["job_id"])
                 uncertain = False
                 steps = []
@@ -490,6 +493,13 @@ def persist_portfolio(store, result):
                 graph.add((state, K.candidate, candidate))
                 graph.add((state, K.time, Literal(step["interval_end_utc"], datatype=XSD.dateTime)))
                 graph.add((state, K.source, Literal("OBSERVED_FROM_OPENDSS")))
+                graph.add(
+                    (
+                        state,
+                        K.intervalStart,
+                        Literal(step["interval_start_utc"], datatype=XSD.dateTime),
+                    )
+                )
                 for key in (
                     "utilization",
                     "soc_before_kwh",

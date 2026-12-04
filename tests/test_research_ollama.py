@@ -75,3 +75,32 @@ async def test_unavailable_and_missing_data_are_deterministic():
         ).explain({"claims": []}, "Explain")
     assert result["status"] == "UNAVAILABLE" and result["answer"].startswith("NO_DATA")
     assert result["generation"] == "NOT_RUN"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "key,value",
+    [("run_id", "other-run"), ("candidate_id", "B0-other"), ("time", "2030-01-01T00:00:00Z")],
+)
+async def test_scope_mismatch_rejected_before_model(key, value):
+    claim = {
+        **CLAIM,
+        "run_id": "run-a",
+        "candidate_id": "B2-all",
+        "asset_id": "Storage.test",
+        "time": "2025-01-01T00:30:00Z",
+    }
+    claim[key] = value
+    answer = await Ollama({"enabled": False}).explain(
+        {
+            "run_id": "run-a",
+            "candidate_id": "B2-all",
+            "asset_id": "Storage.test",
+            "start": "2025-01-01T00:00:00Z",
+            "end": "2025-01-01T01:00:00Z",
+            "claims": [claim],
+        },
+        "Explain",
+    )
+    assert answer["status"] == "EVIDENCE_SCOPE_MISMATCH"
+    assert answer["answer"].startswith("NO_DATA")

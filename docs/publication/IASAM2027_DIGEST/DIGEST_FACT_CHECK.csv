@@ -1,0 +1,41 @@
+claim,value,unit,scenario,original_file,digest_location_and_field
+annual overload head,2347.0,h,uncontrolled,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; scenarios[0].assets[0].overload_hours
+annual converged steps,8760,intervals,uncontrolled,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; scenarios[0].converged_steps
+annual overload head,2293.0,h,distributed,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; scenarios[1].assets[0].overload_hours
+annual converged steps,8760,intervals,distributed,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; scenarios[1].converged_steps
+annual overload head,2285.0,h,centralized,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; scenarios[2].assets[0].overload_hours
+annual converged steps,8760,intervals,centralized,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; scenarios[2].converged_steps
+best J rounded six decimals,4.847962362004849,dimensionless,B0,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.objective
+feasible count,5,candidates,B0,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.status
+rejected count,1,candidates,B0,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.status
+SAIDI,0.4809091477272729,h/customer/year,B0,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; native.reliability.zone
+SAIFI,0.15830304924242428,interruptions/customer/year,B0,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; native.reliability.zone
+best J rounded six decimals,4.869600447629475,dimensionless,B1,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.objective
+feasible count,4,candidates,B1,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.status
+rejected count,1,candidates,B1,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.status
+SAIDI,0.4809091477272729,h/customer/year,B1,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; native.reliability.zone
+SAIFI,0.15830304924242428,interruptions/customer/year,B1,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; native.reliability.zone
+best J rounded six decimals,4.869362926184498,dimensionless,B2,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.objective
+feasible count,4,candidates,B2,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.status
+rejected count,1,candidates,B2,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III Table I; candidates[].assessment.status
+SAIDI,0.4809091477272729,h/customer/year,B2,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; native.reliability.zone
+SAIFI,0.15830304924242428,interruptions/customer/year,B2,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; native.reliability.zone
+rated_kw,300.0,kW,Storage.area_a,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[0].rated_kw
+capacity_kwh,2000.0,kWh,Storage.area_a,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[0].capacity_kwh
+soc_kwh,1200.0,kWh,Storage.area_a,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[0].soc_kwh
+rated_kw,100.0,kW,Storage.area_b,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[1].rated_kw
+capacity_kwh,700.0,kWh,Storage.area_b,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[1].capacity_kwh
+soc_kwh,420.0,kWh,Storage.area_b,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[1].soc_kwh
+rated_kw,500.0,kW,Storage.central,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[2].rated_kw
+capacity_kwh,4000.0,kWh,Storage.central,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[2].capacity_kwh
+soc_kwh,2400.0,kWh,Storage.central,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,II; preflight.storage[2].soc_kwh
+reduction,2.3008095440988496,%,distributed,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; 100*(2347-H)/2347
+reduction,2.641670217298679,%,centralized,docs\publication\EVIDENCE_FOR_DIGEST\canonical_annual_results.json,III; 100*(2347-H)/2347
+weight/reference vector,"100,1,100,.01,.01,0 / 1,24,1,1000,1000,1000",respective units,all,backend/app/contracts/research.py,II eq1 defaults
+experimental customers,15,customers,public case,C:/Universidad/Monitoria/DT_OpenDSS_cloud/data/research/ieee13/manifest.json,II; customers
+intervals complete,624,native intervals,daily,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; sum len(candidates[].steps)
+hours,24,configured,daily,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; request.hours
+step_minutes,30,configured,daily,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; request.step_minutes
+load_multiplier,0.6,configured,daily,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; request.load_multiplier
+voltage_min_pu,0.95,configured,daily,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; request.voltage_min_pu
+voltage_max_pu,1.06,configured,daily,docs\publication\EVIDENCE_FOR_DIGEST\canonical_controlled_results.json,III; request.voltage_max_pu
