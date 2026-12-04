@@ -1,0 +1,109 @@
+{
+  "created_at_utc": "2026-12-04T08:00:03.331314+00:00",
+  "date_local": "2026-12-04 America/Bogota",
+  "initial_commits": {
+    "motor": "f55c5827f4c3f95709a9711649f317f7076d3cd1",
+    "derms": "9faded8d77528cbb5e9b37b33f2262621185787d"
+  },
+  "local_code_commits_before_artifact_seal": {
+    "motor": "bc67255e8d7632a00f40bfc8aa8a8f2e33b84356",
+    "derms": "756b4cacc2f0a9c18d52282b567bd63472b26873"
+  },
+  "branches": {
+    "motor": "codex/motor-opendss-confiabilidad",
+    "derms": "codex/reliability-derms-tkg"
+  },
+  "aws_observed": {
+    "origin": "https://d25wustiq9433y.cloudfront.net",
+    "checked_at": "2026-12-04T07:47:13.256862+00:00",
+    "services": [
+      {
+        "name": "opendss-thesis-api",
+        "desired": 1,
+        "running": 1,
+        "pending": 0,
+        "task_definition": "opendss-thesis-api-manager:13",
+        "stable": true,
+        "images": [
+          {
+            "container": "api-manager",
+            "repository_tag": "opendss-thesis-api-manager:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+            "running_digests": [
+              "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+            ],
+            "digest_matches": true
+          }
+        ]
+      },
+      {
+        "name": "opendss-thesis-worker",
+        "desired": 3,
+        "running": 3,
+        "pending": 0,
+        "task_definition": "opendss-thesis-simulation-worker:12",
+        "stable": true,
+        "images": [
+          {
+            "container": "simulation-worker",
+            "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+            "git_tag_reference": "f55c582",
+            "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+            "running_digests": [
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+              "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+            ],
+            "digest_matches": true
+          }
+        ]
+      }
+    ],
+    "reference_scope": "ECS active task definition + actual running image digests compared with ECR tag; Git tag is deployment reference, not source attestation"
+  },
+  "preserved_user_dirty_file": "secrets/opendss.example.json; not included in commit or hash inputs",
+  "full_local_sql_rdf": "data/runtime/derms.sqlite; not packaged",
+  "historical_integrity": "6 digest files and35 prior review files verified unchanged",
+  "sealing_scope": "The next commit adds only this manifest and review ZIP. Hashes cover raw docs/cloud files and new annex; manifest/ZIP/ZIP hash excluded to avoid recursion. Git commits identify code independent of Windows line endings.",
+  "files_sha256": {
+    "docs/cloud/01_COMO_CONECTAR_AWS_DESDE_WINDOWS.md": "230318a554499d640f5a5587c1e612863964d9ba01b5681f0678791a39b3bc43",
+    "docs/cloud/02_EJECUCION_COMPLETA_DERMS_TKG_OLLAMA.md": "ae08206fc71fc6daa258fb6b3367fab6fe242813aaffa19adc0818c8ec9e30c4",
+    "docs/cloud/03_RESULTADOS_Y_LIMITACIONES.md": "bc8c58fc6a220cd7a70ec8b9fa3963c16d724eb9a2cb5454abfb6af2022fd26c",
+    "docs/cloud/04_DIAGNOSTICO_Y_RECUPERACION.md": "3f4e3bbf0eaf7973f3e8a5a3373c4566331bd059b244131bae45cb45e6fa8753",
+    "docs/cloud/05_CHECKLIST_USUARIO.md": "ac8c89e03d0cb44b84e93089223dafae8e5600c9ee10df8f019092b58b7d64c7",
+    "docs/cloud/ARCHIVOS_CAMBIADOS.csv": "d450a93faf4531708486e0bc1e9e1bc04f9902edfd8d18b49029a8e2aa0c8297",
+    "docs/cloud/evidence/acceptance_matrix.csv": "158c453bf0e23358f95e1ebfa7b114955bca478d83316ccc5502fd42ce36478d",
+    "docs/cloud/evidence/aws_readonly_final.json": "b6370f84073572c24c5c6389ddc6c141bc0594815b6fbda7e4fb6e49e970a191",
+    "docs/cloud/evidence/biome_output.txt": "2ccf940c3d7ff2d381bcfe35bec9b0b7f5504a2db39733c74364587471c30677",
+    "docs/cloud/evidence/closed_context_lookup.json": "6892fcf2ba018651b013d86c6f4fdda04ce4e0e6daec89ccf49c82121592e8e4",
+    "docs/cloud/evidence/cloud_all_summary.json": "5416ae2b63f63c3813fe57bdb6423f56ac800d409f57e3329604d014c4404950",
+    "docs/cloud/evidence/cloud_b0_summary.json": "575b9198f48fe8241679c81a31e84f6585fc455715dc53b6c1283db9c2c39d21",
+    "docs/cloud/evidence/DERMS_OPENAPI.json": "aee7b4ff38335f5552b0077b941a77a4925cd8db82d06ce3195dff63d98c396d",
+    "docs/cloud/evidence/derms_tests.xml": "48cee5a3b497927b0c190ef3957fb744541770680961ec06d02d2b8391a08058",
+    "docs/cloud/evidence/derms_tests_output.txt": "1f1b5b6dfc32fa5591479dabe215176095b3d5ca6c6bde60d7e71b565f693bcf",
+    "docs/cloud/evidence/driver_progress.json": "794281a56398398204b9f5a2d052f9797a6d6f83b9c1a5d150e84d9891e96555",
+    "docs/cloud/evidence/export_manifest.json": "f1a081d37fdf984ee501b2f05dce33168eb86092c71a927b3b42e05b0eaf80fb",
+    "docs/cloud/evidence/final_driver_summary.json": "50a42edf6ba5226e196044df4d77512230952d2a8b0d15d013d8a77ae1ec9dc1",
+    "docs/cloud/evidence/frontend_tests_output.txt": "664383499ec52c4db1b7c77a3bf3cbf28c7c36485b71cbfd68940a87ac6d1f80",
+    "docs/cloud/evidence/motor_tests.xml": "f4035769395dff6bc5cd796066c6696d18a4014868bd9e387914cc348b824936",
+    "docs/cloud/evidence/native_capabilities.json": "4faf4988c8f33facddcd7382d5628674e11d87dd699194c5439fb3c1f87fe81f",
+    "docs/cloud/evidence/native_physical_summary.json": "ba1d334583f574f56fd40c0598d2e2535f409320837e07bfd9a1f0c4ecb2444c",
+    "docs/cloud/evidence/native_preflight.json": "f314d236b348a906617e906fd61d695b5313214dd284dc7c7c05f62ec5224fb8",
+    "docs/cloud/evidence/native_result.json": "56b5e8b52db859924d44428cd3577dc037bb47c58e1853a54c22359e6cdd0f5b",
+    "docs/cloud/evidence/native_smoke_journal.json": "474199abe9299924e5af99e6c7cb9000ab519cd5a868f668e159c8b585db9e3b",
+    "docs/cloud/evidence/native_study_request.json": "c27c01aa31607421ff722c6506aecbd845dce5c64e0a6ce47ae06b05db4b3540",
+    "docs/cloud/evidence/ollama_aws_results.json": "0dfae6cd310ba058cb6f46aea7bd52b58e221e3c2f7261260622c45cfdd7c777",
+    "docs/cloud/evidence/ollama_environment.json": "4361ee043d4df0abf5873bd0d3b1f07a438db71959c7c235134585c67ffa1b25",
+    "docs/cloud/evidence/own_cloud_sessions_cleanup.json": "5845eb97c98210035d55d12de686fa63bac39bd6c6c33deec275900c8b74600e",
+    "docs/cloud/evidence/physical_checks.json": "a98cc5b37cd4f93b4a196a4556b0da82b6fbe110726d32a565a149a5ae675c75",
+    "docs/cloud/evidence/rdf_roundtrip.json": "ea820eddaa7fd48745c6039924795a5cc46088e6fe60470f3339d7694d689edf",
+    "docs/cloud/evidence/readonly_gate_acceptance.json": "ced9ea399145674a93ae96bba8c1cd3b678135c3cb9418d87a75df1ade3d5a1c",
+    "docs/cloud/evidence/regression.json": "3c17b77ab2cc3cb8939762f1aa2f77d0305b729c87092963907fc4700c517ff5",
+    "docs/cloud/evidence/ui_verification.json": "be1c303e80c45ca70ba6bafa7c7ace792dc0214eb8f176d08b19518c1e929b7e",
+    "docs/cloud/evidence/vite_build_output.txt": "fc3a013aa2dc66978a930a854b1b59fc63526a4524b2095f88dc344db7350bc9",
+    "docs/cloud/evidence/windows_cleanup.json": "a51df4ba619abe5d19b0cfd1c8953d2c73026d7c89ee6f27e3ff872e6998df29",
+    "docs/cloud/LEEME.md": "b5fef2e7893752b0d8c5c07f16f25361e0eb7de3fd5393f483c46107548767cd",
+    "docs/final_user_review/ANEXO_VALIDACION_AWS.md": "3e52e139116007c5574804a76113eb2cb06aad67b1ae59577f1560b2a8a989a5"
+  }
+}
