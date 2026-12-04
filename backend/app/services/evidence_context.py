@@ -24,6 +24,9 @@ def _safe_run_path(run_id: str) -> Path:
 
 def build_context(run: dict, step: int | None = None, store=None) -> dict:
     """Evidencia acotada con referencias; no afirma que el TKG haya optimizado."""
+    if store is not None and store.get_reliability_search(run["run_id"]):
+        from backend.app.services.research_rag import retrieve
+        return retrieve(store, run["run_id"])
     packet = evidence_packet(run, step)
     base = _safe_run_path(run["run_id"])
     selected = packet.get("step")

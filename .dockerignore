@@ -1,0 +1,12 @@
+**/.git
+**/.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+data/runtime
+results
+.env
+secrets/*
+!secrets/opendss.example.json
+!secrets/ollama.example.json
+docs/publication

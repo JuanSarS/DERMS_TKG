@@ -23,6 +23,8 @@ VARIABLES = (
 
 def tariff(scenario: dict, index: int) -> float:
     setting = scenario["tariff"]
+    if "buy_prices_aud_per_kwh" in setting:
+        return float(setting["buy_prices_aud_per_kwh"][index])
     return (
         setting["buy_peak_aud_per_kwh"]
         if setting["peak_start_slot"] <= index < setting["peak_end_slot"]

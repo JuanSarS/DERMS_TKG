@@ -165,6 +165,8 @@ async def explain_reliability_search(request_id: str, s=Depends(services)):
     evidence = {"request_id": request_id, "source_kind": "ASSUMED", "status": result.get("status"),
                 "best_candidate_id": result.get("best_candidate_id"), "candidates": candidates,
                 "rdf_available": bool(result.get("evidence_nquads")), "selection_scope": "BEST_EVALUATED_NOT_GLOBAL"}
+    from backend.app.services.research_rag import sql_claims
+    evidence["claims"] = sql_claims(result, request_id)
     answer = await Ollama().explain(evidence, "Explique las decisiones e índices con evidencia y limitaciones.")
     return {"evidence": evidence, "explanation": answer}
 

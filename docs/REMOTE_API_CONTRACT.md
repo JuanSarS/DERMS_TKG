@@ -8,3 +8,11 @@
 - `GET /simulations/{id}/results`: `steps[]` con `converged`, `total_kw`, `min_voltage_pu`, etc. Este GET es la autoridad del cierre válido.
 - La subida `POST /models/upload` requiere admin y modelos personalizados, pero no se usa para presentar BESS como verificada sin prueba explícita.
 - La URL más reciente suministrada por el usuario: `https://d2u0styn2zl3g5.cloudfront.net`. **La conectividad real debe comprobarse desde su entorno; la presencia del código no prueba despliegue.**
+
+
+## Estudios multirrecurso research/v1
+
+API aditiva y límites documentados en [FINAL_ACCEPTANCE](release/FINAL_ACCEPTANCE.md).
+POST portfolios consume estado y física del motor, persiste resultados RDF/SQL;
+los índices de confiabilidad son posteriores. Modelo y upload conservan validación
+y autorización nativa, sin DSS arbitrario.
