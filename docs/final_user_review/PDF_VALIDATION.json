@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "digest": {
+    "pages": 4,
+    "bytes": 44941,
+    "anonymous_metadata": true,
+    "visual_inspection": "All 4 rendered pages inspected",
+    "source": "digest.tex and references.bib",
+    "publication": "USER_REVIEW_ONLY; NOT_SUBMITTED"
+  },
+  "technical_report": {
+    "pages": 14,
+    "bytes": 40678,
+    "visual_inspection": "All page content inspected; updated page13 and final glossary14 rechecked"
+  },
+  "windows_guide": {
+    "pages": 14,
+    "bytes": 38283,
+    "visual_inspection": "All page content inspected; corrected footer rechecked",
+    "copy_commands_from": "GUIA_PRUEBAS_Y_OPERACION_WINDOWS.md"
+  },
+  "text_checks": "All pages >150 extracted characters; no Unicode replacement/mojibake patterns",
+  "docx": "NOT_DELIVERED; no validated Word/LibreOffice renderer for fidelity check"
+}

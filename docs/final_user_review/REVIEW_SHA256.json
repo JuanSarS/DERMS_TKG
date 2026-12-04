@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-04T03:21:46.608370+00:00",
+  "code_and_document_commits_before_manifest": {
+    "motor": "f3746dc6d81b5ebbbe01b1e98ff66c69d45e1e6a",
+    "derms": "8ea6160eb06dfdf48ba1623f129bc7ec5e0408d7"
+  },
+  "scope": "Manifest/package commit follows these revisions; manifest excludes itself, ZIP and ZIP hash to avoid recursion. No credentials/SQLite/NQ are packaged.",
+  "files": {
+    "docs/final_user_review/COMANDOS_GUIA_VERIFICADOS.csv": "2673295ce62a42ef85744fc824de736adc7ee6eebf76ebf459af89a15a2c12d7",
+    "docs/final_user_review/DERMS_OPENAPI.json": "a55568758fc96ff72745767ae0fcd930073cf0e462ee0211d94b5cd843aa8577",
+    "docs/final_user_review/derms_tests.xml": "2c8e46aaab91791245645676a7dda793948df4311282db58c20140880c0000c0",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/biome.log": "2ea17dd84e88416413844718a9a570b4a1b23f91f3744a3edcfe23fc03be31c4",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/capabilities.json": "4faf4988c8f33facddcd7382d5628674e11d87dd699194c5439fb3c1f87fe81f",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/cleanup.json": "b9218e8aa2a13ac90a2c673a7a7c3d1c6fc08c0c6f948b263c6a1c7846782a7f",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/commands_log.json": "740d7c9d37c6513d134c72f30c8eeca8104a301853b86d4933721a561a194d9d",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/controlled_summary.json": "981adc021a60f1147d84a27728ee597f6481a4cdfa373065a639642a96195b33",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/explanation.json": "ea6aba0529c06297d440093848171ad95a9a699183c0d1afa22f74bc70f36445",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/frontend_tests.log": "e68a7bdaa2dfc88a7c1d32a658d812fced3ed6280437f2f639d54632b66b3545",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/initial_storage.json": "3a1e93e763db5c2bb15fa271ec297a5748ab8917828946726da2b4278e3dbb83",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/manual_electrical.json": "4de83bf4233cd72a3dfc7e2de33a0134e051f4881f0d9141f164a72d75b2fc3b",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/missing_model_data.json": "22eca62800757c94868739c696515130da74d9ff158f08fdf90f00743b6ad775",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/native_series.json": "9de013e2be8ec65d07f8a646a4e403e82d46ee1230f6b8ef63d2daf38e70e8db",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/native_study_request.json": "5e6d165165d9e6ec8ead9e0e8643f43d70d1a033be181b495fa87b0bb25233e6",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/no_data.json": "5015c8378f9225ccc024a963291161d9f5b5e273a0dd8d3ac370d24a57eb454a",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/no_feasible_summary.json": "f9169008d514737781fc140534a8265b3da19cfcbee6468763f9ae5582d9422d",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/ollama_repeated_real.json": "8f24c926726e240d55ea1f8a481119a22a78e33bcaa4742fb28c20de7852b235",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/preflight.json": "8de40959f8137fa75926ac89b3e1a982b9a3ddb94f359fbb4bbf4c543a554646",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/pytest_final.log": "0101d13937e3e85f06a488091ac5f532232b81ecc7b0fb2b81f1f7ea6d0a93e2",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/rdf_asof.json": "db3fd705a579ccb853c693bb6da86bb046018e7f0ee387235c6bf7a4642276cf",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/session_storage_unchanged.json": "3a1e93e763db5c2bb15fa271ec297a5748ab8917828946726da2b4278e3dbb83",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/UI_VERIFICATION.json": "933ce1e370e7fa364093c894ec1afa171dd6163f6036253daf161e4b41552875",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/vite_build_final.log": "fedea9dcf14a2ac55cb3e340bd8cb4117483fc8f18f428dd1b73ae0bc206a4e6",
+    "docs/final_user_review/EVIDENCIAS_MANUALES/window_changed_summary.json": "1d78037b19a2d59be35ce2092d108aa7e3f2112cbb856ce6bfac5b5fc1a1254e",
+    "docs/final_user_review/GUIA_PRUEBAS_Y_OPERACION_WINDOWS.md": "659619f525382165977ec7f185d19f487ee605df6f5ad5427c0f5dea6f5cacd3",
+    "docs/final_user_review/GUIA_PRUEBAS_Y_OPERACION_WINDOWS.pdf": "dc5076c939411679183cd6f365be307c9c5eccf6a71f2c91b453ca3131b9f281",
+    "docs/final_user_review/INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.md": "f44a4a2de86a5810df6ed535d76a5a70e8c2f1f3c47bbbc49ceb4ae737a8fd2b",
+    "docs/final_user_review/INFORME_TOTAL_DEL_PROTOTIPO_OPENDSS_DERMS_TKG.pdf": "c4955c9498c49c88c43ba94786a1440fe256d0506701d7187643fb1983bb0bff",
+    "docs/final_user_review/LEEME_ENTREGA.md": "9530f19a8e03d1013d072bedcc5525afca24e636cd62ea56c0de9d364d28fe0d",
+    "docs/final_user_review/MAPA_CODIGO_Y_ENDPOINTS.md": "1b0d90544976f5eefe0ac3532d736d9d344ae5213fbe01aa024c707ee5e76f58",
+    "docs/final_user_review/MATRIZ_TRAZABILIDAD_Y_LIMITACIONES.csv": "08a77dd3633a6694ed0fa040c684527d7ec538c9e360bba5e0428e89c7ffc44a",
+    "docs/final_user_review/MOTOR_OPENAPI.json": "619facc1ad8dfdbc7ba41d7b9541104be8642c7fbb02104ac00c6dffa7214a96",
+    "docs/final_user_review/PDF_VALIDATION.json": "21052eb764891953d4671d1215d51f6c12a5fd667f8bed286753b3b5dc2c1551",
+    "docs/final_user_review/REGRESION_FINAL.json": "fdb31b85dc2067e85af9f51b57037469154fa5d8e37d5d79a916d45e13e007a5"
+  },
+  "digest_files": {
+    "digest.log": "815cf65c3ec7bb700c0d1a75d657cd01439fa993b91860c639836caeb7fa3532",
+    "digest.pdf": "0caa797fa2faffb15e61b59112b1d87578d0b75c01f9c4e32d03147c1952d9d6",
+    "digest.tex": "5e491153efaddf85143337c046ebf2e49c8254a113a9d44562c9314ee7960bfc",
+    "DIGEST_FACT_CHECK.csv": "9e1c05dec175f955c8f8e3c6293ca38a2dd6d1be620456e0b66a5cec5c898d80",
+    "DIGEST_SHA256.json": "0843b111a7783f5e90e2e6409b5f4fea69b6fbf02b2e126a4bb4e1988ee3ae48",
+    "DIGEST_VALIDATION.md": "940772701c1ea59def7bfc5215a742bdd1fba8ee981ba2846d69590a58c74671",
+    "IASAM2027_Digest_Template_Overleaf.pdf": "3c4b0bcb3efba2fd1dfb57eca313dee4b0cde20ab08adc277e2bbfd4b0fc6ea3",
+    "IASAM2027_Digest_Template_Word.docx": "387ec7b9aa80b7089c06159c3abfc7bdc1dbc3a22e252854c63dcbdae10799bf",
+    "references.bib": "9d81445c742d01065f65663304553b693952aca23fd87885885940731311d9d2"
+  },
+  "local_persistence_not_packaged": {
+    "path": "C:\\Universidad\\Maestria\\DERMS_TKG_reliability\\data\\runtime\\review_checked\\store.sqlite",
+    "sha256": "9d3015c4f3444891cb8490b2627f89fdc7d141e9a97909c13547be3befb24fe6"
+  }
+}
