@@ -5,14 +5,48 @@ const instances = new Map();
 
 export function drawSeries(canvas, rows, title, fields, options = {}) {
   if (!canvas) return;
-  const { labelKey = "step", ...chartOptions } = options;
+  const {
+    labelKey = "step",
+    xTitle = "Paso",
+    yTitle = "Valor",
+    timeOffsetMinutes = null,
+    ...chartOptions
+  } = options;
+  const temporal = labelKey === "timestamp";
+  const clock = (value, full = false) =>
+    new Intl.DateTimeFormat("es-CO", {
+      timeZone: "UTC",
+      day: "2-digit",
+      month: "short",
+      ...(full ? { year: "numeric" } : {}),
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).format(new Date(Number(value) + (timeOffsetMinutes ?? 0) * 60000));
+  const times = temporal ? rows.map((r) => Date.parse(r[labelKey])).filter(Number.isFinite) : [];
+  const span = times.length ? Math.max(...times) - Math.min(...times) : 0;
+  const tickStep =
+    span <= 2 * 3600000
+      ? 1800000
+      : span <= 6 * 3600000
+        ? 3600000
+        : span <= 24 * 3600000
+          ? 6 * 3600000
+          : span <= 72 * 3600000
+            ? 12 * 3600000
+            : 24 * 3600000;
   const old = instances.get(canvas.id);
   if (old) old.destroy();
   const colors = ["#3cb5e6", "#4bd49d", "#edb65d", "#c89ff6", "#ef7d78"];
   const datasets = fields.map((field, i) => ({
     label: field.label,
-    data: rows.map((r) => r[field.key] ?? null),
-    borderColor: colors[i % colors.length],
+    data: rows.map((r) =>
+      temporal ? { x: Date.parse(r[labelKey]), y: r[field.key] ?? null } : (r[field.key] ?? null),
+    ),
+    borderColor: field.color ?? colors[i % colors.length],
+    borderDash: field.dashed ? [6, 4] : [],
+    hideLegend: field.hideLegend ?? false,
+    legendGroup: field.color ?? i,
     pointRadius: 0,
     tension: 0.17,
     borderWidth: 2,
@@ -26,10 +60,51 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
       maintainAspectRatio: false,
       animation: false,
       plugins: {
-        legend: { labels: { color: "#cbd7e4" } },
-        title: { display: true, text: title, color: "#e8f0fb" },
+        legend: {
+          labels: {
+            color: "#cbd7e4",
+            filter: (item, data) => !data.datasets[item.datasetIndex].hideLegend,
+          },
+          onClick: (_event, item, legend) => {
+            const chart = legend.chart;
+            const group = chart.data.datasets[item.datasetIndex].legendGroup;
+            const visible = chart.isDatasetVisible(item.datasetIndex);
+            chart.data.datasets.forEach((d, i) => {
+              if (d.legendGroup === group) chart.setDatasetVisibility(i, !visible);
+            });
+            chart.update();
+          },
+        },
+        title: { display: true, text: title, color: "#e8f0fb", font: { size: 15 } },
+        tooltip: {
+          callbacks: {
+            title: (items) =>
+              temporal && items.length ? clock(items[0].parsed.x, true) : items[0]?.label,
+            label: (item) =>
+              `${item.dataset.label}: ${item.parsed.y === null ? "Sin dato" : new Intl.NumberFormat("es-CO", { maximumFractionDigits: 4 }).format(item.parsed.y)} ${yTitle.match(/\(([^)]+)\)/)?.[1] ?? ""}`,
+          },
+        },
       },
-      scales: { x: { ticks: { color: "#8997ae" } }, y: { ticks: { color: "#8997ae" } } },
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        x: {
+          type: temporal ? "linear" : "category",
+          ...(temporal && times.length ? { min: Math.min(...times), max: Math.max(...times) } : {}),
+          title: { display: true, text: xTitle, color: "#cbd7e4" },
+          ticks: {
+            color: "#8997ae",
+            maxTicksLimit: 6,
+            maxRotation: 0,
+            ...(temporal ? { callback: (v) => clock(v), stepSize: tickStep } : {}),
+          },
+          grid: { color: "#213247" },
+        },
+        y: {
+          title: { display: true, text: yTitle, color: "#cbd7e4" },
+          ticks: { color: "#8997ae" },
+          grid: { color: "#213247" },
+        },
+      },
       ...chartOptions,
     },
   });

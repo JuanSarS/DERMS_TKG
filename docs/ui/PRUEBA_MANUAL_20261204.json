@@ -1,0 +1,51 @@
+{
+  "date_local": "2026-12-04",
+  "scope": "Frontend only: main.js,study.js,charts.js,app.css; no backend changes",
+  "verification": "Manual browser/CUA; no pytest/motor regression or standalone native smoke rerun",
+  "saved_aws_comparison": "27458866-681b-49d6-a5d6-84f9cef0840f",
+  "new_run_from_ui": "5675fcb6-7b51-4589-83fc-fad3371e6437",
+  "new_run_hours": 1,
+  "new_run_candidates": 6,
+  "feasible": 5,
+  "rejected": 1,
+  "winning_J": 0.16472265572537043,
+  "checks": {
+    "three_current_navigation_sections": "PASS",
+    "scenario_meanings_in_Spanish": "PASS",
+    "compact_cards_instead_of_visible_JSON": "PASS",
+    "eight_overlaid_charts": "PASS",
+    "actual_time_range_and_axis_units": "PASS; 1Jan00:00 to2Jan00:00 UTC-05 for saved24h",
+    "battery_and_line_transformer_selectors": "PASS;Storage.central andLine.650632",
+    "model_preflight_form": "PASS;READY15customers3Storage",
+    "short_execution_and_progress": "PASS",
+    "reload_saved_study": "PASS",
+    "candidate_scoped_RDF_table": "PASS;4facts for selectedB0-all at00:30",
+    "Ollama_readable_explanation": "PASS;real model cited J of new run",
+    "CSV_download_browser": "PASS",
+    "PNG_and_JSON_browser_download": "NOT_RUN in this UI adjustment; links available"
+  },
+  "download": {
+    "path": "C:\\Users\\juand\\Downloads\\portfolio.csv",
+    "bytes": 819,
+    "sha256": "ace2179e70a5033e4a4e5e054589b2ee9fc3e960fbef0e0b5b71ae6c156335ce",
+    "rows": 6,
+    "winner_row": {
+      "candidate_id": "B0-all",
+      "control": "B0",
+      "job_id": "09a6cf80-7cc1-439d-9e64-bf0be4dc4319",
+      "status": "FEASIBLE_OBSERVED",
+      "J_dimensionless": "0.16472265572537043",
+      "SAIDI_h_customer_year": "0.4809091477272729",
+      "SAIFI_interruptions_customer_year": "0.15830304924242428"
+    }
+  },
+  "build": "Vite PASS;13modules;existing >500kB chunk warning",
+  "services_left_running": {
+    "frontend": 5173,
+    "backend": 8088,
+    "ollama": 11434,
+    "motor": "AWS HTTPS; no local worker"
+  },
+  "startup_pid_directory": "data/runtime/cloud_validation/ui_friendly_20261204",
+  "no_push_or_deploy": true
+}

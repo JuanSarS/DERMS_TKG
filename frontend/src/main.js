@@ -1,58 +1,49 @@
-/** Punto de entrada del laboratorio. Navegación SPA pequeña sin framework pesado. */
 import "./styles/tokens.css";
 import "./styles/app.css";
 import { api } from "./api.js";
-import { statusBar } from "./components/status_bar.js";
-import { closeLive } from "./live.js";
-import { dermsPage } from "./pages/derms.js";
-import { experimentsPage } from "./pages/experiments.js";
-import { graphPage } from "./pages/graph.js";
-import { reliabilityPage } from "./pages/reliability.js";
 import { studyPage } from "./pages/study.js";
-import { update } from "./state.js";
 
 const app = document.getElementById("app");
 app.innerHTML = `<header class="shell-header"><div class="brand"><div class="brand-icon">⬡</div>
-   <div><b>DERMS <span>TKG</span> POWER LAB</b><small>Tesis II · Plataforma experimental</small></div></div>
-   <nav aria-label="Navegación principal"><button data-page="study">Estudio DERMS</button><button data-page="derms">DERMS y QSTS</button>
-     <button data-page="graph">Explorador TKG</button>
-     <button data-page="reliability">Confiabilidad</button>
-     <button data-page="experiments">Experimentos</button></nav><div class="header-note">IEEE13 · RDF/CIM</div></header>
-   <div id="statusBar" class="status-shell"></div><div class="page" id="page"></div>
-   <footer>OpenDSS remoto mediante REST/WSS · datos reales, simulados y derivados identificados · sin control físico</footer>`;
-
-async function navigate(page) {
-  closeLive();
-  update({ page, error: "" });
-  for (const tab of app.querySelectorAll("nav button"))
-    tab.classList.toggle("active", tab.dataset.page === page);
-  const root = app.querySelector("#page");
-  root.innerHTML = `<p class="muted">Preparando laboratorio...</p>`;
-  try {
-    if (page === "study") await studyPage(root);
-    else if (page === "derms") await dermsPage(root);
-    else if (page === "graph") await graphPage(root);
-    else if (page === "reliability") await reliabilityPage(root);
-    else await experimentsPage(root);
-  } catch (error) {
-    root.innerHTML = `<section class="card warning"></section>`;
-    root.firstChild.textContent = error.message;
-  }
-}
-
-app.querySelectorAll("nav button").forEach((tab) => {
-  tab.addEventListener("click", () => navigate(tab.dataset.page));
+<div><b>DERMS <span>TKG</span></b><small>Decisiones verificadas con OpenDSS</small></div></div>
+<nav aria-label="Navegación principal"><button class="active" data-section="setupSection">Preparar simulación</button><button data-section="resultsSection">Comparar resultados</button><button data-section="evidenceSection">Conocimiento y explicación</button></nav>
+</header><div id="statusBar" class="status-shell" aria-live="polite"></div><main class="page" id="page"></main>
+<footer>Prototipo experimental · OpenDSS calcula la física · DERMS coordina las decisiones</footer>`;
+app.querySelectorAll("nav button").forEach((button) => {
+  button.onclick = () => {
+    app
+      .querySelectorAll("nav button")
+      .forEach((item) => item.classList.toggle("active", item === button));
+    document
+      .getElementById(button.dataset.section)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 });
 async function refreshStatus() {
+  const target = app.querySelector("#statusBar");
   try {
     const data = await api.status();
-    update({ status: data });
-    app.querySelector("#statusBar").innerHTML = statusBar(data);
-  } catch (error) {
-    app.querySelector("#statusBar").textContent =
-      `El servidor local no responde: ${error.message}. No se borran datos confirmados.`;
+    const motor = data.remote?.state === "HEALTHY";
+    const llm = data.llm?.status === "READY";
+    target.replaceChildren();
+    for (const [text, ready] of [
+      [motor ? "● Motor eléctrico conectado" : "● Motor sin conexión", motor],
+      [llm ? "● Ollama disponible" : "Ollama no disponible", llm],
+    ]) {
+      const badge = document.createElement("span");
+      badge.className = `state-pill ${ready ? "success" : "danger"}`;
+      badge.textContent = text;
+      target.append(badge);
+    }
+    const help = document.createElement("span");
+    help.className = "muted small";
+    help.textContent = "Los estudios y sus evidencias se conservan aunque cierres la interfaz.";
+    target.append(help);
+  } catch {
+    target.textContent =
+      "El backend local no responde. Inicia la plataforma; tus estudios guardados se conservan.";
   }
 }
 await refreshStatus();
-await navigate("study");
+await studyPage(app.querySelector("#page"));
 setInterval(refreshStatus, 15000);

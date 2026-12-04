@@ -345,3 +345,296 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* Flujo vigente: preparar, comparar y comprender. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+.study-card {
+  margin-bottom: 22px;
+  padding: 24px;
+}
+.study-card h2 {
+  margin: 4px 0 8px;
+  font-size: 23px;
+  letter-spacing: -0.4px;
+}
+.connection-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #102d35;
+  border: 1px solid #275b5d;
+  border-radius: 12px;
+  margin: 16px 0 4px;
+}
+.connection-summary strong {
+  color: var(--green);
+}
+.connection-summary small {
+  color: var(--muted);
+}
+.scenario-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.scenario-cards article {
+  background: #122438;
+  border: 1px solid var(--border);
+  border-top: 3px solid #44bde8;
+  border-radius: 12px;
+  padding: 18px;
+}
+.scenario-cards article:nth-child(2) {
+  border-top-color: #efb45e;
+}
+.scenario-cards article:nth-child(3) {
+  border-top-color: #54d6aa;
+}
+.scenario-cards h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.scenario-cards h3 small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.scenario-cards p {
+  color: #b7c9db;
+  font-size: 13px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  margin: 22px 0;
+}
+.form-grid label,
+.plot-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+}
+.form-grid input,
+.form-grid select,
+.plot-controls select {
+  width: 100%;
+  min-height: 44px;
+}
+.form-wide {
+  grid-column: 1 / -1;
+}
+.action-row {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.grow {
+  flex: 1;
+  min-width: 240px;
+}
+.button-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+.study-notice {
+  padding: 13px 16px;
+  border-radius: 10px;
+  border-left: 3px solid var(--cyan);
+  background: #122a3b;
+  margin: 16px 0;
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.metric-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  background: #0e1d2e;
+  border-radius: 10px;
+}
+.metric-tile span,
+.metric-tile small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.metric-tile strong {
+  font-size: 21px;
+}
+.score {
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 700;
+  margin: 14px 0;
+}
+.plot-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 26px 0 12px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0d1c2d;
+}
+.comparison-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+.comparison-plot {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: #0c1b2c;
+  border-radius: 12px;
+  padding: 14px 10px;
+}
+.plot-canvas {
+  position: relative;
+  height: 300px;
+  min-width: 0;
+}
+.comparison-plot figcaption {
+  font-size: 11px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.technical {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.technical pre {
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.study-card details {
+  margin-top: 16px;
+}
+.study-card summary {
+  cursor: pointer;
+  padding: 9px 0;
+}
+.empty-state {
+  padding: 28px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+}
+.study-card [hidden] {
+  display: none !important;
+}
+.study-card #knowledgeOutput:empty,
+.study-card #explainOutput:empty,
+.study-card #caseSummary:empty {
+  display: none;
+}
+#knowledgeOutput:not(:empty),
+#explainOutput:not(:empty) {
+  padding: 18px;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0d1d2c;
+}
+.explanation-answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.study-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.study-card td,
+.study-card th {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.study-card th {
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .scenario-cards {
+    grid-template-columns: 1fr;
+  }
+  .comparison-charts {
+    grid-template-columns: 1fr;
+  }
+  .shell-header {
+    gap: 12px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .form-grid,
+  .plot-controls {
+    grid-template-columns: 1fr;
+  }
+  .study-card {
+    padding: 17px;
+  }
+  .page {
+    padding: 16px 12px;
+  }
+  .plot-canvas {
+    height: 290px;
+  }
+}
+.result-scenarios article > p:first-of-type {
+  min-height: 42px;
+}
+.connection-summary span {
+  overflow-wrap: anywhere;
+}
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+html {
+  scroll-padding-top: 110px;
+}
+@media (max-width: 600px) {
+  .page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  html {
+    scroll-padding-top: 180px;
+  }
+}
