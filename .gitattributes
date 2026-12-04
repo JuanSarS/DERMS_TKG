@@ -1,1 +1,6 @@
 frontend/** text eol=lf
+
+# Evidence hashes describe exact bytes, including CSV line endings and PDF offsets.
+docs/publication/EVIDENCE_FOR_DIGEST/** -text
+*.pdf binary
+*.zip binary

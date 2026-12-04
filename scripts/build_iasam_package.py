@@ -266,7 +266,7 @@ def main():
     )
     comparison.add(
         String(
-            55,
+            150,
             255,
             "; ".join(f"{c['control']}: {c['assessment']['objective']:.6f}" for c in best),
             fontSize=8,
