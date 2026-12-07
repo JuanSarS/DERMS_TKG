@@ -1,0 +1,15 @@
+{
+  "audit": "SOURCE_AUDIT.md",
+  "audit_sha256": "61105d99f32101cfcafafe3e210036dbdf92b550f93e8cdaa92a40865d91b2fb",
+  "original_references": [
+    "https://doi.org/10.1049/iet-gtd.2013.0085",
+    "https://doi.org/10.1109/PTC.2017.7980857",
+    "https://doi.org/10.1109/GridEdge54130.2023.10102733",
+    "https://standards.ieee.org/ieee/C57.91/7163/",
+    "https://standards.ieee.org/ieee/286/10207/",
+    "https://opendss.epri.com/DoReliabilityCalc.html",
+    "https://opendss.epri.com/FaultRate.html"
+  ],
+  "coefficients": "UNCALIBRATED_SENSITIVITY",
+  "private_manuscript_extraction": "data/runtime/case_c/manuscript_extraction.json (not redistributed)"
+}

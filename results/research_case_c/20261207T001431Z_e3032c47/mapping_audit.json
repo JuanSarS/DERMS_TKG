@@ -1,0 +1,18 @@
+{
+  "policy": "DEPLOYED_EQ4_ANNUAL_RATE_ASSUMPTION",
+  "calibrated": false,
+  "zero_stress_increment": 0,
+  "nonnegative_increment": true,
+  "monotonic_with_exposure_hours_at_fixed_band": true,
+  "monotonic_with_utilization": {
+    "LOW": false,
+    "NOMINAL_ASSUMED": false,
+    "HIGH": true
+  },
+  "counterexample": {
+    "u_1.05_kappa": 5e-06,
+    "u_1.20_nominal_kappa": 2.55e-06
+  },
+  "reason": "Unpublished 0-10% band uses slight_upper_bound; preserve deployed mapping and disclose discontinuity",
+  "decision": "Do not claim calibrated or generally monotonic thermal failure model; no feasible C2 was found"
+}

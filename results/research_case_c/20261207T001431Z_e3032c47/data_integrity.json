@@ -1,0 +1,74 @@
+[
+  {
+    "job_id": "22643538-5eb9-4504-b82c-0ae1174e6393",
+    "candidate_id": "area_a",
+    "sensitivity": "NOMINAL_ASSUMED",
+    "native_steps": 8760,
+    "sha256": "26d810b36d26f7c224b9eaeb5a84878b972750896b016d70f50717c5fa71dfbd",
+    "status": "PASS"
+  },
+  {
+    "job_id": "bc13d7cb-c66b-41b3-9eac-b169bc588017",
+    "candidate_id": "area_b",
+    "sensitivity": "HIGH",
+    "native_steps": 8760,
+    "sha256": "9a5f5b0f05ca7b80aba115bd1681457e8a96f6cb78f39695eeb42feb26907044",
+    "status": "PASS"
+  },
+  {
+    "job_id": "1438cd62-bd3d-4844-b199-dbd21b8c6dcf",
+    "candidate_id": "area_b",
+    "sensitivity": "LOW",
+    "native_steps": 8760,
+    "sha256": "00f12b4fd49f1256585cedfedfc80887440733a5813024a3707cb41453bd8672",
+    "status": "PASS"
+  },
+  {
+    "job_id": "46a035c0-07e7-4c79-90fe-35355605dfeb",
+    "candidate_id": "area_b",
+    "sensitivity": "NOMINAL_ASSUMED",
+    "native_steps": 8760,
+    "sha256": "636a711e8e4542e42058af250127108c759371e6e07c06bf9efc213ea4fbdf01",
+    "status": "PASS"
+  },
+  {
+    "job_id": "71e6ffe5-3948-4082-a3b9-ce91a4a2a30c",
+    "candidate_id": "central",
+    "sensitivity": "NOMINAL_ASSUMED",
+    "native_steps": 8760,
+    "sha256": "560215da8bc762a0f37fe8b4ed5d06cdf34fb0588908c46c7465d6cd10f75cf1",
+    "status": "PASS"
+  },
+  {
+    "job_id": "72e6a2e3-828e-4da0-8224-a6390dc275fb",
+    "candidate_id": "combined",
+    "sensitivity": "NOMINAL_ASSUMED",
+    "native_steps": 8760,
+    "sha256": "77c4e7d6fba16a65ced15685333e0f7006efda4e7f0c6e8baa57f9c8be6f8fda",
+    "status": "PASS"
+  },
+  {
+    "job_id": "10b907bf-9d22-411b-86af-e3b6d699c3ff",
+    "candidate_id": "idle",
+    "sensitivity": "HIGH",
+    "native_steps": 8760,
+    "sha256": "2c75e70b9092be50b27526d9b7f1a8ce377179701526f8ba0843fc12b69afd6d",
+    "status": "PASS"
+  },
+  {
+    "job_id": "c2bca673-6c6f-404b-bd04-9cf0eec7a79d",
+    "candidate_id": "idle",
+    "sensitivity": "LOW",
+    "native_steps": 8760,
+    "sha256": "690dd230ca8f226d5b10ea738d302fd74f0b4f375e969ce9b9f1f1ae366ea25e",
+    "status": "PASS"
+  },
+  {
+    "job_id": "edcaeff9-508e-4ad3-bed2-867496cb556e",
+    "candidate_id": "idle",
+    "sensitivity": "NOMINAL_ASSUMED",
+    "native_steps": 8760,
+    "sha256": "cf5b1b8979b340213a5970e9a4c778fb2294cdefc6d8f9ea0f800ef02b3b841c",
+    "status": "PASS"
+  }
+]

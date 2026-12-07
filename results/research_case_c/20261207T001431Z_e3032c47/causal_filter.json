@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-07T00:22:38.563480+00:00",
+  "baseline_step": 1,
+  "baseline_series": "idle_NOMINAL_ASSUMED/series.jsonl",
+  "event_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/baseline-observation/20261207T001431Z_e3032c47",
+  "utilization": 1.0598634110237397,
+  "candidates_not_yet_submitted": [
+    "combined"
+  ],
+  "purpose": "Re-evaluate RDF gate using actual baseline overload before subsequent native jobs"
+}

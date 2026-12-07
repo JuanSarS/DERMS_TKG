@@ -1,0 +1,68 @@
+{
+  "trace_complete": true,
+  "paths": [
+    {
+      "candidate_id": "area_a",
+      "job_id": "22643538-5eb9-4504-b82c-0ae1174e6393",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/22643538-5eb9-4504-b82c-0ae1174e6393",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/22643538-5eb9-4504-b82c-0ae1174e6393",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/22643538-5eb9-4504-b82c-0ae1174e6393"
+    },
+    {
+      "candidate_id": "area_b",
+      "job_id": "bc13d7cb-c66b-41b3-9eac-b169bc588017",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/bc13d7cb-c66b-41b3-9eac-b169bc588017",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/bc13d7cb-c66b-41b3-9eac-b169bc588017",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/bc13d7cb-c66b-41b3-9eac-b169bc588017"
+    },
+    {
+      "candidate_id": "area_b",
+      "job_id": "1438cd62-bd3d-4844-b199-dbd21b8c6dcf",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/1438cd62-bd3d-4844-b199-dbd21b8c6dcf",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/1438cd62-bd3d-4844-b199-dbd21b8c6dcf",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/1438cd62-bd3d-4844-b199-dbd21b8c6dcf"
+    },
+    {
+      "candidate_id": "area_b",
+      "job_id": "46a035c0-07e7-4c79-90fe-35355605dfeb",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/46a035c0-07e7-4c79-90fe-35355605dfeb",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/46a035c0-07e7-4c79-90fe-35355605dfeb",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/46a035c0-07e7-4c79-90fe-35355605dfeb"
+    },
+    {
+      "candidate_id": "central",
+      "job_id": "71e6ffe5-3948-4082-a3b9-ce91a4a2a30c",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/71e6ffe5-3948-4082-a3b9-ce91a4a2a30c",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/71e6ffe5-3948-4082-a3b9-ce91a4a2a30c",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/71e6ffe5-3948-4082-a3b9-ce91a4a2a30c"
+    },
+    {
+      "candidate_id": "combined",
+      "job_id": "72e6a2e3-828e-4da0-8224-a6390dc275fb",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/72e6a2e3-828e-4da0-8224-a6390dc275fb",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/72e6a2e3-828e-4da0-8224-a6390dc275fb",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/72e6a2e3-828e-4da0-8224-a6390dc275fb"
+    },
+    {
+      "candidate_id": "idle",
+      "job_id": "10b907bf-9d22-411b-86af-e3b6d699c3ff",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/10b907bf-9d22-411b-86af-e3b6d699c3ff",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/10b907bf-9d22-411b-86af-e3b6d699c3ff",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/10b907bf-9d22-411b-86af-e3b6d699c3ff"
+    },
+    {
+      "candidate_id": "idle",
+      "job_id": "c2bca673-6c6f-404b-bd04-9cf0eec7a79d",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/c2bca673-6c6f-404b-bd04-9cf0eec7a79d",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/c2bca673-6c6f-404b-bd04-9cf0eec7a79d",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/c2bca673-6c6f-404b-bd04-9cf0eec7a79d"
+    },
+    {
+      "candidate_id": "idle",
+      "job_id": "edcaeff9-508e-4ad3-bed2-867496cb556e",
+      "run_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/native-run/edcaeff9-508e-4ad3-bed2-867496cb556e",
+      "observation_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/overload/edcaeff9-508e-4ad3-bed2-867496cb556e",
+      "mapping_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/rate-mapping/edcaeff9-508e-4ad3-bed2-867496cb556e"
+    }
+  ]
+}
