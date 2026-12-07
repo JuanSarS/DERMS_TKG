@@ -1,0 +1,8 @@
+{
+  "job_id": "edcaeff9-508e-4ad3-bed2-867496cb556e",
+  "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+  "status": "RUNNING",
+  "completed_steps": 0,
+  "scenario": "idle",
+  "request_sha256": "7af1fcd6f87d01185a0fde3de513a7681d650f92da03739f6aaac60ec478ed59"
+}

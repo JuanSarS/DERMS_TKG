@@ -1,0 +1,7 @@
+﻿candidate_id,uri,admissible,rejection_reason,event_uri
+idle,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/candidate/20261207T001431Z_e3032c47/idle,True,,
+area_a,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/candidate/20261207T001431Z_e3032c47/area_a,True,,
+area_b,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/candidate/20261207T001431Z_e3032c47/area_b,True,,
+central,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/candidate/20261207T001431Z_e3032c47/central,True,,
+combined,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/candidate/20261207T001431Z_e3032c47/combined,True,,
+blocked,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/candidate/20261207T001431Z_e3032c47/blocked,False,TEMPORAL_UNAVAILABLE,https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/event/20261207T001431Z_e3032c47/area_b_unavailable

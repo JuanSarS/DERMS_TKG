@@ -1,0 +1,12 @@
+{
+  "annual": true,
+  "customers": 15,
+  "source_class": "ASSUMED_ANALYTIC_FULL_YEAR",
+  "rate_mapping": "UNCALIBRATED_SENSITIVITY",
+  "transformers": "TRANSFORMER_AGING_NOT_EVALUATED",
+  "trace_complete": true,
+  "raw_candidates": 6,
+  "native_runs": 9,
+  "engine_reference": "bc67255e8d7632a00f40bfc8aa8a8f2e33b84356",
+  "remote_engine": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4"
+}

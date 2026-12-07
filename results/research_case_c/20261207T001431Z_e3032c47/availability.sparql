@@ -1,0 +1,13 @@
+
+PREFIX t: <https://example.org/derms/tkg#>
+SELECT DISTINCT ?asset ?state WHERE {
+  ?branch t:busTo ?root . ?root t:feeds* ?bus .
+  ?asset a t:Storage; t:connectedTo ?bus; t:hasState ?state .
+  ?state t:validFrom ?s; t:validTo ?e; t:available true;
+         t:usableKwh ?energy; t:ratedKw ?rating .
+  FILTER (?s <= ?at && ?at < ?e && ?energy >= ?required && ?rating >= ?power)
+  FILTER NOT EXISTS {
+    ?event a t:Constraint; t:affects ?asset; t:validFrom ?es; t:validTo ?ee .
+    FILTER (?es < ?until && ?at < ?ee)
+  }
+}

@@ -1,4 +1,5 @@
 .venv/
+.venv-case-c/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -15,5 +16,6 @@ secrets/*.token
 *.ttl
 *.nt
 results/runs/
+results/research_case_c/*/*/series.jsonl
 data/runtime/*
 !data/runtime/.gitkeep

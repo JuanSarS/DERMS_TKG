@@ -1,0 +1,11 @@
+{
+  "status": "NO_FEASIBLE_CANDIDATE",
+  "selected_candidate": null,
+  "diagnostic_comparator": "area_b",
+  "reason": "Strict voltage/current/SOC/readback limits; infeasible candidates excluded",
+  "sensitivity": "NOMINAL_ASSUMED",
+  "weights": [
+    0.5,
+    0.5
+  ]
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "CERT01_temporal_constraint",
+    "status": "PASS",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "SPARQL availability true/false/true across exact half-open maintenance interval",
+    "evidence": {
+      "probes": {
+        "before": true,
+        "during": false,
+        "after": true
+      },
+      "event_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/event/20261207T001431Z_e3032c47/area_b_unavailable",
+      "query": "availability.sparql"
+    },
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  },
+  {
+    "id": "CERT02_invalid_candidate_filtered",
+    "status": "PASS",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "Unavailable candidate rejected before submitting ANY native job",
+    "evidence": {
+      "filtered_before_jobs": true,
+      "event_uri": "https://example.org/derms/case-c/75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69/event/20261207T001431Z_e3032c47/area_b_unavailable",
+      "rejected": "rejected_candidates.csv"
+    },
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  },
+  {
+    "id": "CERT03_valid_candidate_opendss",
+    "status": "PASS",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "Admissible candidate actually simulated; all discharge setpoints read back within 1%/0.1kW",
+    "evidence": {
+      "runs": [
+        {
+          "job_id": "22643538-5eb9-4504-b82c-0ae1174e6393",
+          "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+          "steps": 8760
+        },
+        {
+          "job_id": "46a035c0-07e7-4c79-90fe-35355605dfeb",
+          "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+          "steps": 8760
+        },
+        {
+          "job_id": "71e6ffe5-3948-4082-a3b9-ce91a4a2a30c",
+          "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+          "steps": 8760
+        },
+        {
+          "job_id": "72e6a2e3-828e-4da0-8224-a6390dc275fb",
+          "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+          "steps": 8760
+        }
+      ],
+      "readback": "physical_readback.json"
+    },
+    "verified_utc": "2026-12-07T00:37:10.180521+00:00",
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  },
+  {
+    "id": "CERT04_physical_feasibility",
+    "status": "FAIL",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "At least one selected candidate satisfies 0.95..1.05pu, utilization<=1, SOC reserve/capacity, convergence and measured dispatch",
+    "evidence": {
+      "selection": {
+        "status": "NO_FEASIBLE_CANDIDATE",
+        "selected_candidate": null,
+        "diagnostic_comparator": "area_b",
+        "reason": "Strict voltage/current/SOC/readback limits; infeasible candidates excluded",
+        "sensitivity": "NOMINAL_ASSUMED",
+        "weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "readback": "physical_readback.json",
+      "scores": "candidate_scores.csv"
+    },
+    "verified_utc": "2026-12-07T00:37:10.181137+00:00",
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  },
+  {
+    "id": "CERT05_provenance_trace",
+    "status": "PASS",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "SPARQL complete event/topology/storage/state/candidate/run/exposure/rate/source/reliability/decision path including rejected candidate",
+    "evidence": {
+      "query": "provenance.sparql",
+      "graph": "trace.ttl",
+      "trace_complete": true,
+      "pre_evaluation_gate_candidates": [
+        "combined"
+      ]
+    },
+    "verified_utc": "2026-12-07T00:37:10.181702+00:00",
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  },
+  {
+    "id": "CERT06_baseline_reliability",
+    "status": "PASS",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "Native fixed baseline AND independent analytical real-engine test required",
+    "evidence": {
+      "native_baseline": {
+        "Case": "C0_FIXED_RATE",
+        "candidate_id": "fixed",
+        "sensitivity": "BASE",
+        "SAIDI": 0.4809091477272729,
+        "SAIFI": 0.15830304924242428,
+        "customers": 15,
+        "status": "NATIVE_EXPECTED_FIXED_RATE",
+        "hours": "NOT_REQUIRED_STATIC_CALC",
+        "SAIDI_unit": "h/customer/year",
+        "SAIFI_unit": "interruptions/customer/year"
+      },
+      "preflight": "model_inputs.json",
+      "analytical_test": "analytical_native_validation.json"
+    },
+    "verified_utc": "2026-12-07T00:37:10.182493+00:00",
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  },
+  {
+    "id": "CERT07_annual_stress_reliability",
+    "status": "FAIL",
+    "utc": "2026-12-07T00:14:31.147941+00:00",
+    "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+    "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+    "criterion": "Complete 8760 native steps, same model/customers/profile/initial energy, LOW/NOMINAL/HIGH, physically feasible C2",
+    "evidence": {
+      "coverage_complete": true,
+      "comparison": "reliability_results.csv",
+      "selection": {
+        "status": "NO_FEASIBLE_CANDIDATE",
+        "selected_candidate": null,
+        "diagnostic_comparator": "area_b",
+        "reason": "Strict voltage/current/SOC/readback limits; infeasible candidates excluded",
+        "sensitivity": "NOMINAL_ASSUMED",
+        "weights": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "verified_utc": "2026-12-07T00:37:10.183007+00:00",
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "source_audit": "SOURCE_AUDIT.md",
+    "manifest": "manifest.json",
+    "implementation_sha256": {
+      "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+      "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+      "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+      "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+      "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+      "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+      "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+    },
+    "reproduce_command": ".\\scripts\\run_case_c.ps1"
+  }
+]

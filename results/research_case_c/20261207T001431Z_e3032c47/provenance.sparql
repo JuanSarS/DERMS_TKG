@@ -1,0 +1,9 @@
+PREFIX t: <https://example.org/derms/tkg#>
+ASK { ?obs a t:OverloadInterval; t:affectedBranch ?branch; t:guidesCandidate ?c .
+?branch t:busTo/t:feeds* ?bus . ?storage t:connectedTo ?bus; t:hasState ?state .
+?c t:usesStorage ?storage; t:justifiedBy ?state; t:evaluatedBy ?run .
+?run t:producedExposure ?exposure; t:profileHash ?profile; t:modelFingerprint ?model;
+     t:engineVersion ?version; t:parametersHash ?params; t:seriesHash ?series .
+?exposure t:mappedBy ?mapping . ?mapping t:usedSource ?source; t:producedReliability ?r .
+?r t:annualCoverage true; t:informsDecision ?decision . ?decision a t:Decision .
+?rejected t:rejectedBy ?constraint . ?constraint a t:Constraint . }

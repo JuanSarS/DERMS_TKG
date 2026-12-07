@@ -1,0 +1,38 @@
+{
+  "id": "CERT04_physical_feasibility",
+  "status": "FAIL",
+  "utc": "2026-12-07T00:14:31.147941+00:00",
+  "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+  "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+  "criterion": "At least one selected candidate satisfies 0.95..1.05pu, utilization<=1, SOC reserve/capacity, convergence and measured dispatch",
+  "evidence": {
+    "selection": {
+      "status": "NO_FEASIBLE_CANDIDATE",
+      "selected_candidate": null,
+      "diagnostic_comparator": "area_b",
+      "reason": "Strict voltage/current/SOC/readback limits; infeasible candidates excluded",
+      "sensitivity": "NOMINAL_ASSUMED",
+      "weights": [
+        0.5,
+        0.5
+      ]
+    },
+    "readback": "physical_readback.json",
+    "scores": "candidate_scores.csv"
+  },
+  "verified_utc": "2026-12-07T00:37:10.181137+00:00",
+  "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+  "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+  "source_audit": "SOURCE_AUDIT.md",
+  "manifest": "manifest.json",
+  "implementation_sha256": {
+    "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+    "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+    "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+    "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+    "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+    "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+    "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+  },
+  "reproduce_command": ".\\scripts\\run_case_c.ps1"
+}

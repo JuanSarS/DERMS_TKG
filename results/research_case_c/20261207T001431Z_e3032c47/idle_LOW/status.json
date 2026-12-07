@@ -1,0 +1,1153 @@
+{
+  "job_id": "c2bca673-6c6f-404b-bd04-9cf0eec7a79d",
+  "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+  "status": "COMPLETED",
+  "completed_steps": 8760,
+  "scenario": "idle",
+  "request_sha256": "854652c1876840759d8a168b33385892ccf81e747710eebcccb494982f545ae4",
+  "preflight": {
+    "status": "READY",
+    "missing": [],
+    "zone_validation": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809091477272729,
+        "saifi_interruptions_per_customer_year": 0.15830304924242428
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809091477272729,
+          "saifi_interruptions_per_customer_year": 0.15830304924242428
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "compiled_explicit",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    },
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "customers": 15,
+    "loads": 15,
+    "load_inventory": [
+      {
+        "asset_id": "Load.671",
+        "bus": "671.1.2.3",
+        "customers": 1,
+        "rated_kw": 1155.0
+      },
+      {
+        "asset_id": "Load.634a",
+        "bus": "634.1",
+        "customers": 1,
+        "rated_kw": 160.0
+      },
+      {
+        "asset_id": "Load.634b",
+        "bus": "634.2",
+        "customers": 1,
+        "rated_kw": 120.0
+      },
+      {
+        "asset_id": "Load.634c",
+        "bus": "634.3",
+        "customers": 1,
+        "rated_kw": 120.0
+      },
+      {
+        "asset_id": "Load.645",
+        "bus": "645.2",
+        "customers": 1,
+        "rated_kw": 170.0
+      },
+      {
+        "asset_id": "Load.646",
+        "bus": "646.2.3",
+        "customers": 1,
+        "rated_kw": 230.0
+      },
+      {
+        "asset_id": "Load.692",
+        "bus": "692.3.1",
+        "customers": 1,
+        "rated_kw": 170.0
+      },
+      {
+        "asset_id": "Load.675a",
+        "bus": "675.1",
+        "customers": 1,
+        "rated_kw": 485.0
+      },
+      {
+        "asset_id": "Load.675b",
+        "bus": "675.2",
+        "customers": 1,
+        "rated_kw": 68.0
+      },
+      {
+        "asset_id": "Load.675c",
+        "bus": "675.3",
+        "customers": 1,
+        "rated_kw": 290.0
+      },
+      {
+        "asset_id": "Load.611",
+        "bus": "611.3",
+        "customers": 1,
+        "rated_kw": 170.0
+      },
+      {
+        "asset_id": "Load.652",
+        "bus": "652.1",
+        "customers": 1,
+        "rated_kw": 128.0
+      },
+      {
+        "asset_id": "Load.670a",
+        "bus": "670.1",
+        "customers": 1,
+        "rated_kw": 17.0
+      },
+      {
+        "asset_id": "Load.670b",
+        "bus": "670.2",
+        "customers": 1,
+        "rated_kw": 66.0
+      },
+      {
+        "asset_id": "Load.670c",
+        "bus": "670.3",
+        "customers": 1,
+        "rated_kw": 117.0
+      }
+    ],
+    "lines": [
+      {
+        "element": "Line.650632",
+        "length": 2000.0,
+        "length_unit": "ft",
+        "norm_amps": 450.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.632670",
+        "length": 667.0,
+        "length_unit": "ft",
+        "norm_amps": 650.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.670671",
+        "length": 1333.0,
+        "length_unit": "ft",
+        "norm_amps": 650.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.671680",
+        "length": 1000.0,
+        "length_unit": "ft",
+        "norm_amps": 650.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.632633",
+        "length": 500.0,
+        "length_unit": "ft",
+        "norm_amps": 650.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.632645",
+        "length": 500.0,
+        "length_unit": "ft",
+        "norm_amps": 400.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.645646",
+        "length": 300.0,
+        "length_unit": "ft",
+        "norm_amps": 400.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.692675",
+        "length": 500.0,
+        "length_unit": "ft",
+        "norm_amps": 650.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.671684",
+        "length": 300.0,
+        "length_unit": "ft",
+        "norm_amps": 400.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.684611",
+        "length": 300.0,
+        "length_unit": "ft",
+        "norm_amps": 400.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.684652",
+        "length": 800.0,
+        "length_unit": "ft",
+        "norm_amps": 400.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Line.671692",
+        "length": 0.001,
+        "length_unit": "ft",
+        "norm_amps": 650.0,
+        "fault_rate": 1.893939393939394e-05,
+        "repair_h": 3.0,
+        "pct_perm": 100.0
+      }
+    ],
+    "transformers": [
+      {
+        "element": "Transformer.sub",
+        "buses": [
+          "sourcebus",
+          "650"
+        ],
+        "kvs": [
+          115.0,
+          4.16
+        ],
+        "kvas": [
+          5000.0,
+          5000.0
+        ],
+        "connections": [
+          "delta",
+          "wye"
+        ],
+        "fault_rate": 0.001,
+        "repair_h": 5.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Transformer.xfm1",
+        "buses": [
+          "633",
+          "634"
+        ],
+        "kvs": [
+          4.16,
+          0.48
+        ],
+        "kvas": [
+          500.0,
+          500.0
+        ],
+        "connections": [
+          "wye",
+          "wye"
+        ],
+        "fault_rate": 0.001,
+        "repair_h": 5.0,
+        "pct_perm": 100.0
+      },
+      {
+        "element": "Transformer.research_reg",
+        "buses": [
+          "650",
+          "rg60"
+        ],
+        "kvs": [
+          4.16,
+          4.16
+        ],
+        "kvas": [
+          5000.0,
+          5000.0
+        ],
+        "connections": [
+          "wye",
+          "wye"
+        ],
+        "fault_rate": 0.001,
+        "repair_h": 5.0,
+        "pct_perm": 100.0
+      }
+    ],
+    "storage": [
+      {
+        "element": "Storage.area_a",
+        "bus": "675",
+        "rated_kw": 300.0,
+        "capacity_kwh": 2000.0,
+        "soc_kwh": 1200.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 400.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      },
+      {
+        "element": "Storage.area_b",
+        "bus": "634",
+        "rated_kw": 100.0,
+        "capacity_kwh": 700.0,
+        "soc_kwh": 420.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 140.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      },
+      {
+        "element": "Storage.central",
+        "bus": "671",
+        "rated_kw": 500.0,
+        "capacity_kwh": 4000.0,
+        "soc_kwh": 2400.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 800.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      }
+    ],
+    "branches": [
+      {
+        "element": "Line.650632",
+        "bus_from": "rg60",
+        "bus_to": "632"
+      },
+      {
+        "element": "Line.632670",
+        "bus_from": "632",
+        "bus_to": "670"
+      },
+      {
+        "element": "Line.670671",
+        "bus_from": "670",
+        "bus_to": "671"
+      },
+      {
+        "element": "Line.671680",
+        "bus_from": "671",
+        "bus_to": "680"
+      },
+      {
+        "element": "Line.632633",
+        "bus_from": "632",
+        "bus_to": "633"
+      },
+      {
+        "element": "Line.632645",
+        "bus_from": "632",
+        "bus_to": "645"
+      },
+      {
+        "element": "Line.645646",
+        "bus_from": "645",
+        "bus_to": "646"
+      },
+      {
+        "element": "Line.692675",
+        "bus_from": "692",
+        "bus_to": "675"
+      },
+      {
+        "element": "Line.671684",
+        "bus_from": "671",
+        "bus_to": "684"
+      },
+      {
+        "element": "Line.684611",
+        "bus_from": "684",
+        "bus_to": "611"
+      },
+      {
+        "element": "Line.684652",
+        "bus_from": "684",
+        "bus_to": "652"
+      },
+      {
+        "element": "Line.671692",
+        "bus_from": "671",
+        "bus_to": "692"
+      },
+      {
+        "element": "Transformer.sub",
+        "bus_from": "sourcebus",
+        "bus_to": "650"
+      },
+      {
+        "element": "Transformer.xfm1",
+        "bus_from": "633",
+        "bus_to": "634"
+      },
+      {
+        "element": "Transformer.research_reg",
+        "bus_from": "650",
+        "bus_to": "rg60"
+      }
+    ],
+    "protection": [
+      "Fuse.research_head"
+    ],
+    "pv": [
+      "PVSystem.research_pv"
+    ],
+    "thermal_method": "SUPPLIED_HOTSPOT_ONLY",
+    "actuation": {
+      "pv": "NOT_ACTUATED",
+      "flexible_load": "NOT_ACTUATED"
+    }
+  },
+  "initial_storage": [
+    {
+      "element": "Storage.area_a",
+      "bus": "675",
+      "rated_kw": 300.0,
+      "capacity_kwh": 2000.0,
+      "soc_kwh": 1200.0,
+      "soc_percent": 60.0,
+      "reserve_kwh": 400.0,
+      "charge_efficiency_percent": 95.0,
+      "discharge_efficiency_percent": 95.0,
+      "source": "OpenDSS"
+    },
+    {
+      "element": "Storage.area_b",
+      "bus": "634",
+      "rated_kw": 100.0,
+      "capacity_kwh": 700.0,
+      "soc_kwh": 420.0,
+      "soc_percent": 60.0,
+      "reserve_kwh": 140.0,
+      "charge_efficiency_percent": 95.0,
+      "discharge_efficiency_percent": 95.0,
+      "source": "OpenDSS"
+    },
+    {
+      "element": "Storage.central",
+      "bus": "671",
+      "rated_kw": 500.0,
+      "capacity_kwh": 4000.0,
+      "soc_kwh": 2400.0,
+      "soc_percent": 60.0,
+      "reserve_kwh": 800.0,
+      "charge_efficiency_percent": 95.0,
+      "discharge_efficiency_percent": 95.0,
+      "source": "OpenDSS"
+    }
+  ],
+  "result": {
+    "status": "COMPLETED",
+    "scenario": "idle",
+    "validity": "PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS",
+    "full_calendar_year": true,
+    "duration_hours": 8760.0,
+    "profile_sha256": "1353e5b1bc9c9e06509c5d34495cf8f45653ef5355a20ea1ad15882b920b4bb4",
+    "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+    "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+    "baseline_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809091477272729,
+        "saifi_interruptions_per_customer_year": 0.15830304924242428
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809091477272729,
+          "saifi_interruptions_per_customer_year": 0.15830304924242428
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "compiled_explicit",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    },
+    "reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809099078844957,
+        "saifi_interruptions_per_customer_year": 0.15830330262816525
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809099078844957,
+          "saifi_interruptions_per_customer_year": 0.15830330262816525
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939520632264425e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    },
+    "stress_policy": {
+      "selection": "minimum",
+      "interpretation": "EQ4_ANNUAL_RATE_ASSUMPTION",
+      "below_ten_percent": "slight_upper_bound",
+      "source": "UNCALIBRATED_SENSITIVITY; docs/research_case_c/SOURCE_AUDIT.md"
+    },
+    "assets": [
+      {
+        "asset_id": "Line.650632",
+        "asset_type": "Line",
+        "overload_hours": 2347.0,
+        "excess_pu2_hours": 38.5379525644447,
+        "max_utilization": 1.2381857689580207,
+        "increment_integral": 0.005859899999999931,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.8939520632264425e-05
+      },
+      {
+        "asset_id": "Line.632670",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.6952664536589703,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.670671",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.6831992482985337,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.671680",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 9.423884564305641e-07,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.632633",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.1217395782430983,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.632645",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.3423167657545275,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.645646",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.15494682982869043,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.692675",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.28959605751231127,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.671684",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.17113231069945198,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.684611",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.17113233154807228,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.684652",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.14978513404656424,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Line.671692",
+        "asset_type": "Line",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.3246280866491207,
+        "increment_integral": 0.0,
+        "complete": true,
+        "status": "ASSUMED_EQ4_SENSITIVITY",
+        "fault_rate_base": 1.893939393939394e-05,
+        "fault_rate_used": 1.893939393939394e-05
+      },
+      {
+        "asset_id": "Transformer.sub",
+        "asset_type": "Transformer",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.7467452882106516,
+        "increment_integral": 0.0,
+        "complete": true,
+        "thermal": {
+          "status": "THERMAL_AGEING_NOT_EVALUATED",
+          "fault_rate": 0.001,
+          "reason": "No independently sourced hotspot and reference temperature series"
+        },
+        "fault_rate_base": 0.001,
+        "fault_rate_used": 0.001
+      },
+      {
+        "asset_id": "Transformer.xfm1",
+        "asset_type": "Transformer",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.9688224107351229,
+        "increment_integral": 0.0,
+        "complete": true,
+        "thermal": {
+          "status": "THERMAL_AGEING_NOT_EVALUATED",
+          "fault_rate": 0.001,
+          "reason": "No independently sourced hotspot and reference temperature series"
+        },
+        "fault_rate_base": 0.001,
+        "fault_rate_used": 0.001
+      },
+      {
+        "asset_id": "Transformer.research_reg",
+        "asset_type": "Transformer",
+        "overload_hours": 0.0,
+        "excess_pu2_hours": 0.0,
+        "max_utilization": 0.7447120764967456,
+        "increment_integral": 0.0,
+        "complete": true,
+        "thermal": {
+          "status": "THERMAL_AGEING_NOT_EVALUATED",
+          "fault_rate": 0.001,
+          "reason": "No independently sourced hotspot and reference temperature series"
+        },
+        "fault_rate_base": 0.001,
+        "fault_rate_used": 0.001
+      }
+    ],
+    "initial_storage": [
+      {
+        "element": "Storage.area_a",
+        "bus": "675",
+        "rated_kw": 300.0,
+        "capacity_kwh": 2000.0,
+        "soc_kwh": 1200.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 400.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      },
+      {
+        "element": "Storage.area_b",
+        "bus": "634",
+        "rated_kw": 100.0,
+        "capacity_kwh": 700.0,
+        "soc_kwh": 420.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 140.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      },
+      {
+        "element": "Storage.central",
+        "bus": "671",
+        "rated_kw": 500.0,
+        "capacity_kwh": 4000.0,
+        "soc_kwh": 2400.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 800.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      }
+    ],
+    "final_storage": [
+      {
+        "element": "Storage.area_a",
+        "bus": "675",
+        "rated_kw": 300.0,
+        "capacity_kwh": 2000.0,
+        "soc_kwh": 1200.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 400.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      },
+      {
+        "element": "Storage.area_b",
+        "bus": "634",
+        "rated_kw": 100.0,
+        "capacity_kwh": 700.0,
+        "soc_kwh": 420.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 140.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      },
+      {
+        "element": "Storage.central",
+        "bus": "671",
+        "rated_kw": 500.0,
+        "capacity_kwh": 4000.0,
+        "soc_kwh": 2400.0,
+        "soc_percent": 60.0,
+        "reserve_kwh": 800.0,
+        "charge_efficiency_percent": 95.0,
+        "discharge_efficiency_percent": 95.0,
+        "source": "OpenDSS"
+      }
+    ],
+    "converged_steps": 8760,
+    "total_steps": 8760,
+    "voltage_limits_pu": [
+      0.95,
+      1.05
+    ],
+    "operational_status": "VIOLATION_REMAINS",
+    "min_voltage_pu": 0.9570263175651579,
+    "max_voltage_pu": 1.0592835294596434,
+    "losses_kwh": 519771.232153717,
+    "throughput_ac_kwh": 39419.97738872691,
+    "wall_seconds": 45.72744059800016,
+    "process_cpu_seconds": 43.59786836500001,
+    "peak_process_rss_mb": 178.01953125,
+    "resume": "EXPLICIT_RESTART_REQUIRED"
+  }
+}

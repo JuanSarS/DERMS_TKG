@@ -1,0 +1,62 @@
+{
+  "run_id": "20261207T001431Z_e3032c47",
+  "utc": "2026-12-07T00:14:31.147941+00:00",
+  "title": "Temporal Knowledge Graph-Assisted DERMS for Traceable Reliability-Aware Decision Support in Distribution Networks",
+  "base_url": "https://d1r7w1a8i2ptvu.cloudfront.net",
+  "url_source": "C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud\\docs\\evidence\\deployments\\20261206T235052Z\\deploy_manifest.json",
+  "hours": 8760,
+  "derms_commit": "55f26a2dcf1b558128d789025a01da01ab8bfb3a",
+  "engine_local_commit": "bc67255e8d7632a00f40bfc8aa8a8f2e33b84356",
+  "engine_commit_scope": "LOCAL_REFERENCE_ONLY; remote engine version/fingerprint recorded separately",
+  "python_executable": "C:\\Universidad\\Maestria\\DERMS_TKG\\.venv-case-c\\Scripts\\python.exe",
+  "python_base": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0",
+  "classification": "PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS; MODEL-CONDITIONAL SENSITIVITY",
+  "status": "COMPLETED_WITH_LIMITATIONS",
+  "command": "C:\\Universidad\\Maestria\\DERMS_TKG\\scripts\\case_c_remote.py --engine-repo C:\\Universidad\\Monitoria\\DT_OpenDSS_cloud --hours 8760",
+  "session_id": "7a9bdd02-c150-41eb-b74d-e404baa98cc9",
+  "profile_file_sha256": "e5ba000e23d1c405d9a8c420913dd4302cfd3fe84b974ffdd595257a06a4e4c9",
+  "model_fingerprint": "75df4de3ab9cf1c46e95aff612406e8f222ba639ac0f61304074a8b2f0873b69",
+  "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nAltDSS-Python version: 0.2.4",
+  "complete_calendar_year": true,
+  "timezone": "America/Bogota",
+  "session_cleanup": "DELETED_OWN_SESSION_ONLY",
+  "finished_utc": "2026-12-07T00:34:39.498965+00:00",
+  "implementation_sha256": {
+    "backend\\app\\services\\research_case_c.py": "dbeeab3bee3527c4fa153705e31d2f203e2c091aeb91fa4387fd2780c037298f",
+    "scripts\\case_c_remote.py": "e424300a11af6f4c8f5b7e3fd8459105d574527595b287a2f1a5b839a79d3622",
+    "scripts\\case_c_report.py": "2ebb74cb3b00e04bdc1051b878cacd45de7a74e0d525319a84f5ea9bfab2d279",
+    "scripts\\case_c_native_validation.py": "09adf14d4076637b1c00c210e1c09e3fd3009bfeba0ccd1204c232ca34b3fe86",
+    "scripts\\run_case_c.ps1": "25ca8bbd208c377117cc0660bb24f3d1df13328f93e3ede82da4a7078577de9e",
+    "scripts\\setup_case_c.ps1": "38e93e762524c0aa61370ee32710785078c23964fd79941a3022fcbec19a34d1",
+    "requirements-case-c.lock.txt": "de476a117302931d026ef9228d34006e3ec095ee774980c1592355cd8dc2b06e"
+  },
+  "implementation_status": "UNCOMMITTED_LOCAL_CHANGES",
+  "report_verified_utc": "2026-12-07T00:37:11.171801+00:00",
+  "deployment_reference": {
+    "scope": "ECS active task definition + actual running image digests compared with ECR tag; Git tag is deployment reference, not source attestation",
+    "images": [
+      {
+        "container": "api-manager",
+        "repository_tag": "opendss-thesis-api-manager:bc67255",
+        "git_tag_reference": "bc67255",
+        "ecr_digest": "sha256:837c9f3f39d43c74d8b3d6ffc3eb94a08d2fbeb04b7e4b7720e42ac90306b96c",
+        "running_digests": [
+          "sha256:837c9f3f39d43c74d8b3d6ffc3eb94a08d2fbeb04b7e4b7720e42ac90306b96c"
+        ],
+        "digest_matches": true
+      },
+      {
+        "container": "simulation-worker",
+        "repository_tag": "opendss-thesis-simulation-worker:bc67255",
+        "git_tag_reference": "bc67255",
+        "ecr_digest": "sha256:cab00fd2e95b8a8cdc8d1907cca5dd90743f003454d06593cd69e2f771659494",
+        "running_digests": [
+          "sha256:cab00fd2e95b8a8cdc8d1907cca5dd90743f003454d06593cd69e2f771659494",
+          "sha256:cab00fd2e95b8a8cdc8d1907cca5dd90743f003454d06593cd69e2f771659494",
+          "sha256:cab00fd2e95b8a8cdc8d1907cca5dd90743f003454d06593cd69e2f771659494"
+        ],
+        "digest_matches": true
+      }
+    ]
+  }
+}
