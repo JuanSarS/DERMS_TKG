@@ -10,6 +10,7 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
     xTitle = "Paso",
     yTitle = "Valor",
     timeOffsetMinutes = null,
+    rightAxisTitle = null,
     ...chartOptions
   } = options;
   const temporal = labelKey === "timestamp";
@@ -40,6 +41,8 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
   const colors = ["#3cb5e6", "#4bd49d", "#edb65d", "#c89ff6", "#ef7d78"];
   const datasets = fields.map((field, i) => ({
     label: field.label,
+    yAxisID: field.yAxisID ?? "y",
+    unit: field.unit ?? yTitle.match(/\(([^)]+)\)/)?.[1] ?? "",
     data: rows.map((r) =>
       temporal ? { x: Date.parse(r[labelKey]), y: r[field.key] ?? null } : (r[field.key] ?? null),
     ),
@@ -48,7 +51,8 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
     hideLegend: field.hideLegend ?? false,
     legendGroup: field.color ?? i,
     pointRadius: 0,
-    tension: 0.17,
+    stepped: field.stepped ?? false,
+    tension: field.stepped ? 0 : 0.17,
     borderWidth: 2,
     spanGaps: false,
   }));
@@ -81,12 +85,17 @@ export function drawSeries(canvas, rows, title, fields, options = {}) {
             title: (items) =>
               temporal && items.length ? clock(items[0].parsed.x, true) : items[0]?.label,
             label: (item) =>
-              `${item.dataset.label}: ${item.parsed.y === null ? "Sin dato" : new Intl.NumberFormat("es-CO", { maximumFractionDigits: 4 }).format(item.parsed.y)} ${yTitle.match(/\(([^)]+)\)/)?.[1] ?? ""}`,
+              `${item.dataset.label}: ${item.parsed.y === null ? "Sin dato" : new Intl.NumberFormat("es-CO", { maximumFractionDigits: 4 }).format(item.parsed.y)} ${item.dataset.unit}`,
           },
         },
       },
       interaction: { mode: "index", intersect: false },
       scales: {
+        ...(rightAxisTitle ? { price: {
+          type: "linear", position: "right", min: 0,
+          title: { display: true, text: rightAxisTitle, color: "#c89ff6" },
+          ticks: { color: "#c89ff6" }, grid: { drawOnChartArea: false },
+        } } : {}),
         x: {
           type: temporal ? "linear" : "category",
           ...(temporal && times.length ? { min: Math.min(...times), max: Math.max(...times) } : {}),

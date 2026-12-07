@@ -523,6 +523,7 @@ export async function studyPage(root) {
               [`${k}_soc`]: s?.soc_after_percent,
               [`${k}_observed`]: s?.observed_kw,
               [`${k}_requested`]: s?.requested_kw,
+              [`${k}_discharge`]: s == null ? null : Math.max(0, s.requested_kw),
               [`${k}_utilization`]: a?.utilization == null ? null : a.utilization * 100,
               [`${k}_current`]: a?.currents_a?.length ? Math.max(...a.currents_a) : null,
               [`${k}_overload`]: a?.overload_hours,
@@ -536,6 +537,7 @@ export async function studyPage(root) {
           const r = rowAt(initial.interval_start_utc);
           r[`${c.control}_energy`] = s?.soc_before_kwh;
           r[`${c.control}_soc`] = s?.soc_before_percent;
+          r[`${c.control}_discharge`] = s == null ? null : Math.max(0, s.requested_kw);
         }
         const data = [...rows.entries()]
           .sort((a, b) => a[0] - b[0])
@@ -545,7 +547,17 @@ export async function studyPage(root) {
             lowerVoltage: result.request?.voltage_min_pu ?? 0.95,
             upperVoltage: result.request?.voltage_max_pu ?? 1.06,
           }));
+        // Reconstruct the existing MILP inputs; this does not rerun the study.
+        for (const row of data) {
+          const local = new Date(Date.parse(row.timestamp) + offset * 60000);
+          // End timestamps display the price of the preceding interval.
+          const elapsed = Date.parse(row.timestamp) - Date.parse(result.request.start);
+          const intervalLocal = new Date(local.getTime() - (elapsed > 0 ? 1 : 0));
+          row.buyPrice = intervalLocal.getUTCHours() >= 17 && intervalLocal.getUTCHours() < 20 ? 0.5 : 0.1;
+        }
         const plots = [
+          ["dispatchReason", `Cuándo entrega la batería y qué precio evita · ${assetName(battery.value)}`, "Entrega solicitada (kW)"],
+          ["buyPrice", "Precio de compra utilizado por el MILP", "Precio (AUD/kWh)"],
           ["energy", `Energía almacenada · ${assetName(battery.value)}`, "Energía (kWh)"],
           ["soc", "Estado de carga de la batería", "Estado de carga (%)"],
           ["observed", "Potencia de la batería · solicitada y observada", "Potencia (kW)"],
@@ -577,8 +589,20 @@ export async function studyPage(root) {
               `${unit} · ${key === "observed" ? "Continua: observada · Discontinua: solicitada" : key === "vmin" ? "Continua: mínima · Discontinua: máxima" : `Fecha y hora simulada (${zone})`}`,
             ),
           );
+          if (key === "dispatchReason" || key === "buyPrice") {
+            box.append(el("figcaption", key === "dispatchReason"
+              ? "Curvas de colores: entrega positiva solicitada (eje izquierdo). Morado discontinuo: precio de compra (eje derecho). El MILP prioriza evitar compras caras (17–20 h), pero también puede gastar energía inicial fuera de punta: permite terminar con el 70% de la energía inicial prevista. Las horas baratas tienen el mismo precio; el pulso de la mañana no demuestra una sobrecarga ni que esa hora sea especial."
+              : "Tarifa experimental: 0,50 AUD/kWh entre 17:00 y 20:00; 0,10 el resto. Reconstruida de la política del estudio, no es una tarifa contratada."));
+          }
           grid.append(box);
-          const fields = winners.flatMap((c) => {
+          const fields = key === "dispatchReason"
+            ? [
+                ...winners.map((c) => ({ key: `${c.control}_discharge`, label: SCENARIOS[c.control].title, color: SCENARIOS[c.control].color, stepped: "before" })),
+                { key: "buyPrice", label: "Precio de compra · eje derecho", color: "#c89ff6", dashed: true, stepped: "before", yAxisID: "price", unit: "AUD/kWh" },
+              ]
+            : key === "buyPrice"
+            ? [{ key, label: "Tarifa supuesta · común a los escenarios", color: "#c89ff6", stepped: "before" }]
+            : winners.flatMap((c) => {
             const base = {
               key: `${c.control}_${key}`,
               label: SCENARIOS[c.control].title,
@@ -631,6 +655,7 @@ export async function studyPage(root) {
             xTitle: `Fecha y hora simulada (${zone})`,
             yTitle: unit,
             timeOffsetMinutes: offset,
+            ...(key === "dispatchReason" ? { rightAxisTitle: "Precio de compra (AUD/kWh)" } : {}),
           });
         }
       };
