@@ -47,6 +47,16 @@ def delta_failures_per_mile_year(exposure: Mapping[str, float]) -> float:
     return sum(hours[field] * coefficient for field, _upper, coefficient in OVERLOAD_BANDS) / HOURS_PER_YEAR
 
 
+def adjusted_line_rate_failures_per_ft_year(
+    base_rate_failures_per_ft_year: float, exposure: Mapping[str, float]
+) -> float:
+    """Apply this line's own exposure increment and convert mile rates to ft rates."""
+    base_rate = float(base_rate_failures_per_ft_year)
+    if not math.isfinite(base_rate) or base_rate < 0:
+        raise ValueError("base line rate must be finite and nonnegative")
+    return base_rate + delta_failures_per_mile_year(exposure) / FEET_PER_MILE
+
+
 def delta_fault_rate_failures_per_year(
     exposures: Sequence[Mapping[str, float]], lengths_ft: Mapping[str, float]
 ) -> float:
